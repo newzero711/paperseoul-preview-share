@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAPER SEOUL — One Wire · 시안3 · 로딩3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500&family=Anton+SC&family=Oswald:wght@300;600&family=Nobile:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<!-- 로딩3: the whole ring fades in from .1s, but the loader script only adds the <img>s later -->
+<link rel="preload" as="image" href="assets/loader/hololive.jpg"><link rel="preload" as="image" href="assets/loader/house-of-cj.jpg"><link rel="preload" as="image" href="assets/loader/berry-good.jpg">
+<link rel="preload" as="image" href="assets/loader/kream.jpg"><link rel="preload" as="image" href="assets/loader/lotteria.jpg"><link rel="preload" as="image" href="assets/loader/kream-2.jpg">
+<style>
+/* 시안3 (Figma ref 235:2042): cool black, electric blue rising to pale sky, medium grotesk with tight tracking */
+:root{
+  --bg:#010206;
+  --ink:#F5F9FF;
+  --muted:#8A9BB5;
+  --rule:rgba(168,211,255,.16);
+  --card:#0A1020;
+  --blue:#2D8CFF;
+  /* hero sky: sampled down the ref's edge; the centre lags it (dark ellipse in drawBackText) */
+  --hero:linear-gradient(#010206 0,#010810 13%,#03244D 28%,#054896 38%,#1572DC 48%,#3E95F6 58%,#7EB9FD 68%,#B2D5FF 78%,#D4E9FE 88%,#E0EFFE 100%);
+  --type:linear-gradient(90deg,#3B94FC 0,#9CCBFC 16%,#FFFFFF 42%,#FFFFFF 66%,#BEE0FB 84%,#3E96F9 100%);
+  --font:"Inter Tight","Helvetica Neue",Helvetica,Arial,"IBM Plex Sans KR",sans-serif;
+  --kr:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#010206;--ink:#F5F9FF;--muted:#8A9BB5;--rule:rgba(168,211,255,.16);--card:#0A1020}}
+:root[data-theme="dark"]{--bg:#010206;--ink:#F5F9FF;--muted:#8A9BB5;--rule:rgba(168,211,255,.16);--card:#0A1020}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity 1.6s cubic-bezier(.33,0,.2,1) .25s}
+#gl.over{z-index:11}
+/* hand-off: the line drawing dissolves (.loader fade) and the 3D fades in a beat behind it */
+.is-loading #gl{opacity:.001} /* not 0: a zero-opacity layer drops out of compositing and costs a ~200ms stall when it fades back in */
+.gl3d .wordmark{visibility:hidden}
+
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;height:calc(100px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 64px 0;font-size:.95rem;font-weight:500;letter-spacing:.01em;transition:background .4s}
+.top.solid{background:linear-gradient(to bottom,rgba(1,2,6,.96),rgba(1,2,6,0))}
+.top .right{display:flex;gap:1.5rem}
+.top a,.top button{min-height:44px;display:inline-flex;align-items:center}
+
+/* fixed layers driven by scroll */
+.layer{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;will-change:opacity,filter,transform}
+.wordmark{z-index:0;display:flex;align-items:center;justify-content:center;opacity:1}
+.wordmark{--u:calc(100vw / 1440)}
+/* 시안3 blue-sky hero (Figma ref 235:2042). The 3D backdrop (drawBackText) draws the real thing; this DOM twin is the no-WebGL fallback:
+   sky gradient + centre-lag ellipse behind, the wordmark sharp with a soft blue glow */
+.wordmark{inset:-24px;background:radial-gradient(75% 62% at 50% 0,rgba(1,2,6,1) 0,rgba(1,2,6,.85) 60%,rgba(1,2,6,0) 100%),var(--hero)} /* setLayer blurs this layer up to 12px: its soft edges stay off screen */
+.wordmark span{font-family:Nobile,var(--font);font-weight:400;font-size:calc(180 * var(--u));letter-spacing:calc(-7 * var(--u));line-height:normal;white-space:nowrap;background:var(--type);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 calc(28 * var(--u)) rgba(83,164,253,.55))}
+.herofoot{display:flex;align-items:flex-end;justify-content:center;padding:0 3.5vw calc(env(safe-area-inset-bottom,0px) + 58px);opacity:1} /* Figma: text box ends 58 above the bottom */
+.herofoot .hint{margin:0;font:500 12px/1.4 Pretendard,var(--kr);text-align:center;color:#010206} /* sits on the pale bottom of the sky */
+
+
+
+.spacer{height:var(--h)}
+
+/* trusted by */
+/* Work + Clients share one blue glow (ref sharplink): an ellipse 1200 x 900 (radii at 1440) centred on their common edge, so the
+   page runs black -> blue -> black across both with no seam (Figma 291:4437 / 291:4239). Core stays #1572DC: white type and logos read on it */
+:root{--glow:#1572DC 0,#054896 38%,#03244D 66%,rgba(1,2,6,0) 100%}
+/* Figma 291:4239: title, 64 below it three edge-to-edge rows of 300 x 120 cells (logos 1.4x the old 216-wide grid; their % widths
+   carry over) looping one set per 40s (.track + @keyframes slide, shared with the band marquee); row 2 runs the other way, half a cell over */
+.brands{position:relative;z-index:3;background:radial-gradient(83.33% 89.29% at 50% 0,var(--glow)) var(--bg);padding:160px 0;--cw:300px;--ch:120px} /* Figma 291:4239 glow: radii 0.8333 x width, 0.8929 x height (727px of the 814 section) */
+.brands .sect{padding:0 64px}
+.side{position:sticky;top:6.5rem;align-self:start;font-size:.85rem;font-weight:500;letter-spacing:.04em;line-height:1.5}
+.logos{margin-top:64px;overflow:hidden;opacity:0;transition:opacity .8s ease}
+.logos.in{opacity:1}
+.logos .track{list-style:none;margin:0;padding:0;animation-duration:60s} /* one set per 60s (~70px/s) */
+.logos .track:nth-child(2){margin-left:calc(var(--cw) / -2);animation-direction:reverse}
+.cell{flex:none;width:var(--cw);height:var(--ch);display:flex;align-items:center;justify-content:center}
+
+/* featured work */
+.featured{position:relative;z-index:3;background:radial-gradient(83.33vw 900px at 50% 100%,var(--glow)) var(--bg);padding:200px 64px;display:grid;grid-template-columns:388fr 884fr;gap:40px;overflow:hidden;overflow:clip} /* clip, not hidden: keeps the sticky WORK title working */
+.featured .side{font-size:.95rem}
+/* .pill = Figma box button (label box + 32px arrow box), shares the footer CONTACT US rules below */
+.pill{color:#F4F4F2}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.col{display:flex;flex-direction:column;gap:20px;will-change:transform}
+.col.a{margin-top:14rem}
+.work{position:relative;display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--tone);color:#fff}
+.work .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.work:hover .art{transform:scale(1.04)}
+.work .cap{position:absolute;left:30px;bottom:30px;right:83px} /* Figma Work card: 30 padding, 30 icon + 23 gap on the right */
+.work .name{display:block;font-family:Pretendard,var(--kr);font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.work:hover .name,.work:focus-visible .name{text-transform:uppercase} /* Figma Hover state */
+.work .ic{position:absolute;right:30px;bottom:30px;width:30px;height:30px}
+.work .ic svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff;stroke-width:1.6;fill:none;transition:opacity .3s,transform .35s}
+.work .ic .arrow{opacity:0;transform:translateX(-8px)}
+.work:hover .ic .plus,.work:focus-visible .ic .plus{opacity:0;transform:rotate(90deg)}
+.work:hover .ic .arrow,.work:focus-visible .ic .arrow{opacity:1;transform:none}
+
+/* statement (ref itsoffbrand): pinned for 200vh; a flat 2D P clip spins and grows until its plate fills the screen, then the line wipes in.
+   Figma 시안3 235:1546: right after Intro, so it starts on the Intro sky (#E0EFFE) and the plate is the sky run downwards (pale -> black) */
+.stmt{position:relative;z-index:3;background:#E0EFFE;height:300vh}
+.stmt .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.stmt .pfill{position:absolute;inset:0;display:block;width:100%;height:100%}
+.stmt .ring{fill:none;stroke:rgba(21,114,220,.2);stroke-width:1}
+.top.on-fill{background:none}
+.top.on-fill .brand,.top.on-fill .right button,.top.on-sky .brand,.top.on-sky .right button{filter:invert(1)} /* dark logo + menu over the light rainbow / Intro sky */
+/* Intro sits on the pale bottom of the hero sky (#E0EFFE): the hero dissolves into it and the page behind the fixed layers turns to it */
+body.sky{background:#E0EFFE}
+.stmt-copy{position:absolute;left:0;right:0;top:50%;padding:0 64px;transform:translateY(-50%);text-align:center;color:#fff;clip-path:inset(0 100% 0 0)} /* title + Korean line (Figma 시안3 235:1546) wipe in together */
+.stmt-title{margin:0;font-family:Nobile,var(--font);font-weight:400;font-size:clamp(36px,6.95vw,100px);line-height:1.05;letter-spacing:0}
+.stmt-sub{margin:clamp(16px,2.78vw,40px) 0 0;font:700 clamp(16px,1.67vw,24px)/1.2 Pretendard,var(--kr);letter-spacing:.04em;word-break:keep-all}
+/* footer (Figma 시안3 302:442): hero sky run backwards — pale top, black middle, blue again under the cropped wordmark */
+.hi{--u:calc(100vw / 1440);--dash:rgba(244,244,242,.3);position:relative;z-index:3;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);color:#F4F4F2;font-family:Pretendard,var(--kr);
+  background:linear-gradient(#D4E9FE 0,#B2D5FF 5%,#7EB9FD 10%,#3E95F6 17%,#1572DC 25%,#054896 35%,#03244D 46%,#010810 56%,#010206 64%,#010810 76%,#03244D 88%,#054896 100%) var(--bg)}
+.hi::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")} /* Figma Grain layer */
+.hi-grid{position:relative;display:grid;grid-template-columns:388fr 40fr 432fr 20fr 432fr;row-gap:64px;padding:104px 64px 32px;background:linear-gradient(var(--dash),var(--dash)) 50% 100%/calc(100% - 128px) 1px no-repeat} /* solid rules (Figma comment: lines, not dashes) */
+.hi-grid::before,.hi-grid::after{content:"";position:absolute;top:0;bottom:7px;width:1px;pointer-events:none;background:rgba(244,244,242,.1)}
+.hi-grid::before{left:calc(64px + (100% - 128px) * 408 / 1312)} /* middle of the 40 gutter */
+.hi-grid::after{left:calc(64px + (100% - 128px) * 870 / 1312)} /* middle of the 20 gutter */
+.hi-cta{grid-area:1/1}
+.hi-nav{grid-area:1/3;padding-top:38px} /* labels line up with the heading */
+.hi-social{grid-area:1/5;padding-top:38px;display:flex;justify-content:space-between;align-items:flex-start}
+.hi-social>div{align-self:stretch;display:flex;flex-direction:column} /* Figma 302:442: © sits at the bottom of the SOCIAL column, level with the last nav row */
+.hi-social .hi-copy{margin-top:auto;padding-top:20px} /* beats .hi-lbl's margin:0 */
+.hi-mark{display:block;width:6px;height:6px;margin-bottom:24px;background:#F4F4F2}
+.hi-title{margin:0 0 40px;font:500 24px/30px Nobile,var(--font);letter-spacing:-.02em}
+.hi-mail{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:400 16px/24px Pretendard,var(--kr);letter-spacing:-.02em}
+.hi-mail>a:first-child{color:rgba(244,244,242,.72)}
+.hi-send,.pill{display:inline-flex;align-items:center;gap:2px}
+.hi-send span,.pill span,.hi-box{display:inline-flex;align-items:center;justify-content:center;height:32px;border-radius:2px;background:rgba(244,244,242,.12);transition:background .2s}
+.hi-send span:first-child,.pill span:first-child{padding:0 14px;font:600 11px/14px Pretendard,var(--kr);letter-spacing:.1em}
+.hi-send span:last-child,.pill span:last-child{width:32px}
+.hi-box{width:28px;height:28px}
+.hi-send span:last-child,.pill span:last-child,.hi-box{font:500 14px/16px Inter,var(--font)}
+.hi-send:hover span,.pill:hover span,.hi-top:hover .hi-box{background:rgba(244,244,242,.24)}
+.top .pill,.menu .pill{color:#fff}
+.top .pill span,.menu .pill span{background:rgba(255,255,255,.12)}
+.top .pill:hover span,.menu .pill:hover span{background:rgba(255,255,255,.24)}
+.hi-lbl{margin:0;font:500 11px/14px Pretendard,var(--kr);letter-spacing:.1em;color:rgba(244,244,242,.56)}
+.hi ul{list-style:none;margin:20px 0 0;padding:0;font:500 16px/23px Pretendard,var(--kr);letter-spacing:-.02em}
+.hi-nav ul{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:20px}
+.hi ul a:hover{text-decoration:underline;text-underline-offset:3px}
+.hi-top{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+/* wordmark: Figma 302:493 box 312 tall; Nobile 220 text box starts 126 down and runs past the bottom (cropped), centred */
+.hi-word{position:relative;margin:0;height:calc(312 * var(--u));overflow:hidden}
+.hi-word span{position:absolute;left:50%;top:calc(126 * var(--u));transform:translateX(-50%);font-family:Nobile,var(--font);font-weight:400;font-size:calc(220 * var(--u));line-height:normal;white-space:nowrap;background:linear-gradient(rgba(255,255,255,.96) 14.919%,rgba(178,213,255,.3) 76.027%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* menu (Figma 시안1 120:1863, same as 메인1): header 100 / list centred / contacts 80 at the bottom, on pure black */
+dialog.menu{margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:env(safe-area-inset-top,0px) 0 0;background:#0F0F0F;color:#fff} /* Figma 291:4198 background */
+dialog.menu[open]{display:flex;flex-direction:column}
+dialog.menu::backdrop{background:#0F0F0F}
+.menu .bar{display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 64px;flex:none}
+.menu .bar button{min-height:44px}
+.menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 64px}
+.menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:Oswald,var(--font);font-weight:600;font-size:clamp(40px,min(7.64vw,calc((100vh - 216px) / 4)),110px);line-height:1;color:#737373;transition:color .2s} /* Figma 291:4198: Oswald SemiBold 110 at 1440; four rows always fit between header and contacts */
+.menu nav .no{font-size:24px;font-weight:300;line-height:1;color:#9E9E9E}
+.menu nav a:hover,.menu nav a:focus-visible{color:#fff}
+.menu .contacts{flex:none;display:flex;flex-wrap:wrap;gap:0 40px;padding:0 64px 52px;font:400 16px/22px Pretendard,var(--kr);color:#fff}
+.menu .contacts a{min-height:28px;display:inline-flex;align-items:center;gap:4px;border-bottom:1px solid transparent;transition:border-color .2s}
+.menu .contacts a:hover{border-color:currentColor}
+.menu .contacts svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* ---- PAPER SEOUL content (Figma 96:100) ---- */
+.brand{display:inline-flex;align-items:center;height:18px}
+.brand i{display:block;height:100%;background:url(assets/logo-paperseoul.png) no-repeat}
+.brand .b1{width:87.72px;margin-right:-4.914px;background-size:106.31% 218.72%;background-position:-5.54px -1.97px}
+.brand .b2{width:87.31px;background-size:106.81% 218.72%;background-position:0 -19.24px}
+
+/* Intro (Figma 120:1901): one big dim paragraph, first line flush right (no cursor light in 시안3) */
+.between{display:flex;flex-direction:column;justify-content:center;gap:56px;padding:0 64px}
+.between .lead{position:relative;margin:0;font-family:Pretendard,var(--kr);font-weight:500;font-size:clamp(24px,4.17vw,80px);line-height:1.3;letter-spacing:-.04em;word-break:keep-all;color:rgba(3,36,77,.2)}
+/* scroll reveal (skunkworks.co.kr "With years"): each word goes from the dim 20% navy to #010206 as --r runs 0 -> 1 (set in updateDOM) */
+.between .lead .w{color:color-mix(in srgb,#010206 calc(var(--r,0) * 100%),rgba(3,36,77,.2))}
+.between .lead .l1{display:block;text-align:right}
+.between .row{display:flex;align-items:flex-end;justify-content:flex-end}
+.between .pclip{position:absolute;left:16.92%;top:23.5%;width:62%;aspect-ratio:813/278} /* Figma 155:2688: the 3D clip lies behind the paragraph here, plate to the left */
+.between .pill{pointer-events:auto;color:#010206} /* dark boxes on the pale Intro sky */
+.between .pill span{background:rgba(1,2,6,.12)}
+.between .pill:hover span{background:rgba(1,2,6,.24)}
+
+
+.sect{margin:0;font-family:Nobile,var(--font);font-weight:400;font-size:clamp(40px,4.86vw,70px);line-height:1;letter-spacing:-.02em;color:#F4F4F2} /* Figma: "What we do" / "Who we work with", Nobile 70 */
+.logo{position:relative;display:block;overflow:hidden}
+.logo img{position:absolute;display:block;max-width:none}
+.featured .pill{margin-top:35px} /* Figma 291:4437: buttons 105 below the title top */
+
+.work{background:var(--card)}
+.work .art{display:block;width:100%;height:100%;object-fit:cover}
+.work::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55.5%;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.75));pointer-events:none}
+.work .cap{z-index:1;display:flex;flex-direction:column;gap:8px}
+.work .meta{font-family:Pretendard,var(--kr);font-size:12px;line-height:14px;letter-spacing:-.01em;color:rgba(255,255,255,.72)}
+.work .ic{z-index:1}
+
+/* work reels (ref ghuynguyen): one pinned stage above Work. Entry: a rounded window rises and opens to full screen (--e 1 -> 0).
+   Then each next video sweeps up over the previous one behind a curved edge (JS sets each layer's clip-path, --rise, --push).
+   Height = 100vh + pinned run (JS: 3 x HOLD .6 + 2 x SWEEP .7 = 3.2 viewports) */
+.reels{position:relative;z-index:3;height:420vh;background:var(--bg);color:#fff}
+.reels-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;clip-path:inset(0 calc(var(--e,0) * 12%) round calc(var(--e,0) * 160px))}
+.reel{position:absolute;inset:0;z-index:0;overflow:hidden;background:#161616} /* z-index: own stacking context, so a covered caption stays under the next layer */
+.reel + .reel{clip-path:ellipse(70% 0% at 50% 100%)} /* hidden until its sweep */
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate3d(0,calc(var(--rise,0) * 15%),0) scale(calc(1 + var(--push,0) * .06))}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,calc(var(--push,0) * .5)),rgba(0,0,0,calc(.5 + var(--push,0) * .35)))}
+.reel-cap{position:absolute;z-index:1;left:50%;right:0;top:50%;padding-right:64px;transform:translateY(-50%)}
+/* WebGL stage (RGB-split sweep): the canvas draws the videos; DOM layers keep captions and their curved clip */
+.reels-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.reels.gl .reel{background:none}
+.reels.gl .reel video{opacity:0} /* drawn by WebGL; the elements still decode frames for the textures */
+.reels.gl .reel::after{display:none} /* shade and push-darkening are in the shader */
+@media (prefers-reduced-motion: reduce){ /* no pin: three stacked still panels with posters */
+  .reels{height:auto}
+  .reels-pin{position:static;height:auto;clip-path:none}
+  .reel{position:relative;height:100vh}
+  .reel + .reel{clip-path:none}
+}
+.reel-name{margin:0;font-family:Pretendard,var(--kr);font-weight:600;font-size:clamp(32px,4.17vw,60px);line-height:1.1;letter-spacing:-.04em;word-break:keep-all}
+.clip{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round} /* Figma icon/clip */
+.reel-meta .clip{width:24px;height:24px;stroke-width:.667} /* Figma: 24px, line kept at 1px */
+.reel-meta,.work .meta{display:flex;align-items:center;gap:4px}
+.reel-meta{margin:16px 0 0;font-family:Pretendard,var(--kr);font-size:15px;line-height:1.45;letter-spacing:-.01em;color:rgba(255,255,255,.7)}
+
+.movie{position:relative;z-index:3;background:var(--bg)}
+.movie video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+
+.marquee{position:relative;z-index:4;height:392px;overflow:hidden;margin:-192px 0 0;pointer-events:none;background:linear-gradient(transparent 192px,#D4E9FE 0)} /* Figma movie section: 200 of #D4E9FE below the video */
+.band{position:absolute;left:-300px;right:-300px;overflow:hidden;padding:22px 0}
+.band.dark{top:150px;background:#07101F;transform:rotate(-4deg)}
+.band.blue{top:158px;background:var(--blue);transform:rotate(4deg)}
+.track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.band.blue .track{animation-direction:reverse;animation-duration:30s}
+.track p{margin:0;padding-right:40px;font-family:Pretendard,var(--kr);font-weight:600;font-size:40px;letter-spacing:-.04em;color:#fff;white-space:pre}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+
+/* ---- loader: P clips drawn as an outlined wire, then handed to the 3D ---- */
+.loader{display:none;position:fixed;inset:0;z-index:100;background:#fff;transition:opacity 1s cubic-bezier(.45,0,.55,1),visibility 0s linear 1s}
+.has-loader .loader{display:block}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+/* ref ghuynguyen: a dark box on white draws the clip, then grows to full screen (.open) and fades into the page (.done) */
+/* Figma 164:170: 360x240 box (3:2); PAPERSEOUL inside it, behind the clips (Figma 231:405) */
+.loader{--w:min(360px,78vw,75vh);--lead:5.9s} /* --lead (pile reaches box size at 6.45s): the paper ring (로딩3) runs first; the drawing and everything after it waits this long */
+.loader .box{position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w) * 2 / 3);overflow:hidden;background:var(--bg);transform:translate(-50%,-50%);transition:width .9s cubic-bezier(.76,0,.24,1),height .9s cubic-bezier(.76,0,.24,1)}
+.loader.open .box{width:100%;height:100%}
+.loader .box{border-radius:10px;transition-property:width,height,border-radius} /* 로딩3: rounded like the sheets that land on it; square again as it opens */
+.loader.open .box{border-radius:0}
+/* as it opens, the black turns into the hero sky (same stops as SKY + the dark ellipse in the 3D backdrop), so full screen lands on the hero */
+.loader .box::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 62% at 50% 0,rgba(1,2,6,1) 0,rgba(1,2,6,.85) 60%,rgba(1,2,6,0) 100%),var(--hero);opacity:0;transition:opacity .9s cubic-bezier(.76,0,.24,1)}
+.loader.open .box::before{opacity:1}
+/* 로딩3: the paper ring (.stack below) comes first; the box stays hidden while the ring turns over the white and appears
+   the moment the first sheet lands on its place (the loader script sets the time) */
+.loader .box{animation:boxHide 4s} /* the loader script retimes it and adds grow */
+@keyframes boxHide{from,to{visibility:hidden}}
+/* the black pile: the ring's front-card size (--s0) while the sheets land on it, then, once they all have, it grows into the box */
+@keyframes grow{from{transform:translate(-50%,-50%) scale(var(--s0))}to{transform:translate(-50%,-50%) scale(1)}}
+/* wordmark inside the box, behind the clips (Figma 231:405): an svg <text> under the wire, so the wire and plates hide it
+   before the svg's screen blend. Rises in with the drawing, fades out as the box opens (the page wordmark then rises behind).
+   fill: screens over the #010206 box to Figma's #242424 */
+.loader .word{font:40px "Anton SC",var(--font);fill:#23221F;text-anchor:middle;dominant-baseline:central;transition:opacity .3s ease;animation:wordIn .9s cubic-bezier(.76,0,.24,1) calc(var(--lead) + .5s) backwards}
+.loader.open .word{opacity:0}
+@keyframes wordIn{from{opacity:0;transform:translateY(12px)}}
+/* the drawing scales with the box. Small box: Figma 164:170 size (35.03px per unit at 240 tall = 87.58%), drawing centred (its bbox centre sits +0.1927 units right = 3.21% of 6).
+   Open: 6 world units at the 3D camera (fov 32, z 11) = 95.11% of the view height x hero scale 0.8 = 76.09%, back on the origin, so full screen lands on the hero clips */
+.loader svg{position:absolute;left:50%;top:50%;height:87.58%;aspect-ratio:1;overflow:visible;transform:translate(-50%,-50%);translate:-3.21% 0;transition:height .9s cubic-bezier(.76,0,.24,1),translate .9s cubic-bezier(.76,0,.24,1)}
+.loader.open svg{height:76.09%;translate:0 0}
+/* screen: the black inside the outline drops out, so the sky shows through the wire and plates (they still hide what is behind them) */
+.loader svg{mix-blend-mode:screen}
+.loader path{fill:none;stroke:var(--ink);stroke-width:.02;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1.01;animation:wireDraw 1.3s cubic-bezier(.65,0,.35,1) calc(var(--lead) + .5s) forwards;transition:stroke-width .9s cubic-bezier(.76,0,.24,1)} /* dash starts just off the path: no round-cap dot before the draw */
+.loader .b path{animation-delay:calc(var(--lead) + .85s)}
+/* link crossing (A over B): composite the redrawn pair first, so the clip edge leaves no grey seam across the wire */
+.loader .link{opacity:.999}
+/* wire body: outline of the 3D tube (RAD .06 = .12 wide) — ink stroke at full width, bg stroke inside it (.12 - 2 x line).
+   line: .02 in the small box (Figma 0.7px), thinning to .0085 as it opens so full screen keeps a ~1px line */
+.loader .w{stroke-width:.12}
+.loader .wi{stroke:#000;stroke-width:.08}
+.loader.open .wi{stroke-width:.103}
+.loader.open .pl{stroke-width:.0085}
+/* plate: outline, then filled with the bg so it hides the wire behind it like the 3D plate does */
+.loader .pl{fill:#000;fill-opacity:0;fill-rule:evenodd;animation:wireDraw .7s cubic-bezier(.65,0,.35,1) calc(var(--lead) + 1.7s) forwards,plateFill .3s ease calc(var(--lead) + 2.3s) forwards}
+.loader .b .pl{animation-delay:calc(var(--lead) + 1.9s),calc(var(--lead) + 2.5s)}
+@keyframes wireDraw{to{stroke-dashoffset:0}}
+@keyframes plateFill{to{fill-opacity:1}}
+/* 로딩3 — paper ring before the drawing (ref framer card carousels): the sheets fade in already standing in a ring (fronts out,
+   the far side showing each photo's back: mirrored and faint) that keeps turning at a steady speed. It starts tipped over and laid across the screen
+   on a diagonal (.tilt), then slowly stands up to a level, front-on view (3.4s). Then, one by one
+   (front-most first), each sheet glides out of the ring into the middle facing front, going black on the way: the first to land
+   shows a small black pile, every one after it lands on the pile and is gone into it; once all are in, the pile grows into the box
+   and the clip is drawn on it.
+   Transform/opacity only (compositor), so the 3D start-up (held until .6s, RING_AT) cannot stall it */
+.loader{--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .4  0 0 0 0 .37  0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+/* --s: sheet scale in the ring, --r: ring radius (the ring is about 2 x --r across); 0.72 x the first ring, same as the Figma 시안3 loading doc */
+.loader .stack{--s:.2304;--r:calc(var(--w) * .792);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w) * 2 / 3);transform:translate(-50%,-50%);perspective:calc(var(--w) * 2.88);animation:stackIn 1s cubic-bezier(.22,1,.36,1) .1s backwards}
+/* seen from below at 28deg (the ring reads as an ellipse ~.47 as tall as wide), laid along the bottom-left to top-right diagonal;
+   held to 1.2s, level by 3.4s, just before the first sheet leaves (the landing maths in the script assume a level ring) */
+.loader .tilt{position:absolute;inset:0;transform-style:preserve-3d;animation:tilt 3.4s both}
+@keyframes tilt{
+  0%,35%{transform:rotateZ(-50deg) rotateX(28deg);animation-timing-function:cubic-bezier(.5,0,.3,1)}
+  100%{transform:rotateZ(0deg) rotateX(0deg)}
+}
+.loader .ring{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 20s linear both} /* 50deg/s: the loader script times the landings on it (W) */
+/* --d: when this sheet leaves the ring, --b: its own turn on landing (cancels the ring's turn at that moment), both from the script */
+.loader .sheet{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--a)) translateZ(var(--r)) scale(var(--s));animation:fold .42s cubic-bezier(.3,.1,.2,1) var(--d) forwards}
+.loader .front,.loader .back{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:gone .04s linear calc(var(--d) + .42s) forwards}
+.loader .front{overflow:hidden;background:#d9d6cf;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 22px -10px rgba(0,0,0,.1)}
+.loader .front img{display:block;width:100%;height:100%;object-fit:cover}
+.loader .front::after{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:multiply;opacity:.32}
+/* the photo goes black from 20% to 75% of the flight (the glide eases out: by then it is nearly there), so each sheet lands black on the black pile */
+.loader .front::before{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;animation:ink .42s linear var(--d) forwards}
+/* back: the same photo, mirrored and faint, as if seen through the sheet from behind (ref framer ring on light grey) */
+.loader .back{transform:rotateY(180deg);overflow:hidden;opacity:.35}
+.loader .back img{display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+@keyframes fold{to{transform:rotateY(var(--b)) translateZ(0px) scale(var(--s0))}}
+@keyframes ink{0%,20%{opacity:0}75%,to{opacity:1}}
+@keyframes gone{to{opacity:0}}
+@keyframes spin{to{transform:rotateY(1000deg)}}
+@keyframes stackIn{from{translate:0 32px;opacity:0}}
+html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
+.is-loading,.is-loading body{overflow:hidden}
+.is-loading{background:#fff} /* scrollbar gutter matches the white loader */
+/* page wordmark rises in from below once the loader lifts (Glass draws it in the 3D backdrop and mirrors this there) */
+.wordmark span{transition:transform 1.4s cubic-bezier(.22,1,.36,1),opacity 1.4s cubic-bezier(.22,1,.36,1)}
+.is-loading .wordmark span{opacity:0;transform:translateY(12vh)}
+
+@media (max-width:760px){
+  .loader.open svg{height:50.22%} /* hero stage is scaled 0.66 on mobile (76.09% x 0.66) */
+  .loader .stack{--s:.17;--r:calc(var(--w) * .54);perspective:calc(var(--w) * 4)} /* the box is 78vw wide here: the ring stays inside the screen */
+  .loader.open .pl{stroke-width:.013}
+  .loader.open .wi{stroke-width:.094}
+  .between{padding:0 5vw;gap:2rem}
+  .menu .bar,.menu nav,.menu .contacts{padding-left:5vw;padding-right:5vw}
+  .marquee{height:250px;margin:-110px 0 0;background:linear-gradient(transparent 110px,#D4E9FE 0)}
+  .band.dark{top:100px}.band.blue{top:50px}
+  .track p{font-size:24px;padding-right:24px}
+  .top{height:calc(92px + env(safe-area-inset-top,0px));padding-left:5vw;padding-right:5vw}
+  .featured{grid-template-columns:1fr}
+  .stmt-copy{padding:0 5vw}
+  .reel-cap{left:0;padding:0 5vw}
+  .featured{padding-left:5vw;padding-right:5vw}
+  .brands{--cw:180px;--ch:72px}
+  .brands .sect{padding:0 5vw}
+  .side{position:static}
+  .cols{grid-template-columns:1fr}
+  .col.a{margin-top:0}
+  .col{gap:4vw}
+  .hi-grid{grid-template-columns:1fr;row-gap:40px;padding:80px 5vw 32px;background-size:calc(100% - 10vw) 1px}
+  .hi-grid::before,.hi-grid::after{display:none}
+  .hi-cta,.hi-nav,.hi-social{grid-area:auto/1}
+  .hi-nav,.hi-social{padding-top:0}
+  .hi-top{flex:none}
+  .hi ul a{display:inline-flex;align-items:center;min-height:44px} /* touch targets; desktop keeps the Figma 23px rhythm */
+}
+@media (prefers-reduced-motion: reduce){
+  .loader path{animation:none;stroke-dashoffset:0}
+  .loader .pl{fill-opacity:1}
+  .loader,.loader .box,.loader .box::before,.loader svg,.loader path{transition-duration:.3s}
+  .loader .box,.loader svg,.loader .word{animation:none}
+  .loader{--lead:0s}
+  .loader .stack{display:none}
+  .wordmark span,#gl{transition:none}
+  .track{animation:none} /* band text and logo rows stand still */
+  .logos{transition:none}
+  .logos .track{flex-wrap:wrap;width:auto;margin-left:0;justify-content:center} /* still rows wrap so all 40 logos stay visible */
+  .logos .cell[aria-hidden]{display:none}
+  .col{transform:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-clip" viewBox="0 0 16 16"><path d="M7.38835 11.9212L3.33235 7.86523C2.82229 7.34838 2.53736 6.65077 2.53973 5.92462C2.5421 5.19847 2.83158 4.50273 3.345 3.98922C3.85843 3.4757 4.55412 3.1861 5.28027 3.18361C6.00642 3.18111 6.70408 3.46593 7.22102 3.9759L12.937 9.6919C13.277 10.0365 13.4669 10.5016 13.4653 10.9857C13.4637 11.4698 13.2707 11.9336 12.9284 12.2759C12.586 12.6182 12.1222 12.8112 11.6381 12.8129C11.154 12.8145 10.6889 12.6246 10.3444 12.2846L5.30235 7.24257C5.13239 7.07022 5.03749 6.83765 5.03836 6.5956C5.03924 6.35355 5.13581 6.12167 5.30701 5.95056C5.47821 5.77945 5.71014 5.68299 5.95219 5.68225C6.19424 5.6815 6.42676 5.77652 6.59902 5.94657L9.16568 8.51323"/></symbol><symbol id="i-insta" viewBox="0 0 16 16"><path d="M5.66683 2.33301H10.3335C12.1744 2.33301 13.6668 3.82539 13.6668 5.66634V10.333C13.6668 12.174 12.1744 13.6663 10.3335 13.6663H5.66683C3.82588 13.6663 2.3335 12.174 2.3335 10.333V5.66634C2.3335 3.82539 3.82588 2.33301 5.66683 2.33301Z"/><path d="M10.6668 7.99967C10.6668 9.47243 9.47292 10.6663 8.00016 10.6663C6.5274 10.6663 5.3335 9.47243 5.3335 7.99967C5.3335 6.52692 6.5274 5.33301 8.00016 5.33301C9.47292 5.33301 10.6668 6.52692 10.6668 7.99967Z"/><circle cx="11.5" cy="4.5" r=".6" fill="currentColor" stroke="none"/></symbol></svg>
+<!-- loader: same clip path/plate as the 3D module (clip-local y-up coords; pose = poseA/poseB) -->
+<div class="loader" id="loader" role="status" aria-label="로딩 중"><div class="box">
+  <svg viewBox="-3 -3 6 6" aria-hidden="true" focusable="false">
+    <!-- wordmark in Figma px (1 unit = 35.03px in the small box); x: the box centre sits 6.75px right of the drawing's -->
+    <g transform="scale(.02855)"><text class="word" x="6.75" y="0">PAPERSEOUL</text></g>
+    <g transform="scale(1,-1)">
+      <g transform="translate(-0.6 -0.2) rotate(10.313) translate(-0.46 1.88)"><path class="w" pathLength="1" d="M1 -1.27V-3.22A0.5 0.5 0 0 0 0 -3.22V-0.4A0.4165 0.33 0 0 0 0.833 -0.4V-2.58A0.3415 0.3415 0 0 0 0.15 -2.58V-1.36"/><path class="wi" pathLength="1" d="M1 -1.27V-3.22A0.5 0.5 0 0 0 0 -3.22V-0.4A0.4165 0.33 0 0 0 0.833 -0.4V-2.58A0.3415 0.3415 0 0 0 0.15 -2.58V-1.36"/><path class="pl" pathLength="1" d="M-0.133 -1.16H0.267V-0.807H0.6465A0.4035 0.4035 0 0 1 0.6465 0H-0.083Q-0.133 0 -0.133 -0.05ZM0.267 -0.54H0.55A0.15 0.15 0 0 1 0.55 -0.24H0.267Z"/></g>
+      <g class="b" transform="translate(0.6 0.2) rotate(-24.064) translate(-0.46 1.88)"><path class="w" pathLength="1" d="M1 -1.27V-3.22A0.5 0.5 0 0 0 0 -3.22V-0.4A0.4165 0.33 0 0 0 0.833 -0.4V-2.58A0.3415 0.3415 0 0 0 0.15 -2.58V-1.36"/><path class="wi" pathLength="1" d="M1 -1.27V-3.22A0.5 0.5 0 0 0 0 -3.22V-0.4A0.4165 0.33 0 0 0 0.833 -0.4V-2.58A0.3415 0.3415 0 0 0 0.15 -2.58V-1.36"/><path class="pl" pathLength="1" d="M-0.133 -1.16H0.267V-0.807H0.6465A0.4035 0.4035 0 0 1 0.6465 0H-0.083Q-0.133 0 -0.133 -0.05ZM0.267 -0.54H0.55A0.15 0.15 0 0 1 0.55 -0.24H0.267Z"/></g>
+      <!-- link: at this crossing B's loop passes behind A (as in the 3D, where B is tilted on its long axis),
+           so A's wire is drawn again on top, clipped to the crossing; it shares A's draw timing -->
+      <clipPath id="ldLink" clipPathUnits="userSpaceOnUse"><circle cx="0.179" cy="-1.532" r="0.15"/></clipPath>
+      <g class="link" clip-path="url(#ldLink)"><g transform="translate(-0.6 -0.2) rotate(10.313) translate(-0.46 1.88)"><path class="w" pathLength="1" d="M1 -1.27V-3.22A0.5 0.5 0 0 0 0 -3.22V-0.4A0.4165 0.33 0 0 0 0.833 -0.4V-2.58A0.3415 0.3415 0 0 0 0.15 -2.58V-1.36"/><path class="wi" pathLength="1" d="M1 -1.27V-3.22A0.5 0.5 0 0 0 0 -3.22V-0.4A0.4165 0.33 0 0 0 0.833 -0.4V-2.58A0.3415 0.3415 0 0 0 0.15 -2.58V-1.36"/></g></g>
+    </g>
+  </svg>
+</div><div class="stack" aria-hidden="true"><div class="tilt"><div class="ring"></div></div></div></div>
+<script>
+(function(){
+  var root = document.documentElement, el = document.getElementById('loader'), done = false;
+  root.classList.add('has-loader', 'is-loading');
+  var behind = function(on){ document.querySelectorAll('.top, main').forEach(function(n){ n.inert = on; }); }; // no Tab focus behind the overlay
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 로딩3: the work photos become a stack of paper sheets that opens into a turning ring and folds back before the clip is drawn
+  var ring = el.querySelector('.ring');
+  // 18 sheets 20deg apart fill the ring about as densely as the ref; each photo comes round three times
+  var photos = ['hololive', 'house-of-cj', 'berry-good', 'kream', 'lotteria', 'kream-2'], names = photos.concat(photos, photos);
+  if (!reduce) names.forEach(function(name, i){
+    var sheet = document.createElement('div'), a = 360 / names.length * i;
+    sheet.className = 'sheet'; sheet.a = a;
+    sheet.style.setProperty('--a', a + 'deg');
+    sheet.innerHTML = '<div class="front"><img src="assets/loader/' + name + '.jpg" alt=""></div><div class="back"><img src="assets/loader/' + name + '.jpg" alt=""></div>';
+    ring.appendChild(sheet);
+  });
+  // one by one, front-most first, each sheet glides into the middle facing front and is gone into the black pile, which grows as they land
+  var W = 50, M = 3.6, ST = .08, F = .42; // ring deg/s (CSS spin 1000deg/20s), first leaves at M s, then every ST s, F s in flight (CSS fold)
+  var norm = function(x){ x %= 360; return x > 180 ? x - 360 : x <= -180 ? x + 360 : x; };
+  var sheets = [].slice.call(ring.children).sort(function(p, q){ return Math.abs(norm(p.a + W * M)) - Math.abs(norm(q.a + W * M)); });
+  var stack = el.querySelector('.stack'), box = el.querySelector('.box');
+  var s0 = Math.min(1, 1.4 * parseFloat(getComputedStyle(stack).getPropertyValue('--s'))); // ~ the front ring card's on-screen size (perspective)
+  var first = M + F, last = M + (sheets.length - 1) * ST + F;
+  sheets.forEach(function(sheet, k){
+    var leave = M + k * ST, land = leave + F;
+    sheet.style.setProperty('--d', leave + 's');
+    sheet.style.setProperty('--b', (sheet.a + norm(-W * land - sheet.a)) + 'deg'); // faces front at landing: own turn + ring turn = 0 (mod 360), the short way
+  });
+  if (sheets.length) { // the small black pile appears as the first sheet lands
+    el.style.setProperty('--s0', s0); // landing size of every sheet and starting size of the pile
+    box.style.animation = 'boxHide ' + first + 's, grow 1s cubic-bezier(.5,0,.75,0) ' + (last + .07) + 's both'; // grows once the last is in, speeding up hard all the way (ease-in quart) (CSS --lead: drawing starts as it ends)
+  }
+  var lead = parseFloat(getComputedStyle(el).getPropertyValue('--lead')) || 0; // seconds the ring adds in front of the drawing
+  window.hideLoader = function(){
+    if (done) return;
+    done = true;
+    el.classList.add('open'); // the box grows to full screen (0.9s), then the overlay fades into the page
+    setTimeout(function(){
+      window.loaderDone = true;
+      root.classList.remove('is-loading');
+      el.classList.add('done');
+      behind(false);
+      document.dispatchEvent(new Event('loaderdone'));
+    }, reduce ? 300 : 900);
+  };
+  setTimeout(window.hideLoader, 12000); // safety net first (after the drawing ends at lead+2.8 = 8.7s): never trap the page behind the loader
+  document.addEventListener('DOMContentLoaded', function(){ if (!window.loaderDone) behind(true); });
+  var loaded = new Promise(function(r){ document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }); });
+  var drawn = new Promise(function(r){ setTimeout(r, reduce ? 0 : 2900 + lead * 1000); }); // CSS + above: ring fades in 0.1-1.1s, ring levels 1.2-3.4s, sheets land one by one 4.02-5.38s, pile grows 5.45-6.45s, drawing lead+0.5 to lead+2.8s
+  Promise.all([loaded.then(function(){ return document.fonts && document.fonts.ready; }), drawn]).then(window.hideLoader, window.hideLoader);
+})();
+</script>
+
+<header class="top">
+  <a href="#" aria-label="PAPER SEOUL, 처음으로"><span class="brand" role="img" aria-label="PAPER SEOUL"><i class="b1"></i><i class="b2"></i></span></a>
+  <div class="right">
+    <button type="button" id="menuBtn" class="pill" aria-haspopup="dialog"><span>Menu</span><span aria-hidden="true">→</span></button>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="layer wordmark" aria-hidden="true"><span>PAPER SEOUL</span></div>
+<div class="layer herofoot">
+  <p class="hint">브랜드의 메시지를 생생한 경험으로 구현하는<br>크리에이티브 에이전시, 페이퍼서울</p>
+</div>
+<div class="layer between">
+  <p class="lead"><span class="pclip" aria-hidden="true"></span><span class="l1">페이퍼서울은 브랜드의 메시지를 생생한 </span>경험으로 구현하는 크리에이티브 에이전시입니다. 하나의 아이디어가 실제 현장의 경험으로 이어질 수 있도록 기획과 디자인, 공간 설계부터 현장 운영까지 End-to-End 서비스를 제공하며, 새로운 시선과 완성도 높은 실행력으로 브랜드가 가장 빛나는 순간을 만들어 갑니다.</p>
+  <div class="row"><a class="pill" href="#"><span>ABOUT US</span><span aria-hidden="true">→</span></a></div>
+</div>
+
+<main>
+  <div class="spacer" data-k="0" style="--h:210vh"></div>
+  <div class="spacer" data-k="1" style="--h:230vh"></div>
+
+  <section class="stmt" data-k="2" aria-labelledby="stmtTitle">
+    <div class="pin">
+      <svg class="pfill" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="pgrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900">
+            <stop offset="0" stop-color="#E0EFFE"/><stop offset=".12" stop-color="#D4E9FE"/><stop offset=".22" stop-color="#B2D5FF"/><stop offset=".32" stop-color="#7EB9FD"/><stop offset=".42" stop-color="#3E95F6"/><stop offset=".52" stop-color="#1572DC"/><stop offset=".62" stop-color="#054896"/><stop offset=".72" stop-color="#03244D"/><stop offset=".87" stop-color="#010810"/><stop offset="1" stop-color="#010206"/>
+          </linearGradient>
+          <mask id="pmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
+            <g id="pshape"><g transform="scale(1,-1) translate(-0.46 1.88)"><path fill="#fff" fill-rule="evenodd" d="M-0.133 -1.16H0.267V-0.807H0.6465A0.4035 0.4035 0 0 1 0.6465 0H-0.083Q-0.133 0 -0.133 -0.05ZM0.267 -0.54H0.55A0.15 0.15 0 0 1 0.55 -0.24H0.267Z"/><path fill="none" stroke="#fff" stroke-width="0.12" stroke-linecap="round" stroke-linejoin="round" d="M1 -1.27V-3.22A0.5 0.5 0 0 0 0 -3.22V-0.4A0.4165 0.33 0 0 0 0.833 -0.4V-2.58A0.3415 0.3415 0 0 0 0.15 -2.58V-1.36"/></g></g>
+          </mask>
+        </defs>
+        <circle class="ring"/><circle class="ring"/>
+        <rect width="100%" height="100%" fill="url(#pgrad)" mask="url(#pmask)"/>
+      </svg>
+      <div class="stmt-copy">
+        <h2 class="stmt-title" id="stmtTitle">Beyond the Familiar,<br>Into the Experience.</h2>
+        <p class="stmt-sub">페이퍼서울은 익숙함을 넘어, 새로운 경험을 만듭니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reels" data-k="3" aria-label="작업 영상">
+    <div class="reels-pin">
+      <article class="reel">
+        <!-- shortcut: portrait (9:16) source is cover-cropped to the landscape frame, faces kept by object-position; a landscape cut would fit better on desktop -->
+        <video src="assets/work-video/gotgot.mp4" poster="assets/work-video/gotgot.jpg" muted loop playsinline preload="none" aria-hidden="true" style="object-position:50% 35%"></video>
+        <div class="reel-cap"><h3 class="reel-name">곳곳산책 올빙고데이</h3><p class="reel-meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EVENT · 2026</p></div>
+      </article>
+      <article class="reel">
+        <video src="assets/work-video/mlb.mp4" poster="assets/work-video/mlb.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <div class="reel-cap"><h3 class="reel-name">MLB HANNAM FLAGSHIP STORE</h3><p class="reel-meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>OPENING PARTY · BRAND EVENT</p></div>
+      </article>
+      <article class="reel">
+        <video src="assets/work-video/benz.mp4" poster="assets/work-video/benz.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <div class="reel-cap"><h3 class="reel-name">MERCEDES-BENZ</h3><p class="reel-meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>BRAND EVENT · 2024</p></div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="menu" id="menu" aria-label="메뉴">
+  <div class="bar"><span aria-label="PAPER SEOUL"><span class="brand" role="img" aria-label="PAPER SEOUL"><i class="b1"></i><i class="b2"></i></span></span><button type="button" id="menuClose" class="pill"><span>Close</span><span aria-hidden="true">×</span></button></div>
+  <nav>
+    <a href="#"><span class="no">01</span>ABOUT</a>
+    <a href="#works"><span class="no">02</span>WORK</a>
+    <a href="#"><span class="no">03</span>PEOPLE</a>
+    <a href="#contact"><span class="no">04</span>CONTACT</a>
+  </nav>
+  <div class="contacts">
+    <a href="mailto:work@paperseoul.kr"><svg aria-hidden="true"><use href="#i-clip"/></svg>work@paperseoul.kr</a>
+    <a href="https://www.instagram.com/paperseoul.kr/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg>@paperseoul.kr</a>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var d = document.getElementById('menu');
+  if (document.fonts) ['600 1em Oswald', '300 1em Oswald'].forEach(function(f){ document.fonts.load(f).catch(function(){}); }); // only the closed dialog uses Oswald: fetch it before the first open
+  document.getElementById('menuBtn').addEventListener('click', function(){ d.showModal ? d.showModal() : d.setAttribute('open',''); });
+  document.getElementById('menuClose').addEventListener('click', function(){ d.close ? d.close() : d.removeAttribute('open'); });
+  d.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', function(){ d.close ? d.close() : d.removeAttribute('open'); }); });
+
+  // statement: scroll-driven spin + zoom of the P clip mask (crisp at any scale: the SVG redraws, nothing is bitmap-scaled)
+  var st = document.querySelector('.stmt');
+  if (st) {
+    var pin = st.querySelector('.pin'), svg = st.querySelector('.pfill'), shape = st.querySelector('#pshape'), grad = st.querySelector('#pgrad'),
+        mask = st.querySelector('#pmask'), rings = st.querySelectorAll('.ring'), title = st.querySelector('.stmt-copy'), fill = st.querySelector('.pfill rect'),
+        topbar = document.querySelector('.top'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, SW = 0, SH = 0, queued = false;
+    var ease = function(v){ v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+    var size = function(){
+      SW = pin.clientWidth; SH = pin.clientHeight;
+      svg.setAttribute('viewBox', '0 0 ' + SW + ' ' + SH);
+      grad.setAttribute('y2', SH); mask.setAttribute('width', SW); mask.setAttribute('height', SH);
+      [0.3, 0.46].forEach(function(k, i){ rings[i].setAttribute('cx', SW / 2); rings[i].setAttribute('cy', SH / 2); rings[i].setAttribute('r', SH * k); });
+    };
+    var draw = function(){
+      queued = false;
+      var r = st.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - SH)));
+      var z = still ? 1 : ease((p - 0.05) / 0.55), unit = 0.38 * SH / 4.2;   // the clip starts 38% of the view tall
+      var s = unit * Math.exp(Math.log(75) * z * z);                          // slow start, then rushes in until the plate covers the view
+      var fx = -0.393 * z, fy = -1.3 * z;                                     // zoom focus slides from the clip centre to the plate's solid bar
+      shape.setAttribute('transform', 'translate(' + SW / 2 + ' ' + SH / 2 + ') rotate(' + (90 + 180 * z) + ') scale(' + s + ') translate(' + (-fx) + ' ' + (-fy) + ')');
+      var ro = still ? 0 : 1 - ease(p / 0.2);
+      rings.forEach(function(c){ c.style.opacity = ro; });
+      fill.style.opacity = still ? 1 : ease(-r.top / (0.05 * (r.height - SH))); // cross-fades with the 3D clip, which lands in this exact pose as the section pins
+      var t = still ? 1 : ease((p - 0.55) / 0.25);
+      title.style.clipPath = 'inset(0 ' + (100 - t * 100).toFixed(2) + '% 0 0)';
+      topbar.classList.toggle('on-fill', r.top <= topbar.offsetHeight && r.bottom >= SH); // dark logo, no dark header fade: the top of the statement is pale sky throughout
+    };
+    var queue = function(){ if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    size(); draw();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', function(){ size(); queue(); });
+  }
+
+  // work reels (ref ghuynguyen): pinned stage. While the section rises the window opens (--e); once pinned, each next
+  // video sweeps up behind a curved edge (ellipse centred on the bottom edge grows past the top corners).
+  // A video loads/plays only while its layer is on screen (preload none until then); reduced motion keeps the posters still
+  var reelSec = document.querySelector('.reels'), reelPin = reelSec.querySelector('.reels-pin'), reels = [].slice.call(reelSec.querySelectorAll('.reel'));
+  var HOLD = 0.6, SWEEP = 0.7; // viewport heights per still / per sweep; CSS .reels height = 100vh + 3 x HOLD + 2 x SWEEP
+  var ez = function(v){ return v * v * (3 - 2 * v); };
+  var stage = { cur: 0, p: 0, live: false }, glDraw = null, glRaf = 0;
+  function reelFx(){
+    if (still) return;
+    var vh = innerHeight, r = reelSec.getBoundingClientRect(), live = r.bottom > 0 && r.top < vh;
+    reelPin.style.setProperty('--e', Math.max(0, Math.min(1, r.top / vh)).toFixed(4));
+    var s = Math.max(0, -r.top) / vh;
+    var f = reels.map(function(el, i){ return i ? ez(Math.max(0, Math.min(1, (s - i * HOLD - (i - 1) * SWEEP) / SWEEP))) : 1; }); // sweep-in of each layer
+    reels.forEach(function(el, i){
+      var push = f[i + 1] || 0, v = el.querySelector('video');
+      if (i) {
+        el.style.clipPath = f[i] >= 1 ? 'none' : 'ellipse(70% ' + (f[i] * 145).toFixed(2) + '% at 50% 100%)'; // 145%: the curve clears the top corners (same curve in the shader)
+        el.style.setProperty('--rise', (1 - f[i]).toFixed(4));
+      }
+      el.style.setProperty('--push', push.toFixed(4));
+      // cut the next layer's curve out of this one: with WebGL the layers are see-through, so a covered caption would show
+      var cut = push > 0.001 && push < 1 ? 'radial-gradient(70% ' + (push * 145).toFixed(2) + '% at 50% 100%, transparent 99.5%, #000 100%)' : 'none';
+      el.style.webkitMaskImage = el.style.maskImage = cut;
+      el.style.visibility = push >= 1 ? 'hidden' : '';
+      var show = live && f[i] > 0 && push < 1;
+      if (show && v.paused) { var pl = v.play(); if (pl) pl.catch(function(){}); } else if (!show && !v.paused) v.pause();
+      if (f[i] >= 1) stage.cur = i;
+    });
+    stage.p = f[stage.cur + 1] || 0; stage.live = live;
+    if (glDraw && live && !glRaf) glRaf = requestAnimationFrame(glTick);
+  }
+  function glTick(){ glRaf = 0; if (glDraw && stage.live && glDraw()) glRaf = requestAnimationFrame(glTick); }
+
+  // WebGL stage (ref ghuynguyen): same curved sweep, plus an RGB split and a slight stretch along the edge while it moves.
+  // Falls back to the DOM videos above when WebGL is missing or the textures are blocked (file:// pages taint them)
+  (function(){
+    if (still) return;
+    var cv = document.createElement('canvas'), gl = cv.getContext('webgl', { antialias: false, alpha: false });
+    if (!gl) return;
+    cv.className = 'reels-gl'; cv.setAttribute('aria-hidden', 'true');
+    var vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    var fs = [
+      'precision mediump float;varying vec2 v;',
+      'uniform sampler2D uA,uB;uniform vec2 uRes,uSA,uSB,uPA,uPB;uniform float uP;',
+      // object-fit: cover with object-position (pos in y-up texture space)
+      'vec2 cover(vec2 uv,vec2 s,vec2 pos){float rc=uRes.x/uRes.y,rt=s.x/s.y;vec2 k=rc>rt?vec2(1.,rt/rc):vec2(rc/rt,1.);return uv*k+(1.-k)*pos;}',
+      'vec3 split(sampler2D t,vec2 uv,vec2 s,vec2 pos,vec2 o){return vec3(texture2D(t,cover(uv+o,s,pos)).r,texture2D(t,cover(uv,s,pos)).g,texture2D(t,cover(uv-o,s,pos)).b);}',
+      'void main(){',
+      '  float p=uP,ry=max(p*1.45,.0001);',
+      '  float e=pow((v.x-.5)/.7,2.)+pow(v.y/ry,2.);',           // ellipse(70% ry at 50% 100%): <1 = incoming video
+      '  float w=(1.-smoothstep(0.,.22,abs(sqrt(e)-1.)))*sin(p*3.14159);', // edge band, strongest mid-sweep
+      '  vec2 o=vec2((v.x-.5)*.05,.03)*w;',                       // channel offset: up along the edge, outward at the sides
+      '  vec2 ua=(v-.5)/(1.+.06*p)+.5; ua.y-=w*.03;',               // outgoing: slow push-in, dragged down at the edge
+      '  vec2 ub=v+vec2(0.,(1.-p)*.15); ub.y+=w*.07;',               // incoming: rises 15%, stretched toward the edge
+      '  vec3 a=split(uA,ua,uSA,uPA,o*.6)*(1.-.4*p);',
+      '  vec3 b=split(uB,ub,uSB,uPB,o);',
+      '  vec3 c=mix(a,b,smoothstep(1.006,.994,e));',
+      '  gl_FragColor=vec4(c*(1.-.5*v.x),1.);',           // caption shade, as the DOM gradient
+      '}'
+    ].join('\n');
+    var sh = function(type, src){ var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    var a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs), prog = gl.createProgram();
+    if (!a || !b) return;
+    gl.attachShader(prog, a); gl.attachShader(prog, b); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['uA', 'uB', 'uRes', 'uSA', 'uSB', 'uPA', 'uPB', 'uP'].forEach(function(n){ U[n] = gl.getUniformLocation(prog, n); });
+    gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    var tex = [0, 1].map(function(){ var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); });
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(3)); // 1px black until a frame lands (no "not renderable" warnings)
+      return t; });
+    // per reel: the video once it has frames, its poster until then; object-position from the inline style (portrait reel)
+    var src = reels.map(function(el){
+      var vid = el.querySelector('video'), img = new Image(), m = (vid.style.objectPosition || '50% 50%').match(/([\d.]+)%\s+([\d.]+)%/);
+      img.src = vid.poster;
+      return { vid: vid, img: img, pos: [m[1] / 100, 1 - m[2] / 100] };
+    });
+    var pick = function(s){ return s.vid.readyState >= 2 ? [s.vid, s.vid.videoWidth, s.vid.videoHeight] : s.img.complete && s.img.naturalWidth ? [s.img, s.img.naturalWidth, s.img.naturalHeight] : null; };
+    var upload = function(unit, s, size, pos){
+      var e = pick(s); if (!e) return false;
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex[unit]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, e[0]); // throws SecurityError on file:// (tainted)
+      gl.uniform2f(size, e[1], e[2]); gl.uniform2f(pos, s.pos[0], s.pos[1]);
+      return true;
+    };
+    var fallback = function(){ glDraw = null; reelSec.classList.remove('gl'); cv.remove(); };
+    glDraw = function(){
+      var k = Math.min(devicePixelRatio || 1, 1.5), W = Math.round(cv.clientWidth * k), H = Math.round(cv.clientHeight * k);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
+      var nx = stage.cur + 1, p = stage.p;
+      try {
+        if (!upload(0, src[stage.cur], U.uSA, U.uPA)) return true; // nothing decoded yet: keep the DOM poster, try next frame
+        if (!(p > 0 && src[nx] && upload(1, src[nx], U.uSB, U.uPB))) p = 0; // no sweep (or its frame not ready): draw the current reel only
+      } catch (err) { fallback(); return false; }
+      gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uP, p);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!reelSec.classList.contains('gl')) reelSec.classList.add('gl'); // first good frame: hand over from the DOM videos
+      return true;
+    };
+    reelPin.insertBefore(cv, reelPin.firstChild);
+  })();
+  addEventListener('scroll', reelFx, { passive: true }); addEventListener('resize', reelFx); reelFx();
+})();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const smooth = v => v * v * (3 - 2 * v);
+const win = (t, a, b) => smooth(clamp01((t - a) / (b - a)));
+const backOut = v => { const c = 1.7; const x = v - 1; return v <= 0 ? 0 : 1 + (c + 1) * x * x * x + c * x * x; };
+
+const canvas = $('#gl');
+const L = { word: $('.wordmark'), foot: $('.herofoot'), between: $('.between') };
+const header = $('.top'), stmt = $('.stmt');
+
+// Intro paragraph split into word spans for the scroll reveal (spaces stay plain text, so wrapping is unchanged)
+const words = [], wordR = [];
+(function split(el){
+  for (const n of [...el.childNodes]) {
+    if (n.nodeType === 1) { split(n); continue; }
+    if (n.nodeType !== 3) continue;
+    const frag = document.createDocumentFragment();
+    for (const part of n.textContent.split(/(\s+)/)) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) { frag.append(part); continue; }
+      const w = document.createElement('span'); w.className = 'w'; w.textContent = part;
+      frag.append(w); words.push(w);
+    }
+    n.replaceWith(frag);
+  }
+})(L.between.querySelector('.lead'));
+
+/* scroll -> t */
+const keys = [...document.querySelectorAll('[data-k]')];
+let anchors = [];
+function measure(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  anchors = keys.map(el => Math.min(el.getBoundingClientRect().top + scrollY, max));
+}
+function scrollT(){
+  const y = scrollY;
+  for (let i = 0; i < anchors.length - 1; i++) if (y < anchors[i + 1]) return i + clamp01((y - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]));
+  return anchors.length - 1;
+}
+function setLayer(el, o, blur){
+  el.style.opacity = o.toFixed(3);
+  el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+}
+// t 0.18 -> 0.66 is ~one view height of scroll (spacer 0 = 210vh per t unit): linear, so the sky moves with the content
+const skyOut = t => clamp01((t - 0.18) / 0.48);
+function updateDOM(t){
+  // the sky scrolls away with the page (ref sharplink): it rises one view height at scroll speed, so its pale bottom fills the
+  // screen through the blue band instead of cross-fading (dark over pale went grey); same shift as uShift in the 3D backdrop
+  const hOut = skyOut(t);
+  setLayer(L.word, 1, 0);
+  L.word.style.transform = `translate3d(0,${(-hOut * 100).toFixed(2)}vh,0)`;
+  setLayer(L.foot, 1 - win(t, 0.08, 0.3), 0);
+  const bIn = win(t, 0.78, 1.05), bOut = win(t, 1.55, 1.8);
+  setLayer(L.between, bIn * (1 - bOut), (1 - bIn) * 10 + bOut * 10);
+  // words light up in reading order over a 3-word-wide front while t runs .95 -> 1.45 (Intro is in by 1.05, fades from 1.55)
+  const front = clamp01((t - 0.95) / 0.5) * (words.length + 3);
+  for (let i = 0; i < words.length; i++) {
+    const r = clamp01((front - i) / 3).toFixed(2);
+    if (wordR[i] !== r) { wordR[i] = r; words[i].style.setProperty('--r', r); }
+  }
+  // pale page from the hero dissolve until Work covers the screen (t caps at 2 = Work top at the viewport top);
+  // header goes dark over it from mid-dissolve until Work's black top reaches it, then the dark fade takes over
+  document.body.classList.toggle('sky', t > 0.18 && t < 2);
+  header.classList.toggle('on-sky', t > 0.5 && t < 1.96); // the rising sky turns pale under the header at ~70% of its shift
+  header.classList.toggle('solid', t >= 1.96);
+  canvas.classList.toggle('over', t > 1.6);
+}
+
+let renderer = null;
+function start(){
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { renderer = null; }
+  if (!renderer) {
+    canvas.style.display = 'none';
+    measure(); addEventListener('resize', measure);
+    const loop = () => { requestAnimationFrame(loop); updateDOM(scrollT()); }; loop();
+  } else init();
+}
+// 로딩3: the paper ring turns on the compositor, so the heavy 3D start-up (context, shaders, env map: ~1.5s of main thread)
+// is held until the ring's first frames are up and handed to the compositor; any later it would run into the line drawing (main-thread) at 6.4s
+const RING_AT = 600; // ms after navigation: the ring is fading in (CSS .stack .1-1.1s)
+const holdFor = !reduce && document.documentElement.classList.contains('has-loader') && !window.loaderDone ? RING_AT - performance.now() : 0;
+if (holdFor > 0) setTimeout(start, holdFor); else start();
+
+function init(){
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  camera.position.set(0, 0, 11);
+  const HALF = Math.tan(THREE.MathUtils.degToRad(16)) * 11;
+
+  // studio reflections for chrome
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = new THREE.Scene(); env.background = new THREE.Color(0);
+  const box = (w, h, x, y, z, k, r = 1, g = 1, b = 1, to = env) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k * r, k * g, k * b), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); to.add(m); };
+  // cool steel-blue strips, like brushed chrome under a blue studio light
+  box(0.8, 12, -5, 0, -5, 4, 0.55, 0.72, 1.0);
+  box(0.8, 12, 5.5, -1, 4.5, 4, 0.78, 0.86, 1.0);
+  box(9, 0.6, 0, -6.5, -3, 2.5, 0.45, 0.6, 0.9);
+  box(12, 2.2, 0, 7, 2, 6); box(1.4, 12, -7, 0, 3, 4.5); box(1.2, 12, 7, 1, -2, 3); box(7, 7, 0, 0, 9, 1.15); box(4, .7, 4, -6, 4, 2.2);
+  scene.environment = pmrem.fromScene(env, 0.02).texture;
+  // 시안2 hero: clear-acrylic studio (Figma ref 206:239): white softbox strips (long highlights) over a dark room (clear
+  // faces, crisp rims), a faint grey-blue fill, and lamps for the bright specks (시안3: blue).
+  // The glass blends from this to the steel studio above as it turns to steel (uEnvMix), so the steel sections are unchanged
+  const envG = new THREE.Scene(); envG.background = new THREE.Color(0.03, 0.034, 0.042);
+  box(18, 12, 0, 1, 9.5, 0.12, 0.86, 0.91, 1, envG); // faint fill behind the camera
+  box(1.2, 10, -2.6, 0, 9, 8, 1, 1, 1, envG); box(0.8, 10, 3.2, 0.5, 8.6, 6, 1, 1, 1, envG); box(11, 0.9, 0, 3.4, 8.8, 6, 1, 1, 1, envG);
+  box(14, 2.6, 0, 7, 1, 9, 1, 1, 1, envG); box(1.6, 12, -7, 0, 2, 6, 1, 1, 1, envG); box(1.2, 12, 7, 0, 0, 5, 1, 1, 1, envG);
+  box(10, 1, 0, -6.5, 1, 2.2, 0.9, 0.94, 1, envG);
+  for (const [x, y, z, s] of [[3, 3.5, 6, 1.6], [-3.5, -2, 6.5, 1.4], [5, -1.2, 4, 1.4], [-2, 4.5, 5, 1.2], [1.2, -4, 6, 1.4], [-5.5, 1.5, 3, 1.4], [0.6, 1.4, 8, 1.1]])
+    box(s, s, x, y, z, 60, 0.18, 0.55, 1, envG); // 시안3: the amber specks turn electric blue (ref 235:2042)
+  // shortcut: temporary preview, ?steel turns the hero clips into liquid chrome (Figma ref 212:317); make CHROME the default if kept.
+  // Its studio is a sky dome, since the clips keep turning and every face sweeps all round: bright sky panels all the way round
+  // just above eye level (face-on plates mirror these), a near-black horizon band under them (the black streak chrome shows
+  // as the clips tilt), dark cool-grey gaps for contrast, a bright top, a mid-grey floor, white strips for the rims
+  const CHROME = new URLSearchParams(location.search).has('steel');
+  const envC = new THREE.Scene(); envC.background = new THREE.Color(0.09, 0.11, 0.14);
+  for (const [x, z] of [[0, 9], [0, -9], [9, 0], [-9, 0]]) {
+    box(19, 3.2, x, -2.6, z, 0.005, 1, 1, 1, envC);   // horizon band (square ring)
+    box(14, 5, x, 2.6, z, 1.5, 0.86, 0.92, 1, envC);  // sky panel above it
+  }
+  box(30, 30, 0, -9, 0, 0.45, 0.9, 0.95, 1, envC); box(12, 12, 0, 9, 0, 4, 1, 1, 1, envC);               // floor, top softbox
+  box(1.2, 12, -8.5, 2, 2, 6, 1, 1, 1, envC); box(1, 12, 8.5, 2, -1, 5, 1, 1, 1, envC);                 // side strips: rim highlights
+  box(0.8, 7, -2.4, 1.5, 8.8, 6, 1, 1, 1, envC); box(0.5, 6, 2.8, 1, 8.6, 5, 1, 1, 1, envC);            // narrow strips across the faces
+  const glassEnv = pmrem.fromScene(CHROME ? envC : envG, 0.02).texture; // same PMREM size as the steel one: same cube-UV layout
+
+  /* big wordmark drawn inside the 3D scene, behind the clips, so the glass can bend it */
+  const BACK_Z = -3;
+  const BACK_HALF = Math.tan(THREE.MathUtils.degToRad(16)) * (11 - BACK_Z);
+  const textCanvas = document.createElement('canvas');
+  const textCtx = textCanvas.getContext('2d');
+  const textTex = new THREE.CanvasTexture(textCanvas);
+  textTex.anisotropy = 8;
+  textTex.colorSpace = THREE.SRGBColorSpace; // canvas holds final sRGB pixels, same compositing as the DOM wordmark
+  const backMat = new THREE.ShaderMaterial({
+    // uFade: loader hand-off in from uBg (black); uGone: scroll dissolve out to uSky (Intro background)
+    uniforms: { map: { value: textTex }, uFade: { value: 1 }, uGone: { value: 0 }, uShift: { value: 0 }, uBg: { value: new THREE.Color('#010206') }, uSky: { value: new THREE.Color('#E0EFFE') }, uPx: { value: 1 } },
+    vertexShader: 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: [
+      'uniform sampler2D map; uniform float uFade; uniform float uGone; uniform float uShift; uniform vec3 uBg; uniform vec3 uSky; uniform float uPx; varying vec2 vUv;',
+      'float hash(vec2 p){ vec3 q = fract(p.xyx * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }', // no sin(): no precision patterns on mobile GPUs
+      'void main(){',
+      '  vec2 uv = vec2(vUv.x, vUv.y - uShift);',
+      '  vec3 c = mix(uBg, mix(texture2D(map, uv).rgb, uSky, smoothstep(0.8, 1.0, uGone)), uFade);', // clamp-to-edge: the pale bottom row fills in while the sky rises; uSky only settles the last bit
+      // film grain over fog + wordmark, under the clips (Figma Grain layer). Added in sRGB so it reads the same on screen and in
+      // the glass's linear transmission pre-pass, where colorspace_fragment is a no-op. 시안3: half the 시안2 amount (the ref sky is
+      // smooth); the black top (#010206) clips its darker half, so it is fainter still there
+      '  vec3 s = sRGBTransferOETF(vec4(c, 1.0)).rgb + (hash(floor(gl_FragCoord.xy / uPx)) - 0.5) * 0.03 * uFade * (1.0 - uGone);',
+      '  gl_FragColor = sRGBTransferEOTF(vec4(s, 1.0));',
+      '  #include <colorspace_fragment>',
+      '}'
+    ].join('\n')
+  });
+  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), backMat);
+  backdrop.position.z = BACK_Z;
+  // once the hero has dissolved, the backdrop is the flat Intro sky: it stays in the glass's transmission pass (so the clear
+  // Intro clip refracts #E0EFFE, not three's white .5 fill) but skips the screen pass, where the page's own #E0EFFE shows
+  // (body.sky) and later sections must not be covered once #gl goes over them
+  backdrop.onBeforeRender = r => { backMat.colorWrite = r.getRenderTarget() !== null || backMat.uniforms.uGone.value < 0.999; };
+  scene.add(backdrop);
+  /* 시안3 blue-sky hero (Figma ref 235:2042): black at the top, electric blue rising to pale sky at the bottom. SKY is sampled
+     down the ref's edge; a dark ellipse hanging from the top centre makes the middle lag the sides, as in the ref.
+     The wordmark is sharp, with a horizontal blue -> white -> blue fill and a soft blue glow. Sizes on the Figma 1440 grid */
+  const SKY = [[0, '#010206'], [0.13, '#010810'], [0.28, '#03244D'], [0.38, '#054896'], [0.48, '#1572DC'], [0.58, '#3E95F6'], [0.68, '#7EB9FD'], [0.78, '#B2D5FF'], [0.88, '#D4E9FE'], [1, '#E0EFFE']]; // same stops as CSS --hero
+  const TYPE = [[0, '#3B94FC'], [0.16, '#9CCBFC'], [0.42, '#FFFFFF'], [0.66, '#FFFFFF'], [0.84, '#BEE0FB'], [1, '#3E96F9']]; // same stops as CSS --type
+  const WORD = 'PAPER SEOUL';
+  // the wordmark band never depends on the viewport (the canvas is always 1800 wide), so it is drawn once per font load;
+  // a resize only repaints the sky and places the cached band on its centre line
+  const BW = 1800, U = BW / 1440;
+  const band = document.createElement('canvas'), bandCtx = band.getContext('2d');
+  const canBlur = 'filter' in CanvasRenderingContext2D.prototype; // shortcut: without canvas filter (older Safari) the glow is skipped
+  let bandTop = 0, bandReady = false, bandFontOk = false; // bandTop: the band's top edge relative to the canvas centre line
+  function drawBand(){
+    // Figma 235:1412 hero type: Nobile 180, tracking -7 (at 1440)
+    const font = `${Math.round(180 * U)}px Nobile, sans-serif`, spacing = `${(-7 * U).toFixed(1)}px`;
+    bandFontOk = !document.fonts || document.fonts.check(font);
+    bandCtx.font = font; bandCtx.letterSpacing = spacing;
+    const m = bandCtx.measureText(WORD), asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent;
+    const baseC = (asc - desc) / 2; // baseline below the centre line: glyph box centred on the viewport, as before
+    const GLOW = 28 * U;
+    bandTop = Math.floor(baseC - asc - GLOW * 3);
+    band.width = BW; band.height = Math.ceil(baseC + desc + GLOW * 3) - bandTop; // resets the context
+    Object.assign(bandCtx, { font, letterSpacing: spacing, textAlign: 'center', textBaseline: 'alphabetic' });
+    const base = baseC - bandTop, half = m.width / 2;
+    const fill = bandCtx.createLinearGradient(BW / 2 - half, 0, BW / 2 + half, 0);
+    for (const [p, c] of TYPE) fill.addColorStop(p, c);
+    if (canBlur) { // glow under the type (CSS twin: drop-shadow 28px rgba(83,164,253,.55))
+      bandCtx.filter = `blur(${GLOW.toFixed(1)}px)`; bandCtx.fillStyle = 'rgba(83,164,253,.55)';
+      bandCtx.fillText(WORD, BW / 2, base); bandCtx.filter = 'none';
+    }
+    bandCtx.fillStyle = fill; bandCtx.fillText(WORD, BW / 2, base);
+    bandReady = true;
+    drawBackText();
+  }
+  function drawBackText(){
+    const H = Math.min(4096, Math.round(BW / (innerWidth / innerHeight)));
+    textCanvas.width = BW; textCanvas.height = H;
+    const sky = textCtx.createLinearGradient(0, 0, 0, H);
+    for (const [p, c] of SKY) sky.addColorStop(p, c);
+    textCtx.fillStyle = sky; textCtx.fillRect(0, 0, BW, H);
+    // dark ellipse from the top centre (CSS twin: radial-gradient(75% 62% at 50% 0, ...)); drawn as a circle squashed to the ellipse
+    textCtx.save(); textCtx.translate(BW / 2, 0); textCtx.scale(0.75 * BW, 0.62 * H);
+    const lag = textCtx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    lag.addColorStop(0, 'rgba(1,2,6,1)'); lag.addColorStop(0.6, 'rgba(1,2,6,.85)'); lag.addColorStop(1, 'rgba(1,2,6,0)');
+    textCtx.fillStyle = lag; textCtx.fillRect(-1, 0, 2, 1); textCtx.restore();
+    if (bandReady) textCtx.drawImage(band, 0, Math.round(H / 2) + bandTop);
+    textTex.needsUpdate = true;
+    warm = 2; // upload it while the loader still hides the 3D (also when the font lands late)
+  }
+  document.documentElement.classList.add('gl3d');
+  // band once the font is in (if it fails, with the fallback face, as the base file did)
+  (document.fonts && document.fonts.load ? document.fonts.load('300px Nobile') : Promise.resolve()).catch(() => {}).then(drawBand);
+  if (document.fonts) document.fonts.ready.then(() => { if (bandReady && !bandFontOk) drawBand(); }); // drawn with the fallback face: redraw once Nobile is usable
+
+  // 시안2: clear acrylic (Figma ref 206:239): faint cool body, low dispersion, bright reflections over a polished coat
+  const GLASS = CHROME ? { disp: 1.2, spec: 1, env: 1.3, cc: 0.4 } : { disp: 1.2, spec: 1, env: 1.5, cc: 0.8 }; // hero values; toSteel blends from these to the steel ones
+  // every env lookup samples both studios: uEnvMix 0 = acrylic (glassEnv), 1 = steel (scene.environment)
+  const uEnvMix = { value: 0 };
+  const ENV_PARS = THREE.ShaderChunk.envmap_physical_pars_fragment.replaceAll('textureCubeUV( envMap,', 'envMixUV(');
+  const mixEnv = s => {
+    s.uniforms.glassEnv = { value: glassEnv }; s.uniforms.uEnvMix = uEnvMix;
+    s.fragmentShader = s.fragmentShader.replace('#include <envmap_physical_pars_fragment>', [
+      '#ifdef ENVMAP_TYPE_CUBE_UV',
+      'uniform sampler2D glassEnv; uniform float uEnvMix;',
+      'vec4 envMixUV( vec3 d, float r ){ return mix( textureCubeUV( glassEnv, d, r ), textureCubeUV( envMap, d, r ), uEnvMix ); }',
+      '#endif', ENV_PARS].join('\n'));
+  };
+  const chrome = () => Object.assign(new THREE.MeshPhysicalMaterial({
+    color: 0xFFFFFF, metalness: 0, roughness: 0,
+    transmission: 1, thickness: 1.4, ior: 1.5, dispersion: GLASS.disp,
+    attenuationColor: 0xDCE6F2, attenuationDistance: 3,
+    specularIntensity: GLASS.spec, envMapIntensity: GLASS.env,
+    clearcoat: GLASS.cc, clearcoatRoughness: 0.08, iridescence: 0.001, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 300],
+    side: THREE.DoubleSide, transparent: true
+  }), { onBeforeCompile: mixEnv });
+  const matA = chrome(), matB = chrome();
+  // glass stays clear through the Intro and turns to steel on its way to the header (same values as the Steal version);
+  // optional layers never hit 0, so no shader recompiles mid-scroll
+  const GLASS_COL = new THREE.Color(0xFFFFFF), STEEL_COL = new THREE.Color(0xC3CEDB), BLACK_COL = new THREE.Color(0x161B26); // faint navy: what still reflects reads blue, not white
+  // e: the acrylic look hands over to the previous glass->steel values by st 0.4, before the metal shows (from there on
+  // every section looks exactly as before)
+  const lerp = THREE.MathUtils.lerp;
+  // hero end of the blend: clear acrylic, or (?steel) near-white mirror chrome; the glass values reduce to the previous formulas
+  const HERO = CHROME ? { col: new THREE.Color(0xF2F4F7), metal: 1, rough: 0.03, trans: 0 } : { col: GLASS_COL, metal: 0, rough: 0, trans: 1 };
+  const toSteel = (st, k) => { const e = Math.min(1, st * 2.5); uEnvMix.value = e; for (const m of [matA, matB]) {
+    m.color.lerpColors(HERO.col, STEEL_COL, st).lerp(BLACK_COL, k);
+    m.metalness = lerp(HERO.metal, 1, st); m.roughness = lerp(HERO.rough, 0.14, st) + 0.18 * k;
+    m.transmission = Math.max(0.001, HERO.trans * (1 - st)); m.dispersion = Math.max(0.001, GLASS.disp * HERO.trans * (1 - st));
+    m.specularIntensity = lerp(GLASS.spec, 0.7 + 0.3 * st, e); m.envMapIntensity = lerp(GLASS.env, 0.9 + 0.1 * st, e) - 0.5 * k;
+    m.clearcoat = Math.max(0.001, lerp(GLASS.cc, st, e) * (1 - k)); m.iridescence = Math.max(0.001, 0.18 * st * (1 - k));
+  } };
+
+  /* clip path in local coords, resampled evenly by length */
+  const OX = -0.46, OY = 1.88;
+  const dense = [];
+  const add = (x, y) => dense.push([x + OX, y + OY]);
+  const line = (x0, y0, x1, y1) => { const n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.03)); for (let i = 0; i < n; i++) add(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n); };
+  const arc = (cx, cy, r, a0, a1, ry) => { const v = ry === undefined ? r : ry; for (let i = 0; i < 40; i++) { const a = a0 + (a1 - a0) * i / 40; add(cx + r * Math.cos(a), cy + v * Math.sin(a)); } };
+  // outer free end (right) -> big bottom loop -> up the left leg into the plate
+  line(1, -1.27, 1, -3.22); arc(0.5, -3.22, 0.5, 0, -Math.PI);
+  line(0, -3.22, 0, -0.4);
+  // hidden bend inside the plate
+  arc(0.4165, -0.4, 0.4165, Math.PI, 0, 0.33);
+  // inner right leg out of the bowl -> small loop -> inner free end (left)
+  line(0.833, -0.4, 0.833, -2.58); arc(0.4915, -2.58, 0.3415, 0, -Math.PI);
+  line(0.15, -2.58, 0.15, -1.36); add(0.15, -1.36);
+  const N = 460;
+  const resample = pts => {
+    const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const total = cum[cum.length - 1], out = new Float32Array(N * 2);
+    for (let i = 0, j = 0; i < N; i++) {
+      const d = total * i / (N - 1);
+      while (j < cum.length - 2 && cum[j + 1] < d) j++;
+      const f = (d - cum[j]) / Math.max(1e-6, cum[j + 1] - cum[j]);
+      out[i * 2] = pts[j][0] + (pts[j + 1][0] - pts[j][0]) * f;
+      out[i * 2 + 1] = pts[j][1] + (pts[j + 1][1] - pts[j][1]) * f;
+    }
+    return out;
+  };
+  const clipLocal = resample(dense);
+
+  /* a tube built once from its clip path (the path never changes); draw only moves the draw range.
+     Re-uploading it every frame made the CPU wait on a busy GPU: the hitches at the loader hand-off */
+  const RS = 14, RAD = 0.06; // 시안2: thicker acrylic wire (was .046); the loader outline and the 2D statement clip match it (.12 wide)
+  function makeTube(mat){
+    const g = new THREE.BufferGeometry();
+    const pos = new Float32Array(N * RS * 3), nor = new Float32Array(N * RS * 3);
+    const idx = [];
+    for (let i = 0; i < N - 1; i++) for (let j = 0; j < RS; j++) {
+      const a = i * RS + j, b = i * RS + (j + 1) % RS, c = (i + 1) * RS + j, d = (i + 1) * RS + (j + 1) % RS;
+      idx.push(a, b, c, b, d, c);
+    }
+    g.setIndex(idx);
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false;
+    const capGeo = new THREE.SphereGeometry(RAD, 14, 10);
+    const c0 = new THREE.Mesh(capGeo, mat), c1 = new THREE.Mesh(capGeo, mat);
+    const grp = new THREE.Group(); grp.add(mesh, c0, c1);
+    grp.userData = { g, pos, nor, c0, c1 };
+    return grp;
+  }
+  function updateTube(tube, P, z, draw, ox = 0, oy = 0){
+    const { g, pos, nor, c0, c1 } = tube.userData;
+    if (!tube.userData.built) {
+      tube.userData.built = true;
+      for (let i = 0; i < N; i++) {
+        const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1);
+        let tx = P[b * 2] - P[a * 2], ty = P[b * 2 + 1] - P[a * 2 + 1];
+        const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+        const nx = -ty, ny = tx;
+        for (let j = 0; j < RS; j++) {
+          const th = j / RS * Math.PI * 2, c = Math.cos(th), s = Math.sin(th);
+          const vx = nx * c, vy = ny * c, vz = s, k = (i * RS + j) * 3;
+          pos[k] = P[i * 2] - ox + vx * RAD; pos[k + 1] = P[i * 2 + 1] - oy + vy * RAD; pos[k + 2] = z + vz * RAD;
+          nor[k] = vx; nor[k + 1] = vy; nor[k + 2] = vz;
+        }
+      }
+      g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true;
+    }
+    const seg = Math.max(0, Math.min(N - 1, Math.floor((N - 1) * draw)));
+    g.setDrawRange(0, seg * RS * 6);
+    c0.position.set(P[0] - ox, P[1] - oy, z); c0.visible = seg > 0;
+    c1.position.set(P[seg * 2] - ox, P[seg * 2 + 1] - oy, z); c1.visible = seg > 0;
+  }
+
+  /* P plates */
+  const ps = new THREE.Shape();
+  // P plate traced from the reference: stem on the left, round bowl on the right
+  ps.moveTo(-0.133, -1.16); ps.lineTo(0.267, -1.16); ps.lineTo(0.267, -0.807); ps.lineTo(0.6465, -0.807);
+  ps.absarc(0.6465, -0.4035, 0.4035, -Math.PI / 2, Math.PI / 2, false);
+  ps.lineTo(-0.083, 0); ps.quadraticCurveTo(-0.133, 0, -0.133, -0.05); ps.lineTo(-0.133, -1.16);
+  const hole = new THREE.Path(); hole.moveTo(0.267, -0.54); hole.lineTo(0.55, -0.54); hole.absarc(0.55, -0.39, 0.15, -Math.PI / 2, Math.PI / 2, false); hole.lineTo(0.267, -0.24); hole.lineTo(0.267, -0.54);
+  ps.holes.push(hole);
+  const plateGeo = new THREE.ExtrudeGeometry(ps, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.024, bevelSegments: 6, curveSegments: 48 });
+  const PCX = 0.4585, PCY = -0.58; // plate centre in path coords
+  const CLIP_LEN = 3.8; // plate top to loop bottom incl. wire radius, clip-local units
+  plateGeo.translate(-PCX, -PCY, -0.07);
+
+  const stage = new THREE.Group(); scene.add(stage);
+  const tubeA = makeTube(matA), tubeB = makeTube(matB);
+  const plateA = new THREE.Mesh(plateGeo, matA), plateB = new THREE.Mesh(plateGeo, matB);
+  // each clip sits in its own pivot group so it can turn on its own axis
+  const pivotA = new THREE.Group(), pivotB = new THREE.Group();
+  pivotA.add(tubeA, plateA); pivotB.add(tubeB, plateB);
+  stage.add(pivotA, pivotB);
+
+  // two coloured glints that orbit the clips so the sheen keeps shifting
+  const glintBlue = new THREE.PointLight(0x7FB2FF, 22, 14, 2);
+  const glintAmber = new THREE.PointLight(0xDCEBFF, 18, 14, 2);
+  const glintWhite = new THREE.PointLight(0xFFFFFF, 16, 12, 2);
+  scene.add(glintBlue, glintAmber, glintWhite);
+
+  /* shapes */
+  // two clips linked at their big loops: B is turned on its own long axis so its loop
+  // passes in front of A on one side and behind it on the other
+  const poseA = { x: -0.6, y: -0.2, z: 0, rz: 0.18, s: 1 };
+  const poseB = { x: 0.6, y: 0.2, z: 0, rz: -0.42, s: 1 };
+  const axisB = new THREE.Vector3(-Math.sin(poseB.rz), Math.cos(poseB.rz), 0).normalize();
+  const clipA = new Float32Array(N * 2), clipB = new Float32Array(N * 2);
+  const place = (out, pose) => {
+    const c = Math.cos(pose.rz), s = Math.sin(pose.rz);
+    for (let i = 0; i < N; i++) { const x = clipLocal[i * 2], y = clipLocal[i * 2 + 1]; out[i * 2] = pose.s * (x * c - y * s) + pose.x; out[i * 2 + 1] = pose.s * (x * s + y * c) + pose.y; }
+  };
+  place(clipA, poseA); place(clipB, poseB);
+
+  let mobile = false;
+
+  /* keyframes (same flow as 메인1): linked logo -> B unhooks, A lies behind the Intro text -> A rides into the statement's
+     2D clip pose and hands over to it (the 3D does not come back: no small header mark over the reels / Work) */
+  // same numbers as the 2D clip in .stmt: 38% of the view tall, lying plate-right (SVG 90deg) = half a turn clockwise from the Intro pose
+  const STMT_S = 0.38 / 4.2 * HALF * 2, STMT_R = -Math.PI / 2;
+  const K = [
+    { g:{x:0,y:0,s:0.8},     solo:0, rot:0, b:1, tilt:1, black:0, calm:0, steel:0 },
+    { g:{x:0,y:0,s:0.25},    solo:1, rot:Math.PI / 2 - poseA.rz, b:0, tilt:0, black:0, calm:0, steel:0 }, // g follows .pclip (resize); clear glass (Figma 295:439)
+    { g:{x:0,y:0,s:STMT_S},  solo:1, rot:STMT_R - poseA.rz, b:0, tilt:0, black:0, calm:1, steel:0 },     // view centre = the pinned 2D clip; stays glass on the way
+    { g:{x:0,y:2.8,s:0.085}, solo:0, rot:0, b:1, tilt:0, black:0, calm:0, steel:1 }                       // y follows MENU (resize); never shown after the hand-over
+  ];
+  const holds = [0.28, 0.4, 0.9];
+  const mix = (a, b, t) => { if (typeof a === 'number') return a + (b - a) * t; const o = {}; for (const k in a) o[k] = mix(a[k], b[k], t); return o; };
+  function poseAt(t){
+    const last = K.length - 1;
+    if (t >= last) return K[last];
+    const i = Math.floor(t), u = t - i;
+    return mix(K[i], K[i + 1], smooth(clamp01((u - holds[i]) / (1 - holds[i]))));
+  }
+
+  let ready = false; // shaders compiled (see compileAsync below): nothing is drawn before, so no frame stalls on a compile
+  let warm = 2; // frames still drawn while the loader covers the page: start-up, and after a resize so uploads happen early
+  function resize(){
+    warm = 2;
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    mobile = w <= 760; // same breakpoint as the CSS (max-width:760px)
+    const mb = $('#menuBtn').getBoundingClientRect(); // small header mark sits on the MENU line
+    K[3].g.y = HALF * (1 - 2 * (mb.top + mb.height / 2) / h);
+    backdrop.scale.set(BACK_HALF * 2 * camera.aspect, BACK_HALF * 2, 1);
+    backMat.uniforms.uPx.value = Math.max(1, Math.round(1.2 * renderer.getPixelRatio())); // Figma noise size 1.2 CSS px
+    drawBackText();
+    const pc = $('.between .pclip').getBoundingClientRect();
+    K[1].g.x = ((pc.left + pc.width / 2) / w * 2 - 1) * HALF * camera.aspect;
+    K[1].g.y = (1 - 2 * (pc.top + pc.height / 2) / h) * HALF;
+    K[1].g.s = pc.width * 0.92 / h * HALF * 2 / CLIP_LEN; // the clip fills ~92% of the Figma box
+    measure();
+  }
+  addEventListener('resize', resize);
+  addEventListener('load', resize);
+  if (document.fonts) document.fonts.ready.then(resize); // the Intro clip spot moves once the Intro font lands
+  resize();
+
+  const pointer = { x: 0, y: 0, sx: 0, sy: 0, moved: false, last: -Infinity, hold: 0 };
+  addEventListener('pointermove', e => { pointer.x = (e.clientX / innerWidth) * 2 - 1; pointer.y = (e.clientY / innerHeight) * 2 - 1; pointer.moved = true; }, { passive: true });
+
+  const clock = new THREE.Clock();
+  let tNow = 0;
+  const INTRO = 2.8;
+  // the line-drawing loader covers the page first. Behind it the 3D already sits complete (wires drawn, plates on),
+  // face-on and still, so the cross-fade swaps like for like and nothing new is drawn or uploaded at the hand-off.
+  // Without the loader (or if this module only arrives after it has gone) the 3D draws itself in (from 75%) instead.
+  const covered = document.documentElement.classList.contains('has-loader') && !window.loaderDone;
+  let introAt = covered ? -Infinity : Infinity, startAt = Infinity; // startAt: loader hand-off (3D motion eases in, backdrop wordmark rises)
+  const startIntro = () => { startAt = clock.getElapsedTime(); if (!covered) introAt = startAt - INTRO * 0.75; };
+  if (!covered) startIntro();
+  else document.addEventListener('loaderdone', startIntro, { once: true });
+  let phase = 0, lastTime = 0, headAngle = 0; // phase 0 = face-on
+  const eTmp = new THREE.Euler(), yAxis = new THREE.Vector3(0, 1, 0), qSpinY = new THREE.Quaternion();
+
+  function frame(){
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    const time = clock.getElapsedTime();
+    const dt = Math.min(0.05, time - lastTime); lastTime = time;
+    const intro = reduce ? 1 : clamp01((time - introAt) / INTRO);
+    const drawA = smooth(clamp01(intro / 0.55));
+    const drawB = smooth(clamp01((intro - 0.25) / 0.55));
+    const platePop = clamp01((intro - 0.78) / 0.22);
+
+    tNow += (scrollT() - tNow) * (reduce ? 1 : 0.09);
+    updateDOM(tNow);
+    const p = poseAt(tNow);
+    toSteel(p.steel, p.black);
+
+    // B unhooks first: slides out of A along its own long axis, then fades; A moves on alone
+    const off = 1 - p.b, slide = smooth(clamp01(off * 1.8)) * 3.2, bAlpha = 1 - smooth(clamp01((off - 0.25) / 0.45));
+    pivotA.position.set(poseA.x * (1 - p.solo), poseA.y * (1 - p.solo), 0);
+    pivotB.position.set(poseB.x + axisB.x * slide, poseB.y + axisB.y * slide, 0);
+    // hand-over: over the first 5% of the statement pin the 3D fades out while the 2D clip fades in at the same pose
+    // (same formula on the 2D side); the 3D does not come back after that (no small header mark over the reels / Work)
+    const sr = stmt.getBoundingClientRect();
+    const hand = smooth(clamp01(-sr.top / (0.05 * (sr.height - innerHeight))));
+    const vis = 1 - hand, bVis = bAlpha * vis;
+    updateTube(tubeA, clipA, poseA.z, drawA, poseA.x, poseA.y);
+    updateTube(tubeB, clipB, poseB.z, drawB * (bVis > 0.02 ? 1 : 0), poseB.x, poseB.y);
+    matA.opacity = vis; tubeA.visible = vis > 0.01;
+    matB.opacity = bVis; tubeB.visible = bVis > 0.02;
+
+    // plates follow their clip and pop on at the end of the intro
+    const placePlate = (mesh, pose, amt) => {
+      const c = Math.cos(pose.rz), s = Math.sin(pose.rz);
+      const x = PCX + OX, y = PCY + OY;
+      mesh.position.set(x * c - y * s, x * s + y * c + (1 - amt) * 0.6, pose.z + 0.01);
+      mesh.rotation.set(0, 0, pose.rz);
+      mesh.scale.setScalar(Math.max(0.0001, backOut(amt)));
+      mesh.visible = amt > 0.01;
+    };
+    placePlate(plateA, poseA, platePop);
+    placePlate(plateB, poseB, platePop);
+    plateA.visible = plateA.visible && vis > 0.01;
+    plateB.visible = plateB.visible && bVis > 0.02;
+
+    pointer.sx += (pointer.x - pointer.sx) * 0.08;
+    pointer.sy += (pointer.y - pointer.sy) * 0.08;
+    if (pointer.moved) { pointer.moved = false; pointer.last = time; }
+    pointer.hold += ((time - pointer.last < 2 ? 1 : 0) - pointer.hold) * Math.min(1, dt * 3); // 1 while the mouse moves, back to 0 two seconds after it stops
+    const gs = p.g.s * (mobile ? 1 - 0.34 * p.tilt : 1); // hero stage is 0.66 on mobile
+    stage.scale.setScalar(gs);
+    // hand-off: the clips start face-on like the line drawing they replace, then ease into their motion
+    // ease-out so the clips are already moving as the loader fades: no still beat between the box opening and the 3D
+    const live = reduce ? 1 : 1 - Math.pow(1 - clamp01((time - startAt) / 2), 2);
+    stage.position.set(p.g.x, p.g.y + (reduce ? 0 : Math.sin(time * 0.9) * 0.05 * Math.max(p.tilt, 0.5) * live * (1 - p.calm)), 0);
+    // hero: one continuous tumble that never snaps back; other sections keep a gentle sway
+    const motion = reduce ? 0 : Math.max(p.tilt, 0.28 * (1 - p.calm)) * live; // calm: holds still for the hand-over to the flat 2D clip
+    // hero follows the mouse (okgocorp): while it moves the tumble and the wobble step aside and the clip faces the cursor
+    const follow = reduce ? 0 : p.tilt * live * pointer.hold, quiet = 1 - 0.75 * follow;
+    const spinW = reduce ? 0 : p.tilt * live * (1 - pointer.hold);
+    phase += dt * 0.65 * spinW;
+    const restAngle = Math.round(phase / (Math.PI * 2)) * Math.PI * 2;
+    phase += (restAngle - phase) * (1 - spinW) * Math.min(1, dt * 2.5);
+    const sway = (1 - spinW) * motion;
+    // off-centre (Intro corner, header) the plate turns halfway toward the camera so it mirrors the front light, not the black sides
+    eTmp.set(
+      0.38 * Math.sin(time * 0.52) * motion * quiet + pointer.sy * 0.75 * p.tilt * live + 0.5 * Math.atan2(p.g.y, 11) + 0.3 * p.black, // black steel leans back: faces mirror the dark, rims catch the strips
+      phase + Math.sin(time * 0.6) * 0.35 * sway * quiet + pointer.sx * 0.9 * p.tilt * live - 0.5 * Math.atan2(p.g.x, 11),
+      0.14 * Math.sin(time * 0.36) * motion
+    );
+    stage.quaternion.setFromEuler(eTmp);
+    // the small mark in the header keeps turning slowly
+    const hdSpin = reduce ? 0 : clamp01((tNow - 2.85) / 0.15); // header-mark segment only (K[3]): no turn while landing on the statement clip
+    headAngle += dt * 0.9 * hdSpin;
+    // scrolling back up: settle on the nearest full turn (like the hero tumble) instead of snapping, the mark is on screen here
+    const headRest = Math.round(headAngle / (Math.PI * 2)) * Math.PI * 2;
+    headAngle += (headRest - headAngle) * (1 - hdSpin) * Math.min(1, dt * 2.5);
+    qSpinY.setFromAxisAngle(yAxis, headAngle); stage.quaternion.multiply(qSpinY);
+    // each clip also rocks on its own long axis, out of step with the other
+    // keep the link: A stays in its plane, B rocks a little on its long axis but never flattens while linked
+    pivotA.rotation.set(0, 0, p.rot); // Intro: A lies on its side, plate to the left; header mark: upright again
+    const linkTilt = 0.25 + (0.6 - 0.25) * live + Math.sin(time * 1.2) * 0.1 * motion; // B starts nearly flat (still clear of A), then turns to 0.6
+    pivotB.quaternion.setFromAxisAngle(axisB, linkTilt);
+
+    // move the glints and let the thin-film colour drift
+    const gt = reduce ? 0.6 : time * 0.55;
+    glintBlue.position.set(Math.cos(gt) * 3.4, Math.sin(gt * 1.3) * 2.6, 2.6 + Math.sin(gt * 0.7));
+    glintAmber.position.set(Math.cos(gt + 2.3) * 3.2, Math.sin(gt * 0.9 + 1.1) * 2.8, 2.4);
+    glintWhite.position.set(pointer.sx * 4, -pointer.sy * 3, 3.2);
+    // black steel keeps only the blue glint; the white and pale ones go out
+    glintBlue.intensity = 22 * (1 - 0.7 * p.black); glintAmber.intensity = 18 * (1 - p.black); glintWhite.intensity = 16 * (1 - p.black);
+    // wordmark behind the glass rises in from below as the loader lifts (DOM twin: .is-loading .wordmark span),
+    // then rises and dissolves with the first scroll, like before
+    const wordIn = reduce ? 1 : 1 - Math.pow(1 - clamp01((time - startAt) / 1.4), 5);
+    const wordGone = skyOut(tNow);
+    backMat.uniforms.uFade.value = wordIn;
+    backMat.uniforms.uGone.value = wordGone;
+    backMat.uniforms.uShift.value = wordGone - (1 - wordIn) * 0.12; // a full view height: the clamped bottom row (#E0EFFE) fills in
+
+    const film = 280 + Math.sin(gt * 0.8) * 40;
+    matA.iridescenceThicknessRange[1] = film; matB.iridescenceThicknessRange[1] = film;
+
+    // while the loader still covers the page, skip drawing (bar the warm-up frames): the GPU stays free for the
+    // loader's own animation; drawing the hidden 3D saturated it and the box opening and the hand-off stuttered
+    if (ready && (startAt < Infinity || warm > 0)) { if (warm > 0) warm--; renderer.render(scene, camera); }
+  }
+  // compile the scene's shaders in parallel on the GPU side (KHR_parallel_shader_compile) and draw only once they are ready:
+  // compiled inside the first render they blocked the main thread ~1s and froze the loader's line drawing. With the loader
+  // covering the canvas Chrome tends to finish them only at the hand-off, while the canvas is still near-transparent
+  Promise.resolve().then(() => renderer.compileAsync(scene, camera)).catch(() => {})
+    .then(() => { ready = true; warm = Math.max(warm, 2); if (!covered) startIntro(); }); // no loader: the draw-in starts with the first drawn frame
+  frame();
+}
+</script>
+</body>
+</html>
