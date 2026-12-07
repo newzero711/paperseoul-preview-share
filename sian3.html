@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .brands .sect{padding:0 64px}
 .side{position:sticky;top:6.5rem;align-self:start;font-size:.85rem;font-weight:500;letter-spacing:.04em;line-height:1.5}
 .logos{margin-top:64px;overflow:hidden;opacity:0;transition:opacity .8s ease}
-.logos.in{opacity:1}
+.logos.in{opacity:.5} /* Figma Share 16:3596: the logo rows sit at 50% */
 .logos .track{list-style:none;margin:0;padding:0;animation-duration:60s} /* one set per 60s (~70px/s) */
 .logos .track:nth-child(2){margin-left:calc(var(--cw) / -2);animation-direction:reverse}
 .cell{flex:none;width:var(--cw);height:var(--ch);display:flex;align-items:center;justify-content:center}
@@ -501,6 +501,151 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
     </div>
   </section>
 
+  <section class="featured" id="works" aria-labelledby="worksTitle">
+    <div class="side">
+      <h2 class="sect" id="worksTitle">What we do</h2>
+      <a class="pill" href="#"><span>ALL WORK</span><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="cols">
+      <div class="col a">
+        <a class="work" href="#"><img class="art" src="assets/work/hololive.jpg" alt="" loading="lazy"><span class="cap"><span class="name">HOLOLIVE POP-UP</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="#"><img class="art" src="assets/work/house-of-cj.jpg" alt="" loading="lazy"><span class="cap"><span class="name">HOUSE OF CJ</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EXHIBITION · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="#"><img class="art" src="assets/work/berry-good.jpg" alt="" loading="lazy"><span class="cap"><span class="name">HOLOLIVE POP-UP</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+      </div>
+      <div class="col b">
+        <a class="work" href="#"><img class="art" src="assets/work/kream.jpg" alt="" loading="lazy"><span class="cap"><span class="name">KREAM TREND CARD GALLERY</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EXHIBITION · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="#"><img class="art" src="assets/work/lotteria.jpg" alt="" loading="lazy"><span class="cap"><span class="name">LOTTERIA 떼리앙</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="#"><img class="art" src="assets/work/kream-2.jpg" alt="" loading="lazy"><span class="cap"><span class="name">KREAM TREND CARD GALLERY</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EXHIBITION · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="brands" id="clients" aria-labelledby="clientsTitle">
+    <h2 class="sect" id="clientsTitle">Who we work with</h2>
+    <div class="logos" id="logos" role="group" aria-label="함께한 브랜드 로고 40개">
+      <ul class="track">
+        <li class="cell"><span class="logo" style="width:81.94%;aspect-ratio:180/20.87"><img src="assets/clients/01.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:47.43%;aspect-ratio:104.18/20.25"><img src="assets/clients/02.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:48.06%;aspect-ratio:105.57/28.5"><img src="assets/clients/03.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:57.10%;aspect-ratio:125.42/28.5"><img src="assets/clients/04.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:82.87%;aspect-ratio:182.03/21.09"><img src="assets/clients/05.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:35.29%;aspect-ratio:77.51/41.25"><img src="assets/clients/06.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:80.66%;aspect-ratio:177.17/14.66"><img src="assets/clients/07.png" alt="" style="width:95.54%;height:100%;left:1.87%;top:0%"></span></li>
+        <li class="cell"><span class="logo" style="width:20.01%;aspect-ratio:43.96/42.75"><img src="assets/clients/08.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:81.89%;aspect-ratio:179.89/38.98"><img src="assets/clients/09.png" alt="" style="width:100%;height:461.54%;left:0%;top:-181.54%"></span></li>
+        <li class="cell"><span class="logo" style="width:70.89%;aspect-ratio:155.71/60.75"><img src="assets/clients/10.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:59.75%;aspect-ratio:131.25/42"><img src="assets/clients/11.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:59.75%;aspect-ratio:131.25/22.43"><img src="assets/clients/12-a.svg" alt="" style="left:0.0%;top:0.0%;width:17.20%;height:99.89%"><img src="assets/clients/12-b.svg" alt="" style="left:22.04%;top:10.92%;width:77.96%;height:77.07%"></span></li>
+        <li class="cell"><span class="logo" style="width:69.65%;aspect-ratio:153/86.125"><img src="assets/clients/13.png" alt="" style="width:100%;height:177.65%;left:0%;top:-38.83%"></span></li>
+        <li class="cell"><span class="logo" style="width:25.28%;aspect-ratio:55.54/21.75"><img src="assets/clients/14.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:81.94%;aspect-ratio:180/20.87"><img src="assets/clients/01.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:47.43%;aspect-ratio:104.18/20.25"><img src="assets/clients/02.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:48.06%;aspect-ratio:105.57/28.5"><img src="assets/clients/03.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:57.10%;aspect-ratio:125.42/28.5"><img src="assets/clients/04.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:82.87%;aspect-ratio:182.03/21.09"><img src="assets/clients/05.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:35.29%;aspect-ratio:77.51/41.25"><img src="assets/clients/06.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:80.66%;aspect-ratio:177.17/14.66"><img src="assets/clients/07.png" alt="" style="width:95.54%;height:100%;left:1.87%;top:0%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:20.01%;aspect-ratio:43.96/42.75"><img src="assets/clients/08.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:81.89%;aspect-ratio:179.89/38.98"><img src="assets/clients/09.png" alt="" style="width:100%;height:461.54%;left:0%;top:-181.54%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:70.89%;aspect-ratio:155.71/60.75"><img src="assets/clients/10.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:59.75%;aspect-ratio:131.25/42"><img src="assets/clients/11.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:59.75%;aspect-ratio:131.25/22.43"><img src="assets/clients/12-a.svg" alt="" style="left:0.0%;top:0.0%;width:17.20%;height:99.89%"><img src="assets/clients/12-b.svg" alt="" style="left:22.04%;top:10.92%;width:77.96%;height:77.07%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:69.65%;aspect-ratio:153/86.125"><img src="assets/clients/13.png" alt="" style="width:100%;height:177.65%;left:0%;top:-38.83%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:25.28%;aspect-ratio:55.54/21.75"><img src="assets/clients/14.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      </ul>
+      <ul class="track">
+        <li class="cell"><span class="logo" style="width:38.97%;aspect-ratio:85.61/25.5"><img src="assets/clients/15.png" alt="" style="width:100.27%;height:142.86%;left:-0.13%;top:-42.86%"></span></li>
+        <li class="cell"><span class="logo" style="width:64.59%;aspect-ratio:141.87/27"><img src="assets/clients/16.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:68.87%;aspect-ratio:151.27/19.5"><img src="assets/clients/17.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:47.12%;aspect-ratio:103.5/29.49"><img src="assets/clients/18.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:45.75%;aspect-ratio:100.5/27"><img src="assets/clients/19.svg" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:76.14%;aspect-ratio:167.25/13.98"><img src="assets/clients/20.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:34.34%;aspect-ratio:75.44/25.5"><img src="assets/clients/21.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:46.44%;aspect-ratio:102/33"><img src="assets/clients/22.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:41.50%;aspect-ratio:91.15/35.25"><img src="assets/clients/23.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:69.99%;aspect-ratio:153.75/17.81"><img src="assets/clients/24.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:42.91%;aspect-ratio:94.26/30"><img src="assets/clients/25.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:53.26%;aspect-ratio:117/33"><img src="assets/clients/26.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:28.37%;aspect-ratio:62.31/60"><img src="assets/clients/27.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:38.97%;aspect-ratio:85.61/25.5"><img src="assets/clients/15.png" alt="" style="width:100.27%;height:142.86%;left:-0.13%;top:-42.86%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:64.59%;aspect-ratio:141.87/27"><img src="assets/clients/16.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:68.87%;aspect-ratio:151.27/19.5"><img src="assets/clients/17.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:47.12%;aspect-ratio:103.5/29.49"><img src="assets/clients/18.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:45.75%;aspect-ratio:100.5/27"><img src="assets/clients/19.svg" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:76.14%;aspect-ratio:167.25/13.98"><img src="assets/clients/20.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:34.34%;aspect-ratio:75.44/25.5"><img src="assets/clients/21.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:46.44%;aspect-ratio:102/33"><img src="assets/clients/22.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:41.50%;aspect-ratio:91.15/35.25"><img src="assets/clients/23.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:69.99%;aspect-ratio:153.75/17.81"><img src="assets/clients/24.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:42.91%;aspect-ratio:94.26/30"><img src="assets/clients/25.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:53.26%;aspect-ratio:117/33"><img src="assets/clients/26.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:28.37%;aspect-ratio:62.31/60"><img src="assets/clients/27.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      </ul>
+      <ul class="track">
+        <li class="cell"><span class="logo" style="width:53.03%;aspect-ratio:116.49/48"><img src="assets/clients/28.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:44.10%;aspect-ratio:96.88/23.25"><img src="assets/clients/29.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:68.29%;aspect-ratio:150/37.5"><img src="assets/clients/30.png" alt="" style="width:100%;height:200%;left:0%;top:-53.33%"></span></li>
+        <li class="cell"><span class="logo" style="width:48.27%;aspect-ratio:106.04/33.75"><img src="assets/clients/31.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:61.07%;aspect-ratio:134.15/44.25"><img src="assets/clients/32.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:50.53%;aspect-ratio:111/27"><img src="assets/clients/33.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:39.12%;aspect-ratio:85.94/33"><img src="assets/clients/34.png" alt="" style="width:100.36%;height:145.83%;left:-0.18%;top:-20.83%"></span></li>
+        <li class="cell"><span class="logo" style="width:80.24%;aspect-ratio:176.25/36.73"><img src="assets/clients/35-a.svg" alt="" style="left:0.0%;top:44.79%;width:100.00%;height:46.86%"><img src="assets/clients/35-b.svg" alt="" style="left:42.0%;top:36.42%;width:14.23%;height:63.56%"><img src="assets/clients/35-c.svg" alt="" style="left:44.11%;top:0.02%;width:9.89%;height:44.13%"></span></li>
+        <li class="cell"><span class="logo" style="width:54.91%;aspect-ratio:120.61/52.5"><img src="assets/clients/36.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:64.22%;aspect-ratio:141.07/20.25"><img src="assets/clients/37.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:77.60%;aspect-ratio:170.45/17.25"><img src="assets/clients/38.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:45.84%;aspect-ratio:100.69/33.75"><img src="assets/clients/39.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell"><span class="logo" style="width:55.43%;aspect-ratio:121.76/40.5"><img src="assets/clients/40.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:53.03%;aspect-ratio:116.49/48"><img src="assets/clients/28.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:44.10%;aspect-ratio:96.88/23.25"><img src="assets/clients/29.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:68.29%;aspect-ratio:150/37.5"><img src="assets/clients/30.png" alt="" style="width:100%;height:200%;left:0%;top:-53.33%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:48.27%;aspect-ratio:106.04/33.75"><img src="assets/clients/31.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:61.07%;aspect-ratio:134.15/44.25"><img src="assets/clients/32.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:50.53%;aspect-ratio:111/27"><img src="assets/clients/33.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:39.12%;aspect-ratio:85.94/33"><img src="assets/clients/34.png" alt="" style="width:100.36%;height:145.83%;left:-0.18%;top:-20.83%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:80.24%;aspect-ratio:176.25/36.73"><img src="assets/clients/35-a.svg" alt="" style="left:0.0%;top:44.79%;width:100.00%;height:46.86%"><img src="assets/clients/35-b.svg" alt="" style="left:42.0%;top:36.42%;width:14.23%;height:63.56%"><img src="assets/clients/35-c.svg" alt="" style="left:44.11%;top:0.02%;width:9.89%;height:44.13%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:54.91%;aspect-ratio:120.61/52.5"><img src="assets/clients/36.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:64.22%;aspect-ratio:141.07/20.25"><img src="assets/clients/37.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:77.60%;aspect-ratio:170.45/17.25"><img src="assets/clients/38.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:45.84%;aspect-ratio:100.69/33.75"><img src="assets/clients/39.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+        <li class="cell" aria-hidden="true"><span class="logo" style="width:55.43%;aspect-ratio:121.76/40.5"><img src="assets/clients/40.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="movie" aria-label="프로젝트 리캡 영상">
+    <video src="assets/movie.mp4" poster="assets/movie-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  </section>
+
+  <section class="marquee" aria-label="BRAND EVENT, BRAND ACTIVATION, POP-UP &amp; EXHIBITION, EVENT OPERATION. 정답 없는 발상을 하는 곳, PAPERSEOUL">
+    <div class="band dark" aria-hidden="true"><div class="track"><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p></div></div>
+    <div class="band blue" aria-hidden="true"><div class="track"><p>정답 없는 발상을 하는 곳, PAPERSEOUL&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, PAPERSEOUL&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, PAPERSEOUL&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, PAPERSEOUL&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, PAPERSEOUL&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, PAPERSEOUL&nbsp;&nbsp;✦</p></div></div>
+  </section>
+
+  <footer class="hi" id="contact">
+    <div class="hi-grid">
+      <div class="hi-cta">
+        <i class="hi-mark" aria-hidden="true"></i>
+        <h2 class="hi-title">Start your project:</h2>
+        <p class="hi-mail"><a href="mailto:work@paperseoul.kr">work@paperseoul.kr</a><a class="hi-send" href="mailto:work@paperseoul.kr"><span>CONTACT US</span><span aria-hidden="true">→</span></a></p>
+      </div>
+      <nav class="hi-nav" aria-labelledby="hiNav">
+        <p class="hi-lbl" id="hiNav">NAVIGATION</p>
+        <ul>
+          <li><a href="#">Home</a></li><li><a href="#">About</a></li><li><a href="#works">Work</a></li>
+          <li><a href="#">People</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="hi-social">
+        <div>
+          <p class="hi-lbl" id="hiSocial">SOCIAL</p>
+          <ul aria-labelledby="hiSocial"><li><a href="#">Instagram</a></li></ul>
+          <p class="hi-copy hi-lbl">© 2026 PAPERSEOUL. ALL RIGHTS RESERVED.</p>
+        </div>
+        <a class="hi-top" href="#"><span class="hi-lbl">BACK TO TOP</span><span class="hi-box" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+    <p class="hi-word" aria-hidden="true"><span>Paper Seoul</span></p>
+  </footer>
 </main>
 
 <dialog class="menu" id="menu" aria-label="메뉴">
@@ -559,6 +704,27 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', function(){ size(); queue(); });
   }
+
+  // logo grid reveals once it enters view
+  var logos = document.getElementById('logos');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { logos.classList.add('in'); io.disconnect(); } }); }, { threshold: 0.25 });
+    io.observe(logos);
+  } else { logos.classList.add('in'); }
+
+  // two work columns drift at different speeds
+  var featured = document.getElementById('works');
+  var colA = featured.querySelector('.col.a'), colB = featured.querySelector('.col.b');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function drift(){
+    if (still || innerWidth < 760) { colA.style.transform = colB.style.transform = ''; return; }
+    var r = featured.getBoundingClientRect();
+    var p = (innerHeight - r.top) / (r.height + innerHeight);
+    p = Math.max(0, Math.min(1, p));
+    colA.style.transform = 'translate3d(0,' + (-p * 12).toFixed(2) + 'vh,0)';
+    colB.style.transform = 'translate3d(0,' + (p * 10).toFixed(2) + 'vh,0)';
+  }
+  addEventListener('scroll', drift, { passive: true }); addEventListener('resize', drift); drift();
 
   // work reels (ref ghuynguyen): pinned stage. While the section rises the window opens (--e); once pinned, each next
   // video sweeps up behind a curved edge (ellipse centred on the bottom edge grows past the top corners).
