@@ -122,7 +122,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stmt-title{margin:0;font-family:var(--display),var(--font);font-weight:400;font-size:clamp(32px,5.56vw,80px);line-height:1.2;letter-spacing:.1em;text-transform:uppercase; } /* Figma 212:312: Anton SC 80, 120%, +10% */
 /* footer (최종시안: 시안2 composition, Figma 시안3 302:442, in 시안1 colours/type): CTA | NAVIGATION | SOCIAL + BACK TO TOP on the
    Work grid (388 / 40 / 432 / 20 / 432) with thin rules, then the logo lettering across the content width (not cropped: it is the logo) */
-.hi{--dash:rgba(244,244,242,.3);position:relative;z-index:3;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:#F4F4F2;font-family:Pretendard,var(--kr)}
+.hi{--dash:rgba(244,244,242,.3);position:relative;z-index:3;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);color:#F4F4F2;font-family:Pretendard,var(--kr);
+  background:linear-gradient(#E9ECEF 0,#CDD2D8 5%,#A9AFB7 10%,#7D838B 17%,#565B62 25%,#33363B 35%,#1C1E21 46%,#0F1011 56%,#0A0A0B 64%,#0F1011 76%,#1C1E21 88%,#33363B 100%) var(--bg)} /* 시안2 footer gradient in silver (client 12-11): the same stops, each blue swapped for a steel grey of like lightness */
+.hi::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")} /* 시안2 Grain layer */
 .hi-grid{position:relative;display:grid;grid-template-columns:388fr 40fr 432fr 20fr 432fr;row-gap:64px;padding:104px 64px 32px;background:linear-gradient(var(--dash),var(--dash)) 50% 100%/calc(100% - 128px) 1px no-repeat} /* solid rules (Figma comment: lines, not dashes) */
 .hi-grid::before,.hi-grid::after{content:"";position:absolute;top:0;bottom:7px;width:1px;pointer-events:none;background:rgba(244,244,242,.1)}
 .hi-grid::before{left:calc(64px + (100% - 128px) * 408 / 1312)} /* middle of the 40 gutter */
@@ -149,8 +151,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hi ul a:hover{text-decoration:underline;text-underline-offset:3px}
 .hi-top{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 /* wordmark: the logo lettering at the full content width (64 margins), steel fading down to 10% */
-.hi-word{margin:0;padding:64px 64px 48px}
-.hi-word .lw{display:block;width:100%;height:auto;background:linear-gradient(#E9ECEF,rgba(233,236,239,.1))}
+.hi-word{position:relative;margin:0;padding:64px 64px 48px} /* above the grain, like .hi-grid */
+.hi-word .lw{display:block;width:100%;height:auto;background:linear-gradient(rgba(255,255,255,.96) 14.919%,rgba(185,191,198,.3) 76.027%)} /* 시안2 wordmark fade, silver end */
 /* contact links (Figma 96:251; now only in the menu dialog): gap 40, icon 16 + 4 */
 .contacts{display:flex;flex-wrap:wrap;gap:0 40px}
 .contacts a{min-height:44px;display:inline-flex;align-items:center;gap:4px;line-height:22px;letter-spacing:0;border-bottom:1px solid transparent;transition:border-color .2s}
