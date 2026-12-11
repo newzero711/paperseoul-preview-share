@@ -97,18 +97,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* 최종시안 category filter (client: POP-UP / SHOW EVENT / EXHIBITION / SPACE / ETC): a list under ALL WORK, sticky with the title.
    The script deals the matching cards into the two columns in reading order (b, a, b, ...), so col a keeps its 224 drop */
 .cats{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:40px}
-.cats button{display:inline-flex;align-items:center;gap:10px;min-height:32px;font:500 15px/24px Inter,Pretendard,var(--kr);letter-spacing:-.02em;text-transform:uppercase;color:rgba(244,244,242,.4);transition:color .2s}
-.cats button::before{content:"";width:6px;height:6px;background:currentColor;opacity:0} /* active marker; kept in flow so the labels line up */
+.cats button{display:inline-flex;align-items:center;gap:6px;min-height:32px;font:500 15px/24px Inter,Pretendard,var(--kr);letter-spacing:-.02em;text-transform:uppercase;color:rgba(244,244,242,.4);transition:color .2s}
+.cats .clip{opacity:0} /* active marker: Figma icon/clip (client 12-11); kept in flow so the labels line up */
 .cats button:hover{color:rgba(244,244,242,.72)}
 .cats button[aria-pressed="true"]{color:#F4F4F2}
-.cats button[aria-pressed="true"]::before{opacity:1}
+.cats button[aria-pressed="true"] .clip{opacity:1}
+.cats button:disabled{color:rgba(244,244,242,.2);cursor:default} /* a category with no projects can't be picked (client 12-11) */
 .cats sup{font-size:11px;line-height:0}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .work[hidden]{display:none} /* .work sets display:block, which beats the hidden attribute */
 .work.show{animation:cardIn .45s cubic-bezier(.2,.7,.2,1) calc(var(--n,0) * 60ms) both}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}}
-.cols.is-empty .col{display:none}
-.cols .empty{grid-area:1/1/2/-1;margin:0;font:400 16px/24px Pretendard,var(--kr);color:rgba(255,255,255,.5)}
 
 /* footer */
 /* statement (ref itsoffbrand): pinned for 200vh; a P clip spins and grows until its plate fills the screen, then the line wipes in */
@@ -525,12 +524,12 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
       <h2 class="sect" id="worksTitle">WORK</h2>
       <a class="pill" href="#">ALL WORK <span aria-hidden="true">→</span></a>
       <div class="cats" role="group" aria-label="카테고리">
-        <button type="button" data-cat="ALL" aria-pressed="true"><span>ALL <sup>6</sup></span></button>
-        <button type="button" data-cat="POP-UP" aria-pressed="false"><span>POP-UP <sup>3</sup></span></button>
-        <button type="button" data-cat="SHOW EVENT" aria-pressed="false"><span>SHOW EVENT <sup>0</sup></span></button>
-        <button type="button" data-cat="EXHIBITION" aria-pressed="false"><span>EXHIBITION <sup>3</sup></span></button>
-        <button type="button" data-cat="SPACE" aria-pressed="false"><span>SPACE <sup>0</sup></span></button>
-        <button type="button" data-cat="ETC" aria-pressed="false"><span>ETC <sup>0</sup></span></button>
+        <button type="button" data-cat="ALL" aria-pressed="true"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>ALL <sup>6</sup></span></button>
+        <button type="button" data-cat="POP-UP" aria-pressed="false"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>POP-UP <sup>3</sup></span></button>
+        <button type="button" data-cat="SHOW EVENT" aria-pressed="false" disabled><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>SHOW EVENT <sup>0</sup></span></button>
+        <button type="button" data-cat="EXHIBITION" aria-pressed="false"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>EXHIBITION <sup>3</sup></span></button>
+        <button type="button" data-cat="SPACE" aria-pressed="false" disabled><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>SPACE <sup>0</sup></span></button>
+        <button type="button" data-cat="ETC" aria-pressed="false" disabled><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>ETC <sup>0</sup></span></button>
       </div>
     </div>
     <div class="cols">
@@ -544,7 +543,6 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
         <a class="work" href="#" data-cat="POP-UP"><img class="art" src="assets/work/lotteria.jpg" alt="" loading="lazy"><span class="cap"><span class="name">LOTTERIA 떼리앙</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
         <a class="work" href="#" data-cat="EXHIBITION"><img class="art" src="assets/work/kream-2.jpg" alt="" loading="lazy"><span class="cap"><span class="name">KREAM TREND CARD GALLERY</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EXHIBITION · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
       </div>
-      <p class="empty" hidden>해당 카테고리의 프로젝트를 준비 중입니다.</p>
       <p class="sr-only" role="status" id="catStatus"></p>
     </div>
   </section>
@@ -770,10 +768,14 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 
   // category filter (최종시안): the matching cards are dealt into the two columns in reading order (b, a, b, ...), so the stagger
   // holds; only the cards move, the columns stay where drift() puts them
-  var cards = [], bs = [].slice.call(colB.children), as = [].slice.call(colA.children), empty = featured.querySelector('.cols .empty');
+  var cards = [], bs = [].slice.call(colB.children), as = [].slice.call(colA.children);
   for (var ci = 0; ci < Math.max(bs.length, as.length); ci++) { if (bs[ci]) cards.push(bs[ci]); if (as[ci]) cards.push(as[ci]); }
-  var catBtns = featured.querySelectorAll('.cats button'), colsEl = featured.querySelector('.cols'), status = document.getElementById('catStatus');
+  var catBtns = featured.querySelectorAll('.cats button'), status = document.getElementById('catStatus');
   var narrow = matchMedia('(max-width:760px)'), stacked = as.concat(bs); // one column on mobile: col a then col b, the original order
+  catBtns.forEach(function(b){ // counts come from the cards; a category with none can't be picked (client 12-11)
+    var n = b.dataset.cat === 'ALL' ? cards.length : cards.filter(function(c){ return c.dataset.cat === b.dataset.cat; }).length;
+    b.querySelector('sup').textContent = n; b.disabled = !n;
+  });
   var apply = function(btn, byUser){
     var cat = btn.dataset.cat, shown = [], one = narrow.matches;
     catBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn); });
@@ -782,10 +784,9 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
       card.hidden = !on; card.classList.remove('show');
       if (on) { (one || shown.length % 2 ? colA : colB).appendChild(card); card.style.setProperty('--n', shown.length); shown.push(card); }
     });
-    empty.hidden = shown.length > 0; colsEl.classList.toggle('is-empty', !shown.length);
     drift();
     if (!byUser) return;
-    status.textContent = shown.length ? '프로젝트 ' + shown.length + '개' : empty.textContent;
+    status.textContent = '프로젝트 ' + shown.length + '개';
     void featured.offsetWidth; // restart the fade-in on cards that were already showing
     shown.forEach(function(card){ card.classList.add('show'); });
     var r = featured.getBoundingClientRect();
