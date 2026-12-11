@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hi-social{grid-area:1/5;padding-top:38px;display:flex;justify-content:space-between;align-items:flex-start}
 .hi-social>div{align-self:stretch;display:flex;flex-direction:column} /* © sits at the bottom of the SOCIAL column, level with the last nav row */
 .hi-social .hi-copy{margin-top:auto;padding-top:20px} /* beats .hi-lbl's margin:0 */
-.hi-mark{display:block;width:6px;height:6px;margin-bottom:24px;background:#F4F4F2}
+.hi-mark.clip{display:block;width:20px;height:20px;margin-bottom:10px;stroke-width:.8} /* Figma icon/clip 20 (12-11 comment), line kept at 1px; 20 + 10 keeps the title where the 6px mark + 24 put it */
 .hi-title{margin:0 0 40px;font:400 30px/30px var(--display),var(--font);text-transform:uppercase} /* 시안1 section type (.sect) instead of 시안2 Nobile */
 .hi-mail{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:400 16px/24px Pretendard,var(--kr);letter-spacing:-.02em}
 .hi-mail>a:first-child{color:rgba(244,244,242,.72)}
@@ -655,7 +655,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   <footer class="hi" id="contact">
     <div class="hi-grid">
       <div class="hi-cta">
-        <i class="hi-mark" aria-hidden="true"></i>
+        <svg class="clip hi-mark" aria-hidden="true"><use href="#i-clip"/></svg>
         <h2 class="hi-title">Start your project</h2>
         <p class="hi-mail"><a href="mailto:work@paperseoul.kr">work@paperseoul.kr</a><a class="hi-send" href="mailto:work@paperseoul.kr"><span>CONTACT US</span><span aria-hidden="true">→</span></a></p>
       </div>
