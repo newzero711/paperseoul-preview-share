@@ -164,7 +164,7 @@ dialog.menu{margin:0;width:100%;height:100%;max-width:none;max-height:none;borde
 dialog.menu[open]{display:flex;flex-direction:column}
 dialog.menu::backdrop{background:#000}
 .menu .bar{display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 64px;flex:none}
-.menu .bar button{min-height:44px;font-family:var(--display),var(--font);font-size:18px;line-height:1}
+.menu .bar button{min-height:44px;font-family:var(--display),var(--font);font-size:16px;line-height:1}
 .menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 64px}
 .menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:var(--display),var(--font);font-size:clamp(40px,min(7.64vw,calc((100vh - 228px) / 4)),110px);line-height:1;color:#737373;transition:color .2s} /* 110 at 1440; four rows (Figma 120:1863: ABOUT, WORK, PEOPLE, CONTACT) always fit between header and contacts */
 .menu nav .no{font-size:24px;line-height:1;color:#9E9E9E}
@@ -174,10 +174,10 @@ dialog.menu::backdrop{background:#000}
 
 
 /* ---- PAPER SEOUL content (Figma 96:100) ---- */
-.brand{display:inline-flex;align-items:center;height:18px}
+.brand{display:inline-flex;align-items:center;height:12px} /* Figma header (12-11): logo 12 tall, slices 2/3 of the 18px cut, overlap kept at 4.914 */
 .brand i{display:block;height:100%;background:url(assets/logo-paperseoul.png) no-repeat}
-.brand .b1{width:87.72px;margin-right:-4.914px;background-size:106.31% 218.72%;background-position:-5.54px -1.97px}
-.brand .b2{width:87.31px;background-size:106.81% 218.72%;background-position:0 -19.24px}
+.brand .b1{width:58.48px;margin-right:-4.914px;background-size:106.31% 218.72%;background-position:-3.693px -1.313px}
+.brand .b2{width:58.21px;background-size:106.81% 218.72%;background-position:0 -12.827px}
 /* logo lettering (Figma comment: PAPER SEOUL in the logo's own letters; no font file exists): the .brand slice above as one masked box,
    so it takes any fill (background, default currentColor) and scales with --h (its height). Two mask layers = .b1 PAPER + .b2 SEOUL;
    their px values over the 170.116 x 18 box, as % (size 93.255/170.116, offsets over the 76.861 / -21.37 slack), so width:100% works too.
@@ -185,7 +185,7 @@ dialog.menu::backdrop{background:#000}
 .lw{--h:18px;display:inline-block;height:var(--h);aspect-ratio:170.116/18;vertical-align:calc(var(--h) * -.05);background:currentColor;
   -webkit-mask:url(assets/logo-paperseoul.png) -7.21% 9.22%/54.82% 218.72% no-repeat,url(assets/logo-paperseoul.png) 107.73% 90.03%/54.82% 218.72% no-repeat;
   mask:url(assets/logo-paperseoul.png) -7.21% 9.22%/54.82% 218.72% no-repeat,url(assets/logo-paperseoul.png) 107.73% 90.03%/54.82% 218.72% no-repeat}
-.top .right button{font-family:var(--display),var(--font);font-size:18px;line-height:1}
+.top .right button{font-family:var(--display),var(--font);font-size:16px;line-height:1} /* Figma header: Anton SC 16/16 */
 
 /* Intro (Figma 120:1901): one big dim paragraph, first line flush right; a 300px light follows the cursor under the 20% text */
 @property --o{syntax:"<number>";inherits:true;initial-value:0}
