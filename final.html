@@ -246,7 +246,8 @@ dialog.menu::backdrop{background:#000}
 /* the statement steel (1440 wide, reflected) flowing right at 100px/s like .stmt; moved by transform, not repainted */
 .band.blue::before{content:"";position:absolute;top:0;bottom:0;left:-2880px;width:calc(100% + 2880px);background:repeating-linear-gradient(90deg,#E9ECEF 0,#B9BFC6 202px,#F7F8FA 403px,#8E949C 605px,#CDD2D8 806px,#F2F4F6 1008px,#9AA0A8 1210px,#DADEE3 1440px,#9AA0A8 1670px,#F2F4F6 1872px,#CDD2D8 2074px,#8E949C 2275px,#F7F8FA 2477px,#B9BFC6 2678px,#E9ECEF 2880px);animation:flow 28.8s linear infinite}
 .band .track{position:relative} /* above the flowing ::before */
-.band.blue .track p{color:#0F0F0F} /* white fails on light steel */
+.band.blue .track p{color:#0F0F0F;display:flex;align-items:center;gap:14px} /* white fails on light steel; Figma Marquee / Phrase (logo): phrase, logo and ✦ 14 apart, centred */
+.band.blue .track b{font-weight:800;font-size:35px;letter-spacing:-.04em} /* Figma: phrase Pretendard ExtraBold 35 (✦ stays SemiBold 40) */
 .band .lw{--h:32px} /* logo letters (16/18 of --h) at the cap height of the 40px Pretendard line (28px) */
 @keyframes flow{to{transform:translateX(2880px)}}
 .track{display:flex;width:max-content;animation:slide 40s linear infinite}
@@ -346,6 +347,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   .band.dark{top:100px}.band.blue{top:50px}
   .track p{font-size:24px;padding-right:24px}
   .band .lw{--h:19px} /* cap height of the 24px line */
+  .band.blue .track p{gap:8px}.band.blue .track b{font-size:21px} /* 14 and 35 at the 24/40 scale */
   .top{height:calc(92px + env(safe-area-inset-top,0px));padding-left:5vw;padding-right:5vw}
   .featured{grid-template-columns:1fr}
   .featured,.herofoot{padding-left:5vw;padding-right:5vw}
@@ -645,7 +647,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 
   <section class="marquee" aria-label="BRAND EVENT, BRAND ACTIVATION, POP-UP &amp; EXHIBITION, EVENT OPERATION. 정답 없는 발상을 하는 곳, PAPERSEOUL">
     <div class="band dark" aria-hidden="true"><div class="track"><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p></div></div>
-    <div class="band blue" aria-hidden="true"><div class="track"><p>정답 없는 발상을 하는 곳, <i class="lw"></i>&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, <i class="lw"></i>&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, <i class="lw"></i>&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, <i class="lw"></i>&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, <i class="lw"></i>&nbsp;&nbsp;✦</p><p>정답 없는 발상을 하는 곳, <i class="lw"></i>&nbsp;&nbsp;✦</p></div></div>
+    <div class="band blue" aria-hidden="true"><div class="track"><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p></div></div>
   </section>
 
   <footer class="hi" id="contact">
