@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500&family=Anton+SC&family=Funnel+Display:wght@800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-<link rel="preload" as="image" href="assets/loader/hololive.jpg"><link rel="preload" as="image" href="assets/loader/house-of-cj.jpg"><link rel="preload" as="image" href="assets/loader/berry-good.jpg">
-<link rel="preload" as="image" href="assets/loader/kream.jpg"><link rel="preload" as="image" href="assets/loader/lotteria.jpg"><link rel="preload" as="image" href="assets/loader/kream-2.jpg">
+<link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/hololive.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/house-of-cj.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/berry-good.jpg">
+<link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/kream.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/lotteria.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/kream-2.jpg">
 <style>
 :root{
   --bg:#0F0F0F;
@@ -102,10 +102,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cats button:hover{color:rgba(244,244,242,.72)}
 .cats button[aria-pressed="true"]{color:#F4F4F2}
 .cats button[aria-pressed="true"]::before{opacity:1}
-.cats sup{margin-left:4px;font-size:11px;line-height:0}
+.cats sup{font-size:11px;line-height:0}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .work[hidden]{display:none} /* .work sets display:block, which beats the hidden attribute */
 .work.show{animation:cardIn .45s cubic-bezier(.2,.7,.2,1) calc(var(--n,0) * 60ms) both}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}}
+.cols.is-empty .col{display:none}
 .cols .empty{grid-area:1/1/2/-1;margin:0;font:400 16px/24px Pretendard,var(--kr);color:rgba(255,255,255,.5)}
 
 /* footer */
@@ -377,7 +379,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   .wordmark span,#gl{transition:none}
   .track,.band.blue::before{animation:none} /* band text and logo rows stand still */
   .logos{transition:none}
-  .logos .track{flex-wrap:wrap;width:auto;margin-left:0;justify-content:center} /* still rows wrap so all 40 logos stay visible */
+  .logos .track,.logos .track:nth-child(2){flex-wrap:wrap;width:auto;margin-left:0;justify-content:center} /* still rows wrap so all 40 logos stay visible */
   .logos .cell[aria-hidden]{display:none}
   .col{transform:none!important}
   .work.show{animation:none}
@@ -404,6 +406,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 (function(){
   var root = document.documentElement, el = document.getElementById('loader'), done = false;
   root.classList.add('has-loader', 'is-loading');
+  setTimeout(function(){ if (window.hideLoader) window.hideLoader(); else { root.classList.remove('is-loading'); el.style.display = 'none'; } }, 12000); // safety net first (drawing ends at lead+2.8 = 8.7s): never trap the page behind the loader
   var behind = function(on){ document.querySelectorAll('.top, main').forEach(function(n){ n.inert = on; }); }; // no Tab focus behind the overlay
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 로딩3: the work photos become a stack of paper sheets that opens into a turning ring and folds back before the clip is drawn
@@ -444,9 +447,9 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
       el.classList.add('done');
       behind(false);
       document.dispatchEvent(new Event('loaderdone'));
+      setTimeout(function(){ var st = el.querySelector('.stack'); if (st) st.remove(); }, 1000);
     }, reduce ? 300 : 900);
   };
-  setTimeout(window.hideLoader, 12000); // safety net first (after the drawing ends at lead+2.8 = 8.7s): never trap the page behind the loader
   document.addEventListener('DOMContentLoaded', function(){ if (!window.loaderDone) behind(true); });
   var loaded = new Promise(function(r){ document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }); });
   var drawn = new Promise(function(r){ setTimeout(r, reduce ? 0 : 2900 + lead * 1000); }); // CSS + above: ring fades in 0.1-1.1s, ring levels 1.2-3.4s, sheets land one by one 4.02-5.38s, pile grows 5.45-6.45s, drawing lead+0.5 to lead+2.8s
@@ -522,12 +525,12 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
       <h2 class="sect" id="worksTitle">WORK</h2>
       <a class="pill" href="#">ALL WORK <span aria-hidden="true">→</span></a>
       <div class="cats" role="group" aria-label="카테고리">
-        <button type="button" data-cat="ALL" aria-pressed="true"><span>ALL<sup>6</sup></span></button>
-        <button type="button" data-cat="POP-UP" aria-pressed="false"><span>POP-UP<sup>3</sup></span></button>
-        <button type="button" data-cat="SHOW EVENT" aria-pressed="false"><span>SHOW EVENT<sup>0</sup></span></button>
-        <button type="button" data-cat="EXHIBITION" aria-pressed="false"><span>EXHIBITION<sup>3</sup></span></button>
-        <button type="button" data-cat="SPACE" aria-pressed="false"><span>SPACE<sup>0</sup></span></button>
-        <button type="button" data-cat="ETC" aria-pressed="false"><span>ETC<sup>0</sup></span></button>
+        <button type="button" data-cat="ALL" aria-pressed="true"><span>ALL <sup>6</sup></span></button>
+        <button type="button" data-cat="POP-UP" aria-pressed="false"><span>POP-UP <sup>3</sup></span></button>
+        <button type="button" data-cat="SHOW EVENT" aria-pressed="false"><span>SHOW EVENT <sup>0</sup></span></button>
+        <button type="button" data-cat="EXHIBITION" aria-pressed="false"><span>EXHIBITION <sup>3</sup></span></button>
+        <button type="button" data-cat="SPACE" aria-pressed="false"><span>SPACE <sup>0</sup></span></button>
+        <button type="button" data-cat="ETC" aria-pressed="false"><span>ETC <sup>0</sup></span></button>
       </div>
     </div>
     <div class="cols">
@@ -542,6 +545,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
         <a class="work" href="#" data-cat="EXHIBITION"><img class="art" src="assets/work/kream-2.jpg" alt="" loading="lazy"><span class="cap"><span class="name">KREAM TREND CARD GALLERY</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EXHIBITION · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
       </div>
       <p class="empty" hidden>해당 카테고리의 프로젝트를 준비 중입니다.</p>
+      <p class="sr-only" role="status" id="catStatus"></p>
     </div>
   </section>
 
@@ -768,21 +772,27 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   // holds; only the cards move, the columns stay where drift() puts them
   var cards = [], bs = [].slice.call(colB.children), as = [].slice.call(colA.children), empty = featured.querySelector('.cols .empty');
   for (var ci = 0; ci < Math.max(bs.length, as.length); ci++) { if (bs[ci]) cards.push(bs[ci]); if (as[ci]) cards.push(as[ci]); }
-  var catBtns = featured.querySelectorAll('.cats button');
-  catBtns.forEach(function(btn){ btn.addEventListener('click', function(){
-    var cat = btn.dataset.cat, shown = [];
+  var catBtns = featured.querySelectorAll('.cats button'), colsEl = featured.querySelector('.cols'), status = document.getElementById('catStatus');
+  var narrow = matchMedia('(max-width:760px)'), stacked = as.concat(bs); // one column on mobile: col a then col b, the original order
+  var apply = function(btn, byUser){
+    var cat = btn.dataset.cat, shown = [], one = narrow.matches;
     catBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn); });
-    cards.forEach(function(card){
+    (one ? stacked : cards).forEach(function(card){
       var on = cat === 'ALL' || card.dataset.cat === cat;
       card.hidden = !on; card.classList.remove('show');
-      if (on) { (shown.length % 2 ? colA : colB).appendChild(card); card.style.setProperty('--n', shown.length); shown.push(card); }
+      if (on) { (one || shown.length % 2 ? colA : colB).appendChild(card); card.style.setProperty('--n', shown.length); shown.push(card); }
     });
-    empty.hidden = shown.length > 0;
+    empty.hidden = shown.length > 0; colsEl.classList.toggle('is-empty', !shown.length);
+    drift();
+    if (!byUser) return;
+    status.textContent = shown.length ? '프로젝트 ' + shown.length + '개' : empty.textContent;
     void featured.offsetWidth; // restart the fade-in on cards that were already showing
     shown.forEach(function(card){ card.classList.add('show'); });
-    if (featured.getBoundingClientRect().top < 0) featured.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); // the list changed length: show it from its start
-    drift();
-  }); });
+    var r = featured.getBoundingClientRect();
+    if (r.top < 0 && r.bottom < innerHeight) featured.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); // only when the shorter list ended above the fold
+  };
+  catBtns.forEach(function(btn){ btn.addEventListener('click', function(){ apply(btn, true); }); });
+  narrow.addEventListener('change', function(){ apply(featured.querySelector('.cats [aria-pressed="true"]'), false); }); // re-deal across the breakpoint
 
   // work reels (ref ghuynguyen): pinned stage. While the section rises the window opens (--e); once pinned, each next
   // video sweeps up behind a curved edge (ellipse centred on the bottom edge grows past the top corners).
