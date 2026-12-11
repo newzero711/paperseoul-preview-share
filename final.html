@@ -97,8 +97,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* 최종시안 category filter (client: POP-UP / SHOW EVENT / EXHIBITION / SPACE / ETC): a list under ALL WORK, sticky with the title.
    The script deals the matching cards into the two columns in reading order (b, a, b, ...), so col a keeps its 224 drop */
 .cats{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:40px}
-.cats button{display:inline-flex;align-items:center;gap:6px;min-height:32px;font:500 15px/24px Inter,Pretendard,var(--kr);letter-spacing:-.02em;text-transform:uppercase;color:rgba(244,244,242,.4);transition:color .2s}
-.cats .clip{opacity:0} /* active marker: Figma icon/clip (client 12-11); kept in flow so the labels line up */
+.cats button{display:inline-flex;align-items:center;gap:4px;min-height:32px;font:500 15px/24px Inter,Pretendard,var(--kr);letter-spacing:-.02em;text-transform:uppercase;color:rgba(244,244,242,.4);transition:color .2s}
+.cats .clip{width:20px;height:20px;stroke-width:.8;opacity:0} /* active marker: Figma icon/clip 20px, line kept at 1px (client 12-11); kept in flow so the labels line up */
 .cats button:hover{color:rgba(244,244,242,.72)}
 .cats button[aria-pressed="true"]{color:#F4F4F2}
 .cats button[aria-pressed="true"] .clip{opacity:1}
