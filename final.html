@@ -115,8 +115,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stmt .pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .stmt .pfill{position:absolute;inset:0;display:block;width:100%;height:100%}
 .stmt .ring{fill:none;stroke:rgba(244,244,242,.14);stroke-width:1}
-.top.on-fill{background:none}
-.top.on-fill .brand,.top.on-fill .right button{filter:invert(1)} /* dark logo + menu over the light steel */
+.top.on-fill,.top.on-light{background:none}
+.top.on-fill .brand,.top.on-fill .right button,.top.on-light .brand,.top.on-light .right button{filter:invert(1)} /* dark logo + menu over the light steel / the silver strip above the footer */
 .stmt-copy{position:absolute;left:0;right:0;top:50%;padding:0 64px;transform:translateY(-50%);text-align:center;color:#0F0F0F;clip-path:inset(0 100% 0 0)} /* JS wipes this in */
 .stmt-sub{margin:20px 0 0;font:700 clamp(16px,1.67vw,24px)/1.2 Pretendard,var(--kr);letter-spacing:.04em;word-break:keep-all} /* Figma: Pretendard Bold 24, 120%, +4%, 20 under the title */
 .stmt-title{margin:0;font-family:var(--display),var(--font);font-weight:400;font-size:clamp(32px,5.56vw,80px);line-height:1.2;letter-spacing:.1em;text-transform:uppercase; } /* Figma 212:312: Anton SC 80, 120%, +10% */
@@ -124,7 +124,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    Work grid (388 / 40 / 432 / 20 / 432) with thin rules, then the logo lettering across the content width (not cropped: it is the logo) */
 .hi{--dash:rgba(244,244,242,.3);position:relative;z-index:3;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);color:#F4F4F2;font-family:Pretendard,var(--kr);
   background:linear-gradient(#E9ECEF 0,#CDD2D8 5%,#A9AFB7 10%,#7D838B 17%,#565B62 25%,#33363B 35%,#1C1E21 46%,#0F1011 56%,#0A0A0B 64%,#0F1011 76%,#1C1E21 88%,#33363B 100%) var(--bg)} /* 시안2 footer gradient in silver (client 12-11): the same stops, each blue swapped for a steel grey of like lightness */
-.hi::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")} /* 시안2 Grain layer */
+.hi::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");-webkit-mask-image:linear-gradient(transparent,#000 120px);mask-image:linear-gradient(transparent,#000 120px)} /* 시안2 Grain layer, faded in so the plain silver strip above runs on without a texture edge */
 .hi-grid{position:relative;display:grid;grid-template-columns:388fr 40fr 432fr 20fr 432fr;row-gap:64px;padding:104px 64px 32px;background:linear-gradient(var(--dash),var(--dash)) 50% 100%/calc(100% - 128px) 1px no-repeat} /* solid rules (Figma comment: lines, not dashes) */
 .hi-grid::before,.hi-grid::after{content:"";position:absolute;top:0;bottom:7px;width:1px;pointer-events:none;background:rgba(244,244,242,.1)}
 .hi-grid::before{left:calc(64px + (100% - 128px) * 408 / 1312)} /* middle of the 40 gutter */
@@ -240,7 +240,7 @@ dialog.menu::backdrop{background:#000}
 .movie{position:relative;z-index:3;background:var(--bg)}
 .movie video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 
-.marquee{position:relative;z-index:4;height:340px;overflow:hidden;margin:-162px 0 22px;pointer-events:none} /* Figma movie section: marquee at y 648 over the 810 video, 200 below the video */
+.marquee{position:relative;z-index:4;height:362px;overflow:hidden;margin:-162px 0 0;pointer-events:none;background:linear-gradient(transparent 162px,#E9ECEF 0)} /* below the video the strip takes the footer's first silver, so the movie runs straight into the footer (시안2: the sky colour) */ /* Figma movie section: marquee at y 648 over the 810 video, 200 below the video */
 .band{position:absolute;left:-300px;right:-300px;overflow:hidden;padding:22px 0}
 /* 최종시안 (client: bands in steel too): dark band gunmetal, light band ("blue", class kept) the statement steel with dark type */
 .band.dark{top:158px;background:linear-gradient(90deg,#1A1C1F,#3B3F45 22%,#202226 48%,#484D54 74%,#1A1C1F);transform:rotate(-4deg)} /* Figma: band centres cross mid-screen at 204 (dark) / 197 (blue) */
@@ -345,7 +345,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   .loader.open .wi{stroke-width:.066}
   .loader .stack{--s:.17;--r:calc(var(--w) * .54);perspective:calc(var(--w) * 4)} /* the box is 78vw wide here: the ring stays inside the screen */
   .between{padding:0 5vw;gap:2rem}
-  .marquee{height:220px;margin:-110px 0 30px}
+  .marquee{height:250px;margin:-110px 0 0;background:linear-gradient(transparent 110px,#E9ECEF 0)}
   .band.dark{top:100px}.band.blue{top:50px}
   .track p{font-size:24px;padding-right:24px}
   .band .lw{--h:19px} /* cap height of the 24px line */
@@ -798,6 +798,15 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   };
   catBtns.forEach(function(btn){ btn.addEventListener('click', function(){ apply(btn, true); }); });
   narrow.addEventListener('change', function(){ apply(featured.querySelector('.cats [aria-pressed="true"]'), false); }); // re-deal across the breakpoint
+
+  // header over the silver strip under the video and the light top of the footer (최종시안): dark logo + menu, no dark fade
+  var topEl = document.querySelector('.top'), bandEls = document.querySelectorAll('.marquee .band'), footEl = document.querySelector('.hi');
+  var lightHead = function(){
+    var y = topEl.offsetHeight / 2, f = footEl.getBoundingClientRect(), b = -Infinity;
+    bandEls.forEach(function(el){ b = Math.max(b, el.getBoundingClientRect().bottom); }); // the tilted bands' lowest corner: only the plain strip below them counts
+    topEl.classList.toggle('on-light', b <= y && y <= f.top + f.height * .1); // the footer silver darkens past 10%
+  };
+  addEventListener('scroll', lightHead, { passive: true }); addEventListener('resize', lightHead); lightHead();
 
   // work reels (ref ghuynguyen): pinned stage. While the section rises the window opens (--e); once pinned, each next
   // video sweeps up behind a curved edge (ellipse centred on the bottom edge grows past the top corners).
