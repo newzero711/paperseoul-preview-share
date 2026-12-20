@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAPER SEOUL — About</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Anton+SC&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<!-- Inter only draws the pill / back-to-top arrows; the latin subset lacks U+2192, so ask for the two glyphs -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&text=%E2%86%92%E2%86%91&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+/* About (Figma 471:7781 PAPERSEOUL_Web_About, 1440 x 5552). Tokens, header, menu, pill, logo lettering and footer are the
+   final.html ones (same Figma components); only the About sections are new */
+:root{
+  --logo:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170.117 18' fill='white'><path d='M3.53993 1.52979L0 16.4481H3.67751L4.66289 12.2983H12.1815C15.1563 12.2983 18.1384 9.88878 18.8449 6.91405C19.5514 3.93932 17.7108 1.52979 14.7398 1.52979H3.53993ZM13.0553 8.6208H5.53672L6.34361 5.2073H13.866C14.8067 5.2073 15.3905 5.97329 15.1674 6.91405C14.9443 7.85481 13.9998 8.6208 13.0553 8.6208Z'/><path d='M35.1576 1.52979L31.6177 16.4481H35.2989L36.2806 12.2983H43.8029C46.7776 12.2983 49.7598 9.88878 50.4626 6.91405C51.1691 3.93932 49.3322 1.52979 46.3575 1.52979H35.1576ZM44.6767 8.6208H37.1544L37.965 5.2073H45.4836C46.4281 5.2073 47.0082 5.97329 46.7851 6.91405C46.562 7.85481 45.6175 8.6208 44.6767 8.6208Z'/><path d='M68.4337 5.2073L69.3075 1.52979H52.7234L49.1835 16.4481L65.7639 16.4704L66.634 12.7891H53.7311L54.1922 10.8407H63.3506L64.2244 7.15946H55.066L55.5271 5.2073H68.4337Z'/><path d='M85.345 6.04022C85.5458 3.54145 83.4598 1.52979 80.9313 1.52979H70.2892L66.7492 16.4481H70.4267L71.4121 12.2983H76.4915C78.782 12.2983 79.812 14.1575 79.2654 16.4481H82.9466C83.43 14.4029 83.0805 12.5474 82.1286 11.153C83.8725 10.004 85.1814 8.11509 85.345 6.04022ZM72.2859 8.6208L73.0928 5.2073H80.1467C80.9424 5.2073 81.5745 5.71672 81.5783 6.49015C81.5783 7.61683 80.4999 8.6208 79.4179 8.6208H72.2859Z'/><path d='M26.9585 16.4481H30.636L27.7654 1.52979H24.0842L14.1337 16.4481H17.8112L18.5326 15.366H26.7503L26.9585 16.4481ZM20.9867 11.6885L24.9096 5.80968L26.0438 11.6885H20.9867Z'/><path d='M123.265 7.78398L122.689 10.2158C121.83 13.8227 124.061 16.7491 127.668 16.7491H131.029C134.636 16.7491 138.254 13.8227 139.113 10.2158L139.689 7.78398C140.545 4.1734 138.314 1.25073 134.707 1.25073H131.345C127.738 1.25073 124.12 4.1734 123.265 7.78398ZM131.903 13.0678H128.542C126.965 13.0678 125.991 11.7924 126.366 10.2158L126.943 7.78398C127.318 6.20738 128.899 4.92824 130.471 4.92824H133.833C135.409 4.92824 136.384 6.20738 136.008 7.78398L135.432 10.2158C135.06 11.7924 133.48 13.0678 131.903 13.0678Z'/><path d='M104.971 5.31496L105.841 1.63745H93.912C91.3426 1.63745 88.762 3.71976 88.1522 6.2929C87.5424 8.86232 89.1338 10.9446 91.7033 10.9446H99.7536C100.293 10.9446 100.624 11.3834 100.497 11.9226C100.367 12.4617 99.828 12.8968 99.2888 12.8968H87.3602L86.4863 16.578H98.415C100.988 16.578 103.565 14.492 104.175 11.9226C104.785 9.35316 103.197 7.26713 100.624 7.26713H92.5771C92.0379 7.26713 91.7033 6.83207 91.8334 6.2929C91.9598 5.75373 92.5027 5.31496 93.0382 5.31496H104.971Z'/><path d='M123.113 5.31496L123.987 1.63745H107.402L103.859 16.578H120.443L121.317 12.8968H108.41L108.875 10.9446H118.03L118.903 7.26713H109.745L110.21 5.31496H123.113Z'/><path d='M154.381 1.63745L152.373 10.108C152.008 11.6363 150.477 12.8745 148.948 12.8745H146.122C144.594 12.8745 143.646 11.6363 144.01 10.108L146.018 1.63745H142.341L140.329 10.108C139.485 13.6665 141.686 16.5557 145.248 16.5557H148.074C151.637 16.5557 155.206 13.6665 156.05 10.108L158.062 1.63745H154.381Z'/><path d='M160.427 12.8745L163.093 1.63745H159.416L155.876 16.5557H169.247L170.117 12.8745H160.427Z'/></svg>");
+  --bg:#0F0F0F;
+  --ink:#F4F4F2;
+  --rule:rgba(244,244,242,.16);
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); /* grain tile, overlay-blended (12-14: statement, strip, footer) */
+
+  --font:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --kr:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display:"Anton SC";
+  color-scheme:dark;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header (Figma Header / 최종시안, as on final.html) */
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;height:calc(100px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 64px 0;transition:background .4s}
+.top.solid{background:linear-gradient(to bottom,rgba(15,15,15,.96),rgba(15,15,15,0))}
+.top.on-light{background:none}
+.top.on-light .brand,.top.on-light button{filter:invert(1)} /* dark logo + menu over the silver strip above the footer */
+.top a,.top button{min-height:44px;display:inline-flex;align-items:center}
+.top button{font-family:var(--display),var(--font);font-size:16px;line-height:1}
+/* MENU hover (12-14 comment; Figma Design System "Button / Menu" 524:1471): the word rolls up out of its line and a copy rises in from below */
+.roll{display:block;height:1em;overflow:hidden}
+.roll span{display:block;text-shadow:0 1.4em currentColor;transition:transform .45s cubic-bezier(.76,0,.24,1)}
+:is(#menuBtn,#menuClose,.menu nav a):is(:hover,:focus-visible) .roll span{transform:translateY(-1.4em)} /* same roll on CLOSE and the four menu links */
+@media (prefers-reduced-motion: reduce){.roll span{transition:none}}
+.brand{display:block;width:132px;height:13.97px;background:var(--logo) 0 0/100% 100% no-repeat}
+/* logo lettering as one masked box: takes currentColor, scales with --h (its height) */
+.lw{--h:18px;display:inline-block;height:var(--h);aspect-ratio:170.116/18;vertical-align:calc(var(--h) * -.08);background:currentColor;
+  -webkit-mask:var(--logo) 0 0/100% 100% no-repeat;mask:var(--logo) 0 0/100% 100% no-repeat}
+
+/* Button / Pill (Figma 419:9302) */
+.pill{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 26px;border:1px solid var(--rule);border-radius:999px;font:400 15px/24px Pretendard,var(--kr);letter-spacing:-.04em;color:#F4F4F2;transition:background .25s,color .25s,border-color .25s}
+.pill:hover{background:var(--ink);color:#0F0F0F;border-color:var(--ink)}
+.pill:active{background:rgba(244,244,242,.72);border-color:rgba(244,244,242,.72);color:#0F0F0F}
+.pill:focus-visible{border-radius:999px}
+.pill span{font-family:Inter,var(--font);font-weight:500}
+.sect{margin:0;font-family:var(--display),var(--font);font-weight:400;font-size:30px;line-height:22.8px;text-transform:uppercase}
+
+main{padding-top:100px} /* under the fixed 100 header (Figma: Intro at y 100) */
+
+
+/* Hero (Figma 529:7511, 830 tall): steel band (440) with the headline in its middle, 80 under it the Korean line, 160 below.
+   The band starts shut and, on the first scroll, opens out of the headline (a slit the headline's width, behind it, grows to the full band)
+   while the Korean line, 32 under the headline till then (as in 471:7785), moves down to its place. The hero is pinned under the header;
+   only once the band is open does the big black steel clip flip over once round its long axis, turn and rise from its start (485:1486) to the end frame (485:7024) (--p 0 to 1); then the hero lets go.
+   The headline and the Korean line type in letter by letter with a caret on load */
+.ab-hero{padding:80px 0 160px;text-align:center}
+@media (prefers-reduced-motion: no-preference){
+  .ab-pin.js .ab-hero{position:sticky;padding-top:0} /* top from the script: band to Korean line centred under the header (sticky pushes it there on load) */
+  .tw .ch{position:relative;visibility:hidden;animation:tw-in 0s linear var(--d) forwards}
+  .tw .ch::after{content:"";position:absolute;left:100%;top:.1em;bottom:.1em;width:max(2px,.05em);margin-left:.05em;background:currentColor;opacity:0;animation:tw-on var(--s) step-end var(--d)} /* caret right after the letter just typed */
+  .tw .ch.end::after{animation:tw-blink .9s step-end var(--d) 3}
+}
+@keyframes tw-in{to{visibility:visible}}
+@keyframes tw-on{from,to{opacity:1}}
+@keyframes tw-blink{0%{opacity:1}50%{opacity:0}}
+.ab-band{--h:clamp(200px,30.56vw,440px);position:relative;height:var(--h);overflow:hidden;display:grid;place-items:center}
+.ab-band>div{position:absolute;inset:0;isolation:isolate;container-type:size;background:linear-gradient(128deg,#B4B6B9,#8E9094 50%,#6A6C70)} /* the home statement steel (대안 D), top 440 of its 1440 x 900 pose */
+@media (prefers-reduced-motion: no-preference){
+  .ab-band.js>div{clip-path:inset(50% var(--cx,50%));transition:clip-path 1s cubic-bezier(.76,0,.24,1)} /* --cx from the script: the headline's width */
+  .ab-band.js.open>div{clip-path:inset(0)}
+}
+.ab-band canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.ab-band i{position:absolute;inset:0;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAO0lEQVR4nGNgYGB45ubmdvj///9pyBgkBpJjADEuXrxYi64AJAZWhC6AroEBw0g0K4lXgNMKgo4k5E0A0ZSkYW7k6vEAAAAASUVORK5CYII=) 0 0/4px 4px;mix-blend-mode:overlay;opacity:.8}
+/* Figma 485:1486 (1380.8 x 443.2, turned 45deg, top left corner at 435.4 / -16 of the 1440 x 440 band) in band-height units, kept centred on wide screens;
+   end frame 485:7040: turned 142.55deg, centre straight above the start one by 770 (766.9 / 628.9 to 766.9 / -141.1). On the way the centre rises the 770,
+   the clip turns the 97.55deg in the plane and, in 3D, half a turn round its own long axis (12-20: one flip on the clip's long axis). Box placed by its centre: 76.5 / 407.3 */
+.ab-band .p3d{position:absolute;left:calc(50% - 643.5 * 100cqh / 440);top:calc(407.27 * 100cqh / 440);width:calc(1380.77 * 100cqh / 440);height:auto;max-width:none;transform:perspective(calc(2400 * 100cqh / 440)) translateY(calc(var(--p,0) * -770 * 100cqh / 440)) rotate(calc(45deg + var(--p,0) * 97.546deg)) rotateX(calc(var(--p,0) * 180deg))}
+.ab-band.gl-on .p3d{display:none} /* the 3D clip (module at the end) draws the same moves; the render stays as the no-WebGL fallback */
+.ab-hero h1{position:relative;margin:0;padding:0 64px;font:800 clamp(24px,4.31vw,62px)/1.05 Archivo,var(--font);font-stretch:125%;letter-spacing:-.01em;text-shadow:0 0 10px rgba(0,0,0,.25)}
+.ab-hero .sub{margin:80px 0 0;padding:0 64px;font:500 clamp(16px,1.53vw,22px)/1.6 Pretendard,var(--kr);color:rgba(244,244,242,.7);word-break:keep-all}
+@media (prefers-reduced-motion: no-preference){
+  .ab-pin.js .sub{translate:0 var(--sy,0);transition:translate 1s cubic-bezier(.76,0,.24,1)} /* --sy from the script; moves down to its Figma place as the band opens */
+  .ab-pin.js .ab-band.open+.sub{translate:none}
+}
+
+/* Process diagram (Figma 471:7789, 1440 x 1240): the Figma composition kept as is and scaled with the width.
+   Every piece sits at its Figma x / y (--x, --y) and width (--w) as a share of the 1440 x 1240 box; type scales in cqw */
+.proc-wrap{overflow:hidden}
+.proc{position:relative;max-width:1440px;margin:0 auto;aspect-ratio:1440/1240;container-type:inline-size;overflow:hidden}
+.proc>*{position:absolute;left:calc(var(--x) / 1440 * 100%);top:calc(var(--y) / 1240 * 100%)}
+.proc img{display:block;width:calc(var(--w) / 1440 * 100%);height:auto}
+.proc .t{margin:0;translate:-50% 0;white-space:nowrap;text-align:center;font:500 calc(var(--fs) * 100cqw / 1440)/var(--lh,normal) Pretendard,var(--kr)}
+.proc .en{--fs:20;--lh:1.3;color:#F4F4F2}
+.proc .ko{--fs:14;color:rgba(244,244,242,.7)}
+.proc .flow{--fs:15;color:rgba(244,244,242,.85)}
+.proc .end{--fs:22;font-family:Archivo,var(--font);font-weight:800;font-stretch:125%;line-height:1.05;letter-spacing:-.01em;color:#F4F4F2}
+.proc .core,.proc .core3d,.proc .gl{z-index:1}
+.proc .gl{width:calc(var(--w) / 1440 * 100%);aspect-ratio:1;pointer-events:none} /* home 3D clip pair, drawn by the module at the end */
+.proc.gl-on img.core3d{display:none} /* the still render stays only as the no-WebGL fallback */
+.proc .t span{display:inline-block}
+/* entrance (ref infinique.kr/about diagram, ~2.2s): plays each time the diagram comes ~half into view.
+   CLIENTS arc drops in, caption, core, ring and orbit grow out of the centre one after another, the 3D clip eases in, stages unfold outward from behind the core
+   (inner stage from the core, outer stage from the inner one; outer lines word by word), bottom caption, BRAND EXPERIENCE arc rises. Moves are 180 / 20 / 10 px of the 1440 design */
+@media (prefers-reduced-motion: no-preference){
+  .proc.js [data-a]{opacity:0}
+  .proc.on [data-a]{animation:var(--k) var(--d,.62s) var(--e,cubic-bezier(.16,1,.3,1)) var(--t,0s) both}
+  .proc [data-a=top]{--k:pr-top;--d:.55s}
+  .proc [data-a=bot]{--k:pr-bot;--d:.55s}
+  .proc [data-a=out]{--k:pr-out;--d:.7s;--e:cubic-bezier(.25,1,.5,1)} /* softer than the ref's expo-out so the stages visibly travel */
+  .proc [data-a=cap]{--k:pr-cap;--d:.35s}
+  .proc [data-a=w]{--k:pr-w;--d:.3s}
+  .proc [data-a=grow]{--k:pr-grow;--d:.55s;--e:cubic-bezier(.22,1,.36,1)}
+  .proc [data-a=clip]{--k:pr-clip;--d:.6s}
+}
+@keyframes pr-top{from{opacity:0;transform:translateY(calc(-180 * 100cqw / 1440))}to{opacity:1;transform:none}}
+@keyframes pr-bot{from{opacity:0;transform:translateY(calc(180 * 100cqw / 1440))}to{opacity:1;transform:none}}
+@keyframes pr-out{from{opacity:0;transform:translateX(calc(var(--dx) * 100cqw / 1440))}to{opacity:1;transform:none}}
+@keyframes pr-cap{from{opacity:0;transform:translateY(calc(-20 * 100cqw / 1440))}to{opacity:1;transform:none}}
+@keyframes pr-w{from{opacity:0;transform:translateY(calc(10 * 100cqw / 1440))}to{opacity:1;transform:none}}
+@keyframes pr-grow{from{opacity:0;transform:scale(0)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes pr-clip{from{opacity:0;transform:scale(.82);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pr-fade{from{opacity:0}to{opacity:1}}
+
+/* Values (Figma 478:10024): OUR VALUES + five About / Value rows (441:1026, "Hover = 펼침/반전").
+   Closed row: number, title centred in its 520 box, plus (193 tall). Open row: ink fill, title to the left, copy, minus (206 tall).
+   Hover or focus opens a row; all rows start closed (12-20 comment: not opened before a hover; Figma shows row 1 open as the hover state).
+   12-20 comment: a row keeps one height open or closed, so the closed copy stays laid out (hidden) and every row is the open 206 */
+.vals{padding:160px 64px}
+.vals .sect{line-height:normal}
+.vlist{list-style:none;margin:48px 0 0;padding:0;border-bottom:1px solid var(--rule);container-type:inline-size;display:grid;grid-auto-rows:1fr} /* all five rows as tall as the tallest */
+.vrow{position:relative;border-top:1px solid var(--rule);outline-offset:-4px}
+.vrow,.vin{display:flex;align-items:center;gap:40px;padding:48px 32px}
+.vrow .no{flex:none;width:80px;font:400 30px/normal var(--display),var(--font);color:rgba(244,244,242,.4)}
+.vrow h3{flex:none;width:min(520px,36.11vw);margin:0;font:400 clamp(44px,6.67vw,96px)/1 var(--display),var(--font)}
+/* the title box keeps its open (left) spot; closed, the word is shifted to sit centred between number and icon as in Figma:
+   centre (row inner + 50) / 2 minus its left 120 minus half its own width, with 100cqw = list width, row inner = 100cqw - 64 */
+.vrow h3 span{display:inline-block;transform:translateX(calc(50cqw - 127px - 50%));transition:transform .7s cubic-bezier(.16,1,.3,1)}
+/* closed copy: invisible, still read out, full height so opening a row does not change its height */
+.vrow .copy{flex:1 1 0;min-width:0;overflow:hidden;opacity:0;transform:translateY(32px);transition:opacity .2s ease,transform .3s ease,max-height .45s ease,margin .45s ease}
+.vrow .head{margin:0;font:700 28px/1.4 Pretendard,var(--kr);letter-spacing:-.02em;word-break:keep-all}
+.vrow .body{margin:12px 0 0;font:400 18px/1.6 Pretendard,var(--kr);color:rgba(15,15,15,.75)}
+.vrow .ic{flex:none;margin-left:auto;width:30px;height:30px;background:url(assets/about/plus.svg) 0 0/100% 100%}
+/* open (12-20, ref ghuynguyen.vercel.app work list hover): an inverted copy of the row (.vfill, built in JS) opens from the row's
+   middle line out to both edges while its content rises 40px into place; the row under it stays closed, so the opening splits it */
+.vfill{position:absolute;inset:0;background:#F4F4F2;color:#0F0F0F;clip-path:inset(50% 0);transition:clip-path .4s cubic-bezier(.1,.5,.5,1);pointer-events:none}
+.vin{height:100%;transform:translateY(40px);transition:transform .6s cubic-bezier(.215,.61,.355,1)}
+.vfill .no{color:#0F0F0F}
+.vfill .ic{background-image:url(assets/about/minus.svg)}
+.vrow:hover .vfill,.vrow:focus-within .vfill{clip-path:inset(0)}
+.vrow:hover .vin,.vrow:focus-within .vin,.vrow:hover .vfill h3 span,.vrow:focus-within .vfill h3 span{transform:none}
+.vrow:hover .copy,.vrow:focus-within .copy{max-height:60em} /* phones: the closed row grows too, so the copy on top has room */
+.vrow:hover .vfill .copy,.vrow:focus-within .vfill .copy{opacity:1;transform:none;transition:opacity .5s ease .15s,transform .7s cubic-bezier(.16,1,.3,1) .15s,max-height .45s ease,margin .45s ease}
+
+/* Trusted by (Figma 476:8030): title column 192, 40 gap, 1080 grid of 5 x 8 cells (216 x 86, 1px ink 16% inside line),
+   logos at 50% (12-20 comment), cross marks (Figma Grid crosses) over the corners */
+.trust{display:grid;grid-template-columns:192px minmax(0,1080px);gap:40px;padding:160px 64px}
+.trust .sect{line-height:23px}
+.tgrid{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tgrid::after{content:"";position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px);background:url(assets/about/grid-crosses.svg) 0 0/100% 100% no-repeat;pointer-events:none}
+.tcell{position:relative;aspect-ratio:216/86;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+.logo{position:relative;display:block;overflow:hidden;opacity:.5;transition:opacity .3s ease,transform .4s cubic-bezier(.16,1,.3,1)}
+.tcell:hover .logo{opacity:1;transform:scale(1.06)} /* 12-20: full logo, a touch bigger, on hover */
+.logo img{position:absolute;display:block;max-width:none}
+/* first view only: logos rise in as a diagonal wave (top left to bottom right, 45ms a step), crosses fade in */
+@media (prefers-reduced-motion: no-preference){
+  .tgrid.js:not(.on) .logo,.tgrid.js::after{opacity:0}
+  .tgrid.on .logo{animation:tg-in .6s cubic-bezier(.16,1,.3,1) var(--d,0s) backwards} /* backwards, not both: a held end frame would block the hover */
+  .tgrid.on::after{animation:pr-fade .8s ease both}
+}
+@keyframes tg-in{from{opacity:0;transform:translateY(16px)}to{opacity:.5;transform:none}}
+
+/* Closing (Figma 485:1115, 518 tall): copy + pill on black at 120 / 177; the bands start at 178 (= 340 - the 162 cut) */
+.closing{position:relative;z-index:3;background:var(--bg);padding:120px 0 115px;text-align:center}
+.cl-copy{display:flex;flex-direction:column;align-items:center;gap:28px;padding:0 64px}
+.cl-copy p{margin:0;font:500 24px/normal Pretendard,var(--kr);color:rgba(244,244,242,.85);word-break:keep-all}
+.pill.fill{position:relative;background:var(--ink);color:#0F0F0F} /* Figma Button / Pill · 프로젝트 문의 (filled) */
+.pill.fill:hover{background:rgba(244,244,242,.72);border-color:rgba(244,244,242,.72)}
+
+/* bands crossing over the video bottom and the silver strip into the footer: final.html rules (Figma 485:1118 is the same instance) */
+.marquee{--cut:162px;position:relative;z-index:4;height:362px;overflow:hidden;margin:-162px 0 0;pointer-events:none;background:linear-gradient(to top,#CBD0D6 0,#D3D8DD 3.31%,#E0E3E7 9.39%,#E7EAED 14.92%,#E9ECEF 20.44%,rgb(227,230,233) 25.80%,rgb(210,213,216) 31.16%,rgb(186,188,191) 36.52%,rgb(156,158,160) 41.88%,rgb(124,126,127) 47.24%,rgb(92,93,94) 52.60%,rgb(62,63,63) 57.96%,rgb(38,38,38) 63.31%,rgb(21,21,21) 68.67%,#0F0F0F 74.03%,transparent 0)} /* Figma 485:1115 fill: black above the bands, smoothstep to silver behind them, then the start of the footer ramp (.hi); in % so the mobile band box scales alike. Transparent on top, over .closing */
+.marquee::before{content:"";position:absolute;left:0;right:0;top:162px;bottom:0;mix-blend-mode:overlay;opacity:.64;background:var(--noise)} /* footer grain on the strip (under the bands: earlier in paint order) */
+.band{position:absolute;left:-300px;right:-300px;overflow:hidden;padding:22px 0}
+/* 최종시안 (client: bands in steel too): dark band gunmetal, light band ("blue", class kept) the statement steel with dark type */
+.band.dark{top:158px;background:linear-gradient(90deg,#1A1C1F,#3B3F45 22%,#202226 48%,#484D54 74%,#1A1C1F);transform:rotate(-4deg)} /* Figma: band centres cross mid-screen at 204 (dark) / 197 (blue) */
+.band.blue{top:151px;background:#CDD2D8;transform:rotate(4deg)}
+/* the statement steel (1440 wide, reflected) flowing right at 100px/s like .stmt; moved by transform, not repainted */
+.band.blue::before{content:"";position:absolute;top:0;bottom:0;left:-2880px;width:calc(100% + 2880px);background:repeating-linear-gradient(90deg,#E9ECEF 0,#B9BFC6 202px,#F7F8FA 403px,#8E949C 605px,#CDD2D8 806px,#F2F4F6 1008px,#9AA0A8 1210px,#DADEE3 1440px,#9AA0A8 1670px,#F2F4F6 1872px,#CDD2D8 2074px,#8E949C 2275px,#F7F8FA 2477px,#B9BFC6 2678px,#E9ECEF 2880px);animation:flow 28.8s linear infinite}
+.band .track{position:relative} /* above the flowing ::before */
+.band.blue .track p{color:#0F0F0F;display:flex;align-items:center;gap:14px} /* white fails on light steel; Figma Marquee / Phrase (logo): phrase, logo and ✦ 14 apart, centred */
+.band.blue .track b{font-weight:800;font-size:35px;letter-spacing:-.04em} /* Figma: phrase Pretendard ExtraBold 35 (✦ stays SemiBold 40) */
+.band .lw{--h:32px} /* logo letters (16/18 of --h) at the cap height of the 40px Pretendard line (28px) */
+@keyframes flow{to{transform:translateX(2880px)}}
+.track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.band.blue .track{animation-direction:reverse;animation-duration:30s}
+.track p{margin:0;padding-right:40px;font-family:Pretendard,var(--kr);font-weight:600;font-size:40px;letter-spacing:-.04em;color:#fff;white-space:pre}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* footer: final.html footer markup and rules (Figma 485:1027, 12-20: the home silver ramp + grain now) */
+.hi{--dash:rgba(244,244,242,.3);position:relative;z-index:3;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);color:#F4F4F2;font-family:Pretendard,var(--kr);
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 464' preserveAspectRatio='none'><defs><radialGradient id='s'><stop offset='0' stop-color='%23C9CED4'/><stop offset='1' stop-color='%23C9CED4' stop-opacity='0'/></radialGradient></defs><ellipse cx='1250' cy='300' rx='380' ry='70' transform='rotate(-35 1250 300)' fill='url(%23s)' opacity='.1'/><ellipse cx='280' cy='434' rx='520' ry='80' transform='rotate(8 280 434)' fill='url(%23s)' opacity='.14'/><ellipse cx='1080' cy='374' rx='640' ry='110' transform='rotate(-12 1080 374)' fill='url(%23s)' opacity='.22'/></svg>") 0 0/100% 100% no-repeat,
+    linear-gradient(#CBD0D6 0,#B4BAC1 28px,#636870 116px,#494D53 150px,#36393F 180px,#282A2E 210px,#1C1E21 244px,#131516 282px,#0E0E0F 330px,#0B0B0C 404px,#0A0A0B 440px) #0A0A0B}
+.hi::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.64;background:var(--noise)}
+.hi-grid{position:relative;display:grid;grid-template-columns:388fr 40fr 422fr 40fr 422fr;row-gap:64px;padding:104px 64px 32px;background:linear-gradient(var(--dash),var(--dash)) 50% 100%/calc(100% - 128px) 1px no-repeat}
+.hi-grid::before,.hi-grid::after{content:"";position:absolute;top:0;bottom:0;width:1px;pointer-events:none;background:rgba(244,244,242,.1)}
+.hi-grid::before{left:calc(64px + (100% - 128px) * 408 / 1312)}
+.hi-grid::after{left:calc(64px + (100% - 128px) * 870 / 1312)}
+.hi-cta{grid-area:1/1}
+.hi-nav{grid-area:1/3;padding-top:38px}
+.hi-social{grid-area:1/5;padding-top:38px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:flex-start}
+.hi-social>div{align-self:stretch;display:flex;flex-direction:column}
+.hi-social .hi-copy{margin-top:auto;padding-top:20px}
+.clip{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.hi-mark.clip{display:block;width:20px;height:20px;margin-bottom:10px;stroke-width:.8}
+.hi-title{margin:0 0 40px;font:400 30px/30px var(--display),var(--font);text-transform:uppercase}
+.hi-mail{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:400 16px/24px Pretendard,var(--kr);letter-spacing:-.02em}
+.hi-mail>a:first-child{color:rgba(244,244,242,.72)}
+.hi-box{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--rule);border-radius:50%;font:500 15px/24px Inter,var(--font);transition:background .25s,color .25s,border-color .25s}
+.hi-top:hover .hi-box{background:var(--ink);color:#0F0F0F;border-color:var(--ink)}
+.hi-top:active .hi-box{background:rgba(244,244,242,.72);border-color:rgba(244,244,242,.72);color:#0F0F0F}
+.hi-top:focus-visible{outline:none}
+.hi-top:focus-visible .hi-box{outline:2px solid var(--ink);outline-offset:4px}
+.hi-lbl{margin:0;font:500 11px/14px Pretendard,var(--kr);letter-spacing:.1em;color:rgba(244,244,242,.56)}
+.hi ul{list-style:none;margin:20px 0 0;padding:0;font:500 16px/23px Pretendard,var(--kr);letter-spacing:-.02em}
+.hi-nav ul{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:20px}
+.hi ul a:hover{text-decoration:underline;text-underline-offset:3px}
+.hi-top{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.hi-word{position:relative;margin:0;padding:64px 64px 48px;container-type:inline-size}
+.hi-word span{display:block;font:800 calc(100cqw * 74.8 / 1312)/1 Archivo,var(--font);font-stretch:125%;letter-spacing:-.01em;white-space:nowrap;text-align:center;color:transparent;background:linear-gradient(rgba(255,255,255,.96) 14.919%,rgba(185,191,198,.3) 76.027%);-webkit-background-clip:text;background-clip:text}
+
+/* menu (Figma 120:1863), as on final.html */
+.contacts{display:flex;flex-wrap:wrap;gap:0 40px}
+.contacts a{min-height:44px;display:inline-flex;align-items:center;gap:4px;line-height:22px;border-bottom:1px solid transparent;transition:border-color .2s}
+.contacts a:hover{border-color:currentColor}
+.contacts svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+dialog.menu{margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:env(safe-area-inset-top,0px) 0 0;background:#000;color:#fff}
+dialog.menu[open]{display:flex;flex-direction:column}
+dialog.menu::backdrop{background:#000}
+.menu .bar{display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 64px;flex:none}
+.menu .bar button{min-height:44px;font-family:var(--display),var(--font);font-size:16px;line-height:1}
+.menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 64px}
+.menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:var(--display),var(--font);font-size:clamp(40px,min(7.64vw,calc((100vh - 228px) / 4)),110px);line-height:1;color:#737373;transition:color .2s}
+.menu nav .no{font-size:24px;line-height:1;color:#9E9E9E}
+.menu nav a:hover,.menu nav a:focus-visible,.menu nav a[aria-current="page"]{color:#fff}
+.menu .contacts{flex:none;padding:0 64px 52px;font:400 16px/22px Pretendard,var(--kr);color:#fff}
+.menu .contacts a{min-height:28px}
+/* menu open (12-20): the black sheet (and its backdrop) drops from the top over the page, the four links rise one by one
+   inside their own lines (fixed mask: the clip shrinks as the text moves up), contacts fade in last; closing stays instant.
+   backwards fill, so no clip is left on the links afterwards to cut their focus ring */
+@media (prefers-reduced-motion: no-preference){
+  dialog.menu[open],dialog.menu[open]::backdrop{animation:mn-drop .7s cubic-bezier(.76,0,.24,1) backwards}
+  .menu[open] nav a{animation:mn-rise .8s cubic-bezier(.16,1,.3,1) .35s backwards}
+  .menu[open] nav a:nth-child(2){animation-delay:.42s}
+  .menu[open] nav a:nth-child(3){animation-delay:.49s}
+  .menu[open] nav a:nth-child(4){animation-delay:.56s}
+  .menu[open] .contacts{animation:mn-fade .5s ease .7s backwards}
+  /* close (.out, set by JS, which closes the dialog at 800ms): links leave upward out of their lines (same fixed mask),
+     contacts fade, then the sheet lifts off the page */
+  dialog.menu.out,dialog.menu.out::backdrop{animation:mn-lift .6s cubic-bezier(.76,0,.24,1) .2s both}
+  .menu.out nav a{animation:mn-exit .45s cubic-bezier(.7,0,.84,0) both}
+  .menu.out nav a:nth-child(2){animation-delay:.04s}
+  .menu.out nav a:nth-child(3){animation-delay:.08s}
+  .menu.out nav a:nth-child(4){animation-delay:.12s}
+  .menu.out .contacts{animation:mn-fade .3s ease reverse both}
+}
+@keyframes mn-lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes mn-exit{from{transform:none;clip-path:inset(0)}to{transform:translateY(-100%);clip-path:inset(100% 0 0 0)}}
+@keyframes mn-drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes mn-rise{from{transform:translateY(100%);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0)}}
+@keyframes mn-fade{from{opacity:0}to{opacity:1}}
+
+@media (max-width:760px){
+  .vlist{display:block} /* phone accordion: only the open row grows */
+  .top{height:calc(92px + env(safe-area-inset-top,0px));padding-left:5vw;padding-right:5vw}
+  main{padding-top:92px}
+  .ab-hero{padding:56px 0 120px}
+  .ab-hero h1,.ab-hero .sub{padding:0 5vw}
+  .proc-wrap{overflow-x:auto} /* shortcut: the desktop diagram, scrolled sideways; a stacked mobile diagram needs its own Figma frame */
+  .proc{min-width:760px}
+  .vals{padding:96px 5vw}
+  .vrow,.vin{flex-wrap:wrap;gap:16px;padding:32px 16px}
+  .vrow .no{width:auto}
+  .vrow h3{flex:1 1 0;min-width:0;width:auto}
+  .vrow h3 span{transform:none}
+  .vrow .ic{order:2}
+  .vrow .copy{order:3;flex:1 1 100%;max-height:0;margin-top:-16px} /* closed: folded under the title line */
+  .vrow:hover .copy,.vrow:focus-within .copy{margin-top:0}
+  .vrow .head{font-size:20px}.vrow .body{font-size:15px}
+  .trust{grid-template-columns:1fr;padding:96px 5vw}
+  .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tgrid::after{display:none} /* the crosses are drawn for the 5-column grid */
+  .cl-copy{padding:0 5vw}
+  .cl-copy p{font-size:18px}
+  .closing{padding:88px 0 96px}
+  .marquee{--cut:110px;height:250px;margin:-110px 0 0}
+  .marquee::before{top:110px}
+  .band.dark{top:100px}.band.blue{top:50px}
+  .menu .bar,.menu nav,.menu .contacts{padding-left:5vw;padding-right:5vw}
+  .hi-grid{grid-template-columns:1fr;row-gap:40px;padding:80px 5vw 32px;background-size:calc(100% - 10vw) 1px}
+  .hi-grid::before,.hi-grid::after{display:none}
+  .hi-cta,.hi-nav,.hi-social{grid-area:auto/1}
+  .hi-nav,.hi-social{padding-top:0;margin-bottom:0}
+  .hi ul a{display:inline-flex;align-items:center;min-height:44px}
+  .hi-word{padding:40px 5vw 32px}
+}
+@media (prefers-reduced-motion: reduce){
+  .vfill,.vin,.pill,.top{transition:none}
+  .vrow h3 span,.vrow .copy{transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-clip" viewBox="0 0 16 16"><path d="M7.38835 11.9212L3.33235 7.86523C2.82229 7.34838 2.53736 6.65077 2.53973 5.92462C2.5421 5.19847 2.83158 4.50273 3.345 3.98922C3.85843 3.4757 4.55412 3.1861 5.28027 3.18361C6.00642 3.18111 6.70408 3.46593 7.22102 3.9759L12.937 9.6919C13.277 10.0365 13.4669 10.5016 13.4653 10.9857C13.4637 11.4698 13.2707 11.9336 12.9284 12.2759C12.586 12.6182 12.1222 12.8112 11.6381 12.8129C11.154 12.8145 10.6889 12.6246 10.3444 12.2846L5.30235 7.24257C5.13239 7.07022 5.03749 6.83765 5.03836 6.5956C5.03924 6.35355 5.13581 6.12167 5.30701 5.95056C5.47821 5.77945 5.71014 5.68299 5.95219 5.68225C6.19424 5.6815 6.42676 5.77652 6.59902 5.94657L9.16568 8.51323"/></symbol><symbol id="i-insta" viewBox="0 0 16 16"><path d="M5.66683 2.33301H10.3335C12.1744 2.33301 13.6668 3.82539 13.6668 5.66634V10.333C13.6668 12.174 12.1744 13.6663 10.3335 13.6663H5.66683C3.82588 13.6663 2.3335 12.174 2.3335 10.333V5.66634C2.3335 3.82539 3.82588 2.33301 5.66683 2.33301Z"/><path d="M10.6668 7.99967C10.6668 9.47243 9.47292 10.6663 8.00016 10.6663C6.5274 10.6663 5.3335 9.47243 5.3335 7.99967C5.3335 6.52692 6.5274 5.33301 8.00016 5.33301C9.47292 5.33301 10.6668 6.52692 10.6668 7.99967Z"/><circle cx="11.5" cy="4.5" r=".6" fill="currentColor" stroke="none"/></symbol></svg>
+
+<header class="top">
+  <a href="final.html" aria-label="PAPER SEOUL, 홈으로"><span class="brand" role="img" aria-label="PAPER SEOUL"></span></a>
+  <button type="button" id="menuBtn" aria-haspopup="dialog"><span class="roll"><span>menu</span></span></button>
+</header>
+
+<main>
+  <div class="ab-pin">
+  <section class="ab-hero" aria-labelledby="abHero">
+    <div class="ab-band"><div aria-hidden="true"><canvas></canvas><i></i><img class="p3d" src="assets/about/clip-steel.png" alt=""><canvas class="gl3d"></canvas></div>
+      <h1 id="abHero">PAPER SEOUL<br>CREATIVE BRANDING AGENCY</h1>
+    </div>
+    <p class="sub">새로운 발상과 감각적인 크리에이티브,<br>페이퍼서울은 다섯 가지 방식으로 브랜드의 가치를 확장합니다.</p>
+  </section>
+  <div class="ab-run"></div>
+  </div>
+
+  <section class="proc-wrap" aria-label="페이퍼서울의 일하는 방식: 클라이언트의 과제를 네 단계로 풀어 브랜드 경험으로 만듭니다">
+    <div class="proc">
+      <img src="assets/about/orbit.svg" alt="" data-a="grow" style="--x:160;--y:60;--w:1120;--t:.64s;--d:.6s">
+      <img src="assets/about/arc-clients.svg" alt="" data-a="top" style="--x:380;--y:-360;--w:680;--t:0s">
+      <img src="assets/about/arc-brand.svg" alt="" data-a="bot" style="--x:380;--y:920;--w:680;--t:1.72s">
+      <img src="assets/about/ring.svg" alt="" data-a="grow" style="--x:420;--y:320;--w:600;--t:.52s">
+      <img class="core" src="assets/about/core.svg" alt="" data-a="grow" style="--x:557;--y:457;--w:326;--t:.4s;--d:.5s">
+      <img src="assets/about/stage-outer.svg" alt="" data-a="out" style="--dx:205;--x:105;--y:480;--w:280;--t:1.1s">
+      <p class="t en" data-a="out" style="--dx:205;--x:245;--y:562;--t:1.1s"><span data-a="w" style="--t:1.2s">Direction</span><br><span data-a="w" style="--t:1.3s">Insight</span><br><span data-a="w" style="--t:1.4s">Strategy</span></p>
+      <p class="t ko" data-a="out" style="--dx:205;--x:245;--y:656;--t:1.1s"><span data-a="w" style="--t:1.5s">방향 설정과 전략 수립</span></p>
+      <img src="assets/about/stage-concept.svg" alt="" data-a="out" style="--dx:270;--x:330;--y:500;--w:240;--t:.9s">
+      <p class="t en" data-a="out" style="--dx:270;--x:450.5;--y:562;--t:.9s">Concept<br>Planning<br>Operating</p>
+      <p class="t ko" data-a="out" style="--dx:270;--x:450;--y:656;--t:.9s">컨셉 기획과 운영 설계</p>
+      <img src="assets/about/stage-creative.svg" alt="" data-a="out" style="--dx:-270;--x:870;--y:500;--w:240;--t:.9s">
+      <p class="t en" data-a="out" style="--dx:-270;--x:990.5;--y:562;--t:.9s">Creative<br>Space<br>Graphic</p>
+      <p class="t ko" data-a="out" style="--dx:-270;--x:990.5;--y:656;--t:.9s">공간 · 그래픽 디자인</p>
+      <img src="assets/about/stage-outer.svg" alt="" data-a="out" style="--dx:-205;--x:1055;--y:480;--w:280;--t:1.1s">
+      <p class="t en" data-a="out" style="--dx:-205;--x:1195;--y:562;--t:1.1s"><span data-a="w" style="--t:1.2s">Build</span><br><span data-a="w" style="--t:1.3s">Install</span><br><span data-a="w" style="--t:1.4s">Run</span></p>
+      <p class="t ko" data-a="out" style="--dx:-205;--x:1195;--y:656;--t:1.1s"><span data-a="w" style="--t:1.5s">제작 · 설치 · 현장 운영</span></p>
+      <img class="core3d" src="assets/about/clip-3d.png" alt="PAPER SEOUL P 클립" data-a="clip" style="--x:645.5;--y:521;--w:149;--t:.8s">
+      <canvas class="gl" data-a="clip" style="--x:520;--y:420;--w:400;--t:.8s" aria-hidden="true"></canvas>
+      <p class="t end" data-a="top" style="--x:720.5;--y:226;--t:0s">CLIENTS</p>
+      <img src="assets/about/arrow.svg" alt="" data-a="cap" style="--x:702;--y:282;--w:36;--t:.3s">
+      <p class="t flow" data-a="cap" style="--x:720;--y:336;--t:.3s">브랜드의 과제 전달</p>
+      <img src="assets/about/arrow.svg" alt="" data-a="cap" style="--x:702;--y:882;--w:36;--t:1.6s">
+      <p class="t flow" data-a="cap" style="--x:720.5;--y:936;--t:1.6s">기억에 남는 브랜드 경험</p>
+      <p class="t end" data-a="bot" style="--x:720;--y:1040;--t:1.72s">BRAND EXPERIENCE</p>
+    </div>
+  </section>
+
+  <section class="vals" aria-labelledby="valsTitle">
+    <h2 class="sect" id="valsTitle">Our values</h2>
+    <ol class="vlist">
+      <li class="vrow" tabindex="0"><span class="no">01</span><h3><span>PERSPECTIVE</span></h3><div class="copy"><p class="head">익숙한 시선에 머무르지 않습니다.</p><p class="body">고정관념에서 벗어나 새로운 관점으로 브랜드의 가능성을 발견하고, 차별화된 전략과 기획을 제안합니다.</p></div><i class="ic" aria-hidden="true"></i></li>
+      <li class="vrow" tabindex="0"><span class="no">02</span><h3><span>ARTISTRY</span></h3><div class="copy"><p class="head">평범한 비주얼에 만족하지 않습니다.</p><p class="body">브랜드의 정체성을 감각적인 디자인과 독창적인 비주얼로 표현하여, 차별화된 브랜드 경험을 완성합니다.</p></div><i class="ic" aria-hidden="true"></i></li>
+      <li class="vrow" tabindex="0"><span class="no">03</span><h3><span>PLAY</span></h3><div class="copy"><p class="head">정해진 방식만을 고집하지 않습니다.</p><p class="body">자유로운 발상과 유연한 협업을 바탕으로 새로운 가능성을 실험하고, 프로젝트에 최적화된 해답을 찾아갑니다.</p></div><i class="ic" aria-hidden="true"></i></li>
+      <li class="vrow" tabindex="0"><span class="no">04</span><h3><span>EXECUTION</span></h3><div class="copy"><p class="head">아이디어를 상상에만 머무르게 하지 않습니다.</p><p class="body">체계적인 설계와 정교한 실행력으로 완성도 높은 경험을 구현합니다.</p></div><i class="ic" aria-hidden="true"></i></li>
+      <li class="vrow" tabindex="0"><span class="no">05</span><h3><span>RESONANCE</span></h3><div class="copy"><p class="head">순간의 경험으로 끝내지 않습니다.</p><p class="body">고객의 기억에 남는 브랜드 경험을 만들고, 그 경험이 확산으로 이어져 실질적인 브랜드 가치를 만들어 냅니다.</p></div><i class="ic" aria-hidden="true"></i></li>
+    </ol>
+  </section>
+
+  <section class="trust" aria-labelledby="trustTitle">
+    <h2 class="sect" id="trustTitle">Clients</h2>
+    <ul class="tgrid" role="list" aria-label="함께한 브랜드 로고 40개">
+      <li class="tcell"><span class="logo" style="width:83.33%;aspect-ratio:180/20.87"><img src="assets/clients/01.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:48.15%;aspect-ratio:104.18/20.25"><img src="assets/clients/02.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:49.07%;aspect-ratio:105.57/28.5"><img src="assets/clients/03.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:57.87%;aspect-ratio:125.42/28.5"><img src="assets/clients/04.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:84.26%;aspect-ratio:182.03/21.09"><img src="assets/clients/05.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:36.11%;aspect-ratio:77.51/41.25"><img src="assets/clients/06.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:81.94%;aspect-ratio:177.17/14.66"><img src="assets/clients/07.png" alt="" style="width:95.54%;height:100%;left:1.87%;top:0%"></span></li>
+      <li class="tcell"><span class="logo" style="width:20.37%;aspect-ratio:43.96/42.75"><img src="assets/clients/08.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:83.33%;aspect-ratio:179.89/38.98"><img src="assets/clients/09.png" alt="" style="width:100%;height:461.54%;left:0%;top:-181.54%"></span></li>
+      <li class="tcell"><span class="logo" style="width:72.22%;aspect-ratio:155.71/60.75"><img src="assets/clients/10.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:60.65%;aspect-ratio:131.25/42"><img src="assets/clients/11.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:59.67%;aspect-ratio:131.25/22.43"><img src="assets/clients/12-a.svg" alt="" style="left:0.0%;top:0.0%;width:17.20%;height:99.89%"><img src="assets/clients/12-b.svg" alt="" style="left:22.04%;top:10.92%;width:77.96%;height:77.07%"></span></li>
+      <li class="tcell"><span class="logo" style="width:70.83%;aspect-ratio:153/86.125"><img src="assets/clients/13.png" alt="" style="width:100%;height:177.65%;left:0%;top:-38.83%"></span></li>
+      <li class="tcell"><span class="logo" style="width:25.93%;aspect-ratio:55.54/21.75"><img src="assets/clients/14.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:39.81%;aspect-ratio:85.61/25.5"><img src="assets/clients/15.png" alt="" style="width:100.27%;height:142.86%;left:-0.13%;top:-42.86%"></span></li>
+      <li class="tcell"><span class="logo" style="width:65.74%;aspect-ratio:141.87/27"><img src="assets/clients/16.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:69.91%;aspect-ratio:151.27/19.5"><img src="assets/clients/17.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:48.15%;aspect-ratio:103.5/29.49"><img src="assets/clients/18.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:46.76%;aspect-ratio:100.5/27"><img src="assets/clients/19.svg" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:77.31%;aspect-ratio:167.25/13.98"><img src="assets/clients/20.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:34.72%;aspect-ratio:75.44/25.5"><img src="assets/clients/21.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:47.22%;aspect-ratio:102/33"><img src="assets/clients/22.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:42.13%;aspect-ratio:91.15/35.25"><img src="assets/clients/23.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:71.30%;aspect-ratio:153.75/17.81"><img src="assets/clients/24.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:43.52%;aspect-ratio:94.26/30"><img src="assets/clients/25.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:54.17%;aspect-ratio:117/33"><img src="assets/clients/26.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:28.70%;aspect-ratio:62.31/60"><img src="assets/clients/27.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:53.70%;aspect-ratio:116.49/48"><img src="assets/clients/28.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:44.91%;aspect-ratio:96.88/23.25"><img src="assets/clients/29.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:69.44%;aspect-ratio:150/37.5"><img src="assets/clients/30.png" alt="" style="width:100%;height:200%;left:0%;top:-53.33%"></span></li>
+      <li class="tcell"><span class="logo" style="width:49.07%;aspect-ratio:106.04/33.75"><img src="assets/clients/31.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:62.04%;aspect-ratio:134.15/44.25"><img src="assets/clients/32.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:51.39%;aspect-ratio:111/27"><img src="assets/clients/33.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:39.81%;aspect-ratio:85.94/33"><img src="assets/clients/34.png" alt="" style="width:100.36%;height:145.83%;left:-0.18%;top:-20.83%"></span></li>
+      <li class="tcell"><span class="logo" style="width:81.48%;aspect-ratio:176.25/36.73"><img src="assets/clients/35-a.svg" alt="" style="left:0.0%;top:44.79%;width:100.00%;height:46.86%"><img src="assets/clients/35-b.svg" alt="" style="left:42.0%;top:36.42%;width:14.23%;height:63.56%"><img src="assets/clients/35-c.svg" alt="" style="left:44.11%;top:0.02%;width:9.89%;height:44.13%"></span></li>
+      <li class="tcell"><span class="logo" style="width:56.02%;aspect-ratio:120.61/52.5"><img src="assets/clients/36.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:65.28%;aspect-ratio:141.07/20.25"><img src="assets/clients/37.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:78.70%;aspect-ratio:170.45/17.25"><img src="assets/clients/38.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:46.76%;aspect-ratio:100.69/33.75"><img src="assets/clients/39.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+      <li class="tcell"><span class="logo" style="width:56.48%;aspect-ratio:121.76/40.5"><img src="assets/clients/40.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
+    </ul>
+  </section>
+
+  <section class="closing" aria-label="프로젝트 문의">
+    <div class="cl-copy">
+      <p>페이퍼서울과 함께 브랜드의 다음 경험을 만들어 보세요.</p>
+      <a class="pill fill" href="mailto:work@paperseoul.kr">프로젝트 문의 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="marquee" aria-label="BRAND EVENT, BRAND ACTIVATION, POP-UP &amp; EXHIBITION, EVENT OPERATION. 정답 없는 발상을 하는 곳, PAPERSEOUL">
+    <div class="band dark" aria-hidden="true"><div class="track"><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p><p>BRAND EVENT · BRAND ACTIVATION · POP-UP &amp; EXHIBITION · EVENT OPERATION ·</p></div></div>
+    <div class="band blue" aria-hidden="true"><div class="track"><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p><p><b>정답 없는 발상을 하는 곳,</b><i class="lw"></i>✦</p></div></div>
+  </section>
+
+  <footer class="hi" id="contact">
+    <div class="hi-grid">
+      <div class="hi-cta">
+        <svg class="clip hi-mark" aria-hidden="true"><use href="#i-clip"/></svg>
+        <h2 class="hi-title">Start your project</h2>
+        <p class="hi-mail"><a href="mailto:work@paperseoul.kr">work@paperseoul.kr</a><a class="pill" href="mailto:work@paperseoul.kr">CONTACT US <span aria-hidden="true">→</span></a></p>
+      </div>
+      <nav class="hi-nav" aria-labelledby="hiNav">
+        <p class="hi-lbl" id="hiNav">NAVIGATION</p>
+        <ul>
+          <li><a href="final.html">Home</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="final.html#works">Work</a></li>
+          <li><a href="#">People</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="hi-social">
+        <div>
+          <p class="hi-lbl" id="hiSocial">SOCIAL</p>
+          <ul aria-labelledby="hiSocial"><li><a href="https://www.instagram.com/paperseoul.kr/" target="_blank" rel="noopener">Instagram</a></li></ul>
+          <p class="hi-copy hi-lbl">© 2026 PAPERSEOUL. ALL RIGHTS RESERVED.</p>
+        </div>
+        <a class="hi-top" href="#"><span class="hi-lbl">BACK TO TOP</span><span class="hi-box" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+    <p class="hi-word"><span>YOUR CREATIVE BASED ON</span></p>
+  </footer>
+</main>
+
+<dialog class="menu" id="menu" aria-label="메뉴">
+  <div class="bar"><span class="brand" role="img" aria-label="PAPER SEOUL"></span><button type="button" id="menuClose"><span class="roll"><span>CLOSE</span></span></button></div>
+  <nav>
+    <a href="about.html" aria-current="page"><span class="no">01</span><span class="roll"><span>ABOUT</span></span></a>
+    <a href="final.html#works"><span class="no">02</span><span class="roll"><span>WORK</span></span></a>
+    <a href="#"><span class="no">03</span><span class="roll"><span>PEOPLE</span></span></a>
+    <a href="#contact"><span class="no">04</span><span class="roll"><span>CONTACT</span></span></a>
+  </nav>
+  <div class="contacts">
+    <a href="mailto:work@paperseoul.kr"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>work@paperseoul.kr</a>
+    <a href="https://www.instagram.com/paperseoul.kr/" target="_blank" rel="noopener"><svg class="clip" aria-hidden="true"><use href="#i-insta"/></svg>@paperseoul.kr</a>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var d = document.getElementById('menu'), top = document.querySelector('.top');
+  document.getElementById('menuBtn').addEventListener('click', function(){ d.showModal ? d.showModal() : d.setAttribute('open', ''); });
+  // close: play the exit (CSS .menu.out), then really close; CLOSE, the links and Esc all go through it
+  var shut = function(){
+    if (!d.hasAttribute('open') || d.classList.contains('out')) return;
+    var end = function(){ d.classList.remove('out'); d.close ? d.close() : d.removeAttribute('open'); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return end();
+    d.classList.add('out'); setTimeout(end, 800);
+  };
+  document.getElementById('menuClose').addEventListener('click', shut);
+  d.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', shut); });
+  // Esc: take it at keydown (Chrome may send the first Esc's cancel as not cancelable); cancel covers other close requests
+  d.addEventListener('keydown', function(e){ if (e.key === 'Escape') { e.preventDefault(); shut(); } });
+  d.addEventListener('cancel', function(e){ if (e.cancelable) { e.preventDefault(); shut(); } }); // not cancelable: the browser closes at once
+  var solid = function(){ top.classList.toggle('solid', scrollY > 8); }; // dark fade under the header once the page moves
+  addEventListener('scroll', solid, { passive: true }); solid();
+
+  // header over the silver strip under the video and the light top of the footer: dark logo + menu (as on final.html)
+  var bandEls = document.querySelectorAll('.marquee .band'), footEl = document.querySelector('.hi');
+  var lightHead = function(){
+    var y = top.offsetHeight / 2, f = footEl.getBoundingClientRect(), b = -Infinity;
+    bandEls.forEach(function(el){ b = Math.max(b, el.getBoundingClientRect().bottom); });
+    top.classList.toggle('on-light', b <= y && y <= f.top + 40);
+  };
+  addEventListener('scroll', lightHead, { passive: true }); addEventListener('resize', lightHead); lightHead();
+
+  // hero steel band: the home statement shader (folds drift and ripple), laid out in its 1440 x 900 frame units, top 440 shown
+  (function(){
+    var band = document.querySelector('.ab-band>div'), cv = band.querySelector('canvas'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var SW = 0, SH = 0, K = 1, OX = 0, OY = 0, SUB = [-1e4, -1e4, 1, 1]; // SUB: no text over this band to dim the folds behind
+    var FOLDS = [[-700,1,200,80,.8,90,1100,0,0,0],[-480,0,260,110,.7,110,1250,1,0,1],[-260,1,150,50,.95,100,1000,2.1,0,2],[-40,0,300,120,.75,120,1300,.5,0,3],
+      [180,1,220,90,.8,90,1100,2.8,0,4],[400,0,220,90,.8,110,1000,1.7,0,5],[620,1,160,55,1,120,1200,.2,0,6],[840,0,320,130,.7,100,1300,2.4,0,7],
+      [1060,1,200,80,.85,90,1100,1.2,0,8],[1280,0,260,110,.75,110,1000,.8,0,9],[1460,1,180,70,.9,100,1200,2.6,0,10],[-260,2,44,26,.5,100,1000,2.1,-30,2],[620,2,44,26,.5,120,1200,.2,-30,6]];
+    var steel = (function(){
+      var gl = cv.getContext('webgl', { antialias: false, alpha: false });
+      if (!gl) return null; // shortcut: without WebGL the steel is the CSS ramp behind the canvas, no folds
+      var n = function(v){ return (+v).toFixed(3); }, COL = ['vec3(.149,.157,.169)', 'vec3(.965,.969,.973)', 'vec3(1.)'];
+      var fs = [
+        '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif',
+        'uniform vec2 uRes,uO;uniform vec4 uSub;uniform float uS,uT;float M;',
+        'float erf1(float x){float x2=x*x;return sign(x)*sqrt(max(0.,1.-exp(-x2*(1.27324+.147*x2)/(1.+.147*x2))));}',
+        // one fold: the travelling wave (phase runs along it), its swell (amplitude breathes) and a slow sideways drift; d = distance to the wave
+        'vec3 fold(vec3 c,vec2 f,float x0,vec3 k,float w,float sg,float op,float a,float lam,float ph,float off,float i){',
+        '  vec2 q=f-vec2(x0+26.*sin(uT*.42+i*1.7),1150.);',
+        '  float s=dot(q,vec2(.474,-.88)),dn=dot(q,vec2(.88,.474)),kk=6.28318/lam,am=a*(1.+.3*sin(uT*.55+i*2.3));',
+        '  float th=kk*s+ph-uT*(.55+.03*i),d=(dn-am*sin(th)-off)/sqrt(1.+pow(am*kk*cos(th),2.)),r=sg*1.41421;',
+        '  op*=1.-.7*M*step(.5,k.r);',                                // light folds dim behind the white Korean line, so it stays readable as they pass
+        '  return mix(c,k,op*.5*(erf1((d+w*.5)/r)-erf1((d-w*.5)/r)));}',
+        'void main(){',
+        '  vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y),f=(px-uO)*uS,e=(px-uSub.xy)/uSub.zw;M=exp(-dot(e,e));',
+        '  float g=clamp(f.x*.8/1440.+f.y*.4/900.,0.,1.);',
+        '  vec3 c=g<.5?mix(vec3(.706,.714,.725),vec3(.557,.565,.580),g*2.):mix(vec3(.557,.565,.580),vec3(.416,.424,.439),g*2.-1.);', // #B4B6B9 #8E9094 #6A6C70
+        FOLDS.map(function(b){ return '  c=fold(c,f,' + [b[0]].map(n) + ',' + COL[b[1]] + ',' + [b[2], b[3] / 2, b[4], b[5], b[6], b[7], b[8], b[9]].map(n).join(',') + ');'; }).join('\n'),
+        '  gl_FragColor=vec4(c,1.);}'
+      ].join('\n');
+      var sh = function(type, src){ var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+      var a = sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'), b = sh(gl.FRAGMENT_SHADER, fs), prog = gl.createProgram();
+      if (!a || !b) return null;
+      gl.attachShader(prog, a); gl.attachShader(prog, b); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var U = {}; ['uRes', 'uO', 'uSub', 'uS', 'uT'].forEach(function(k){ U[k] = gl.getUniformLocation(prog, k); });
+      var RES = .5; // half resolution: everything in it is blurred, so the upscale does not show
+      return function(sec){
+        var w = Math.ceil(SW * RES), h = Math.ceil(SH * RES);
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+        gl.uniform2f(U.uRes, w, h); gl.uniform2f(U.uO, OX * RES, OY * RES); gl.uniform4f(U.uSub, SUB[0] * RES, SUB[1] * RES, SUB[2] * RES, SUB[3] * RES); gl.uniform1f(U.uS, 1 / (K * RES)); gl.uniform1f(U.uT, sec % 3600);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+    })();
+    if (!steel) return;
+    var size = function(){ SW = band.clientWidth; SH = band.clientHeight; K = SW / 1440; OX = 0; OY = 0; steel(0); };
+    var live = !still;
+    var flow = function(ms){
+      requestAnimationFrame(flow);
+      var r = band.getBoundingClientRect();
+      if (live && r.bottom > 0 && r.top < innerHeight) steel(ms / 1000);
+    };
+    size(); addEventListener('resize', size);
+    if (live) requestAnimationFrame(flow);
+  })();
+
+  // hero (529:7511): the band opens out of the headline on the first scroll; the hero then stays pinned while the clip rises to its end frame
+  var pin = document.querySelector('.ab-pin'), hero = pin.querySelector('.ab-hero'), run = pin.querySelector('.ab-run');
+  var abBand = hero.querySelector('.ab-band'), abIn = abBand.firstElementChild;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    pin.classList.add('js'); abBand.classList.add('js');
+    var at = 0, len = 1, gap = 0, p = 0, go = 0, raf = 0, rg = document.createRange(), hd = document.getElementById('abHero');
+    var lay = function(){
+      rg.selectNodeContents(hd.querySelector('[aria-hidden]') || hd); // the typed copy once it exists (the screen-reader one overflows its 1px box)
+      abBand.style.setProperty('--cx', Math.max(0, (abBand.offsetWidth - rg.getBoundingClientRect().width) / 2) + 'px'); // the shut band: a slit as wide as the headline
+      hero.style.setProperty('--sy', -(abBand.offsetHeight - hd.offsetHeight) / 2 - 80 + 32 + 'px'); // shut: the Korean line 32 under the headline, as before
+      // band to Korean line centred in the screen under the header; when it does not fit, the Korean line sits on the bottom edge
+      var h = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingBottom), free = innerHeight - top.offsetHeight - h;
+      var t = top.offsetHeight + (free > 0 ? free / 2 : free);
+      hero.style.top = t + 'px';
+      len = Math.round(abIn.offsetHeight * 2); gap = Math.round(abIn.offsetHeight / 2);
+      at = pin.getBoundingClientRect().top + scrollY - t; // scroll at which the hero pins; below 0 when sticky already holds it lower on load
+      run.style.height = len + gap + Math.max(0, -at) + 'px'; // 220 of scroll on desktop with the band open and the clip still, then 880 for the full turn, both from scroll 0 at the latest
+      at = Math.max(0, at);
+    };
+    var v = 0, tPrev = 0; // not `last`: the typing code below has its own in this scope
+    var ease = function(ms){
+      // let go: once the band is open the clip's share of the scroll fades in over 1.6s (ease in-out), so it sets off very slowly
+      var g = go ? Math.min(1, Math.max(0, (ms - go) / 1600)) : 0; g = g < .5 ? 4 * g * g * g : 1 - Math.pow(2 - 2 * g, 3) / 2;
+      var want = g * Math.min(1, Math.max(0, (scrollY - at - gap) / len));
+      // critically damped follow (SmoothDamp, 0.5s): from rest, settles, never snaps
+      var dt = tPrev ? Math.min(0.05, (ms - tPrev) / 1000) : 1 / 60, w = 4, x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), c = p - want, k = (v + w * c) * dt;
+      tPrev = ms; v = (v - w * k) * e; p = want + (c + k) * e;
+      if (Math.abs(want - p) < 1e-4 && Math.abs(v) < 1e-3) { p = want; v = 0; }
+      abBand.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+      raf = p === want && !v && (!go || g === 1) ? (tPrev = 0) : requestAnimationFrame(ease);
+    };
+    var scrub = function(){
+      if (scrollY > 0 && !abBand.classList.contains('open')) {
+        abBand.classList.add('open');
+        setTimeout(function(){ go = performance.now(); scrub(); }, 1000); // the band's opening (CSS 1s); the clip stays put till then
+      }
+      if (!raf) raf = requestAnimationFrame(ease);
+    };
+    lay(); scrub();
+    document.fonts.ready.then(lay); // Archivo is wider than the fallback
+    addEventListener('scroll', scrub, { passive: true });
+    addEventListener('resize', function(){ lay(); scrub(); });
+
+    // headline, then the Korean line, typed letter by letter (CSS .tw); screen readers get the plain text
+    var at0 = 0.3; // typing clock (not `d`: that is the menu dialog in this scope)
+    [[document.getElementById('abHero'), 0.045], [hero.querySelector('.sub'), 0.03]].forEach(function(x, k){
+      var el = x[0], step = x[1], html = '', esc = function(c){ return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c; };
+      if (k) at0 += 0.25; // a beat between the two
+      [].forEach.call(el.childNodes, function(n){
+        if (n.nodeType !== 3) { html += '<br>'; return; }
+        Array.from(n.nodeValue).forEach(function(c){ html += '<span class="ch" style="--d:' + at0.toFixed(3) + 's;--s:' + step + 's">' + esc(c) + '</span>'; at0 += step; });
+      });
+      el.innerHTML = '<span class="sr-only">' + esc(el.innerText.replace(/\n/g, ' ')) + '</span><span aria-hidden="true">' + html + '</span>';
+      el.classList.add('tw');
+    });
+    var last = hero.querySelectorAll('.sub .ch'); if (last.length) last[last.length - 1].classList.add('end');
+  }
+
+  // value rows: the inverted open copy that wipes in over each row (CSS .vfill); hidden from screen readers, the row reads once
+  document.querySelectorAll('.vrow').forEach(function(r){
+    var f = document.createElement('div'), v = document.createElement('div');
+    f.className = 'vfill'; f.setAttribute('aria-hidden', 'true'); v.className = 'vin';
+    [].forEach.call(r.children, function(c){ v.appendChild(c.cloneNode(true)); });
+    f.appendChild(v); r.appendChild(f);
+  });
+
+  var proc = document.querySelector('.proc');
+  if ('IntersectionObserver' in window) {
+    proc.classList.add('js');
+    // ref plays at 25% inside a pinned viewport; this 1240-tall diagram is not pinned, so wait until ~half shows,
+    // and reset only once it is fully off screen (a small scroll back does not hide it)
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.intersectionRatio >= 0.45) proc.classList.add('on');
+        else if (!e.isIntersecting) proc.classList.remove('on');
+      });
+    }, { threshold: [0, 0.45] }).observe(proc);
+
+    var tg = document.querySelector('.tgrid');
+    tg.classList.add('js');
+    var tio = new IntersectionObserver(function(es){
+      if (es[0].intersectionRatio < 0.2) return;
+      var cols = getComputedStyle(tg).gridTemplateColumns.split(' ').length; // 5, or 3 on phones
+      [].forEach.call(tg.children, function(li, i){ li.firstElementChild.style.setProperty('--d', ((i % cols) + Math.floor(i / cols)) * 45 + 'ms'); });
+      tg.classList.add('on'); tio.disconnect();
+    }, { threshold: [0, 0.2] });
+    tio.observe(tg);
+  }
+})();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+// Process diagram core: the final.html hero clip pair (same path, P plates, chrome, studio env, glints and tumble),
+// without the mouse follow. It starts face-on as the canvas eases in (.proc.on, data-a=clip) and eases into the tumble.
+// Hero band: the same clip, one, in black steel in place of the Figma render (12-20: "3d클립으로 변경"), set by the band's --p (scroll).
+import * as THREE from 'three';
+
+const proc = document.querySelector('.proc'), cv = proc.querySelector('.gl');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { renderer = null; }
+if (!renderer) cv.remove(); else { proc.classList.add('gl-on'); init(); }
+
+function init(){
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  camera.position.set(0, 0, 11);
+
+  // studio reflections for chrome (home values)
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = new THREE.Scene(); env.background = new THREE.Color(0);
+  const box = (w, h, x, y, z, k, r = 1, g = 1, b = 1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k * r, k * g, k * b), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  box(0.8, 12, -5, 0, -5, 4, 0.55, 0.72, 1.0);
+  box(0.8, 12, 5.5, -1, 4.5, 4, 0.78, 0.86, 1.0);
+  box(9, 0.6, 0, -6.5, -3, 2.5, 0.45, 0.6, 0.9);
+  box(12, 2.2, 0, 7, 2, 6); box(1.4, 12, -7, 0, 3, 4.5); box(1.2, 12, 7, 1, -2, 3); box(7, 7, 0, 0, 9, 1.15); box(4, .7, 4, -6, 4, 2.2);
+  scene.environment = pmrem.fromScene(env, 0.02).texture;
+
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: 0xC3CEDB, metalness: 1, roughness: 0.14, side: THREE.DoubleSide,
+    clearcoat: 1, clearcoatRoughness: 0.08,
+    iridescence: 0.18, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 300]
+  });
+
+  // clip wire path, clip-local (home numbers)
+  const OX = -0.46, OY = 1.88, pts = [];
+  const add = (x, y) => pts.push(new THREE.Vector3(x + OX, y + OY, 0));
+  const line = (x0, y0, x1, y1) => { const n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.03)); for (let i = 0; i < n; i++) add(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n); };
+  const arc = (cx, cy, r, a0, a1, ry) => { const v = ry === undefined ? r : ry; for (let i = 0; i < 40; i++) { const a = a0 + (a1 - a0) * i / 40; add(cx + r * Math.cos(a), cy + v * Math.sin(a)); } };
+  line(1, -1.27, 1, -3.22); arc(0.5, -3.22, 0.5, 0, -Math.PI);
+  line(0, -3.22, 0, -0.4);
+  arc(0.4165, -0.4, 0.4165, Math.PI, 0, 0.33);
+  line(0.833, -0.4, 0.833, -2.58); arc(0.4915, -2.58, 0.3415, 0, -Math.PI);
+  line(0.15, -2.58, 0.15, -1.36); add(0.15, -1.36);
+  const RAD = 0.046;
+  const wireGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 460, RAD, 14, false);
+  const capGeo = new THREE.SphereGeometry(RAD, 14, 10);
+
+  // P plate (home shape)
+  const ps = new THREE.Shape();
+  ps.moveTo(-0.133, -1.16); ps.lineTo(0.267, -1.16); ps.lineTo(0.267, -0.807); ps.lineTo(0.6465, -0.807);
+  ps.absarc(0.6465, -0.4035, 0.4035, -Math.PI / 2, Math.PI / 2, false);
+  ps.lineTo(-0.083, 0); ps.quadraticCurveTo(-0.133, 0, -0.133, -0.05); ps.lineTo(-0.133, -1.16);
+  const hole = new THREE.Path(); hole.moveTo(0.267, -0.54); hole.lineTo(0.55, -0.54); hole.absarc(0.55, -0.39, 0.15, -Math.PI / 2, Math.PI / 2, false); hole.lineTo(0.267, -0.24); hole.lineTo(0.267, -0.54);
+  ps.holes.push(hole);
+  const PCX = 0.4585, PCY = -0.58;
+  const plateGeo = new THREE.ExtrudeGeometry(ps, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.024, bevelSegments: 6, curveSegments: 48 });
+  plateGeo.translate(-PCX, -PCY, -0.07);
+
+  // one clip = wire + end caps + plate, turned by rz inside a pivot at the pose position (as on home)
+  const makeClip = (pose, m = mat) => {
+    const clip = new THREE.Group();
+    const c0 = new THREE.Mesh(capGeo, m), c1 = new THREE.Mesh(capGeo, m), plate = new THREE.Mesh(plateGeo, m);
+    c0.position.copy(pts[0]); c1.position.copy(pts[pts.length - 1]);
+    plate.position.set(PCX + OX, PCY + OY, 0.01);
+    clip.add(new THREE.Mesh(wireGeo, m), c0, c1, plate);
+    clip.rotation.z = pose.rz;
+    const pivot = new THREE.Group(); pivot.position.set(pose.x, pose.y, 0); pivot.add(clip);
+    return pivot;
+  };
+  // linked at their big loops: B turns on its own long axis, in front of A on one side, behind it on the other
+  const poseA = { x: -0.6, y: -0.2, rz: 0.18 }, poseB = { x: 0.6, y: 0.2, rz: -0.42 };
+  const axisB = new THREE.Vector3(-Math.sin(poseB.rz), Math.cos(poseB.rz), 0).normalize();
+  const pivotA = makeClip(poseA), pivotB = makeClip(poseB);
+  const stage = new THREE.Group(); stage.add(pivotA, pivotB); scene.add(stage);
+  stage.scale.setScalar(0.79); // ~210 of the 400 design px canvas: inside the 326 core
+
+  const glintBlue = new THREE.PointLight(0x7FB2FF, 22, 14, 2);
+  const glintAmber = new THREE.PointLight(0xDCEBFF, 18, 14, 2);
+  const glintWhite = new THREE.PointLight(0xFFFFFF, 16, 12, 2);
+  glintWhite.position.set(0, 0, 3.2); // home moves this one with the mouse; here it stays front-centre
+  scene.add(glintBlue, glintAmber, glintWhite);
+
+  const size = () => { const w = cv.clientWidth; if (w) renderer.setSize(w, w, false); };
+  addEventListener('resize', size); size();
+
+  const clock = new THREE.Clock(), eTmp = new THREE.Euler(), qB = new THREE.Quaternion();
+  let last = 0, phase = 0, onAt = Infinity, wasOn = false;
+  function frame(){
+    requestAnimationFrame(frame);
+    const r = cv.getBoundingClientRect();
+    if (document.hidden || r.bottom < 0 || r.top > innerHeight) return; // draw only while the core is on screen
+    const time = clock.getElapsedTime(), dt = Math.min(0.05, time - last); last = time;
+    const on = proc.classList.contains('on');
+    if (on && !wasOn) { onAt = time + 0.8; phase = 0; } // replays with the diagram: face-on again, motion from the canvas' --t
+    wasOn = on;
+    // face-on while it eases in, then into the hero tumble over 2s (home: live)
+    const live = still ? 0 : 1 - Math.pow(1 - clamp01((time - onAt) / 2), 2);
+    phase += dt * 0.65 * live;
+    eTmp.set(0.38 * Math.sin(time * 0.52) * live, phase, 0.14 * Math.sin(time * 0.36) * live);
+    stage.quaternion.setFromEuler(eTmp);
+    stage.position.y = still ? 0 : Math.sin(time * 0.9) * 0.05 * live;
+    qB.setFromAxisAngle(axisB, 0.25 + 0.35 * live + Math.sin(time * 1.2) * 0.1 * live);
+    pivotB.quaternion.copy(qB);
+    const gt = still ? 0.6 : time * 0.55;
+    glintBlue.position.set(Math.cos(gt) * 3.4, Math.sin(gt * 1.3) * 2.6, 2.6 + Math.sin(gt * 0.7));
+    glintAmber.position.set(Math.cos(gt + 2.3) * 3.2, Math.sin(gt * 0.9 + 1.1) * 2.8, 2.4);
+    mat.iridescenceThicknessRange[1] = 280 + Math.sin(gt * 0.8) * 40;
+    renderer.render(scene, camera);
+  }
+  frame();
+  hero();
+
+  // hero band: own renderer and env, world units = 1440 x 440 band design px around the band centre (y up), so it scales with the
+  // band height like the CSS fallback. The Figma render is this model turned 90deg (P left, loops right), ~1324-1379 long.
+  // Start 485:1486: centre 766.9 / 628.9, turned 45deg (clockwise). End 485:7040: 770 higher, 142.55deg. On the way half a turn round the long axis
+  function hero(){
+    const band = document.querySelector('.ab-band'), hcv = band.querySelector('.gl3d');
+    let hr = null;
+    try { hr = new THREE.WebGLRenderer({ canvas: hcv, antialias: true, alpha: true }); } catch (e) { hr = null; }
+    if (!hr) { hcv.remove(); return; }
+    band.classList.add('gl-on');
+    hr.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    hr.toneMapping = THREE.ACESFilmicToneMapping; hr.toneMappingExposure = 1.05; hr.outputColorSpace = THREE.SRGBColorSpace;
+    const hs = new THREE.Scene();
+    hs.environment = new THREE.PMREMGenerator(hr).fromScene(env, 0.02).texture;
+    const steel = new THREE.MeshPhysicalMaterial({ color: 0x08090B, metalness: 1, roughness: 0.32, side: THREE.DoubleSide, clearcoat: 0.8, clearcoatRoughness: 0.15, envMapIntensity: 0.45 }); // black steel: faces near black, edges catch the light
+    const clip = makeClip({ x: 0, y: 0, rz: 0 }, steel);
+    const bb = new THREE.Box3().setFromObject(clip), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+    // the flip axis runs down the middle of the big loop (x = 0.5 + OX), so after the half turn the loops sit where the end frame has them;
+    // at rest the bbox centre is still the holder origin
+    const ax = 0.5 + OX;
+    clip.position.set(-ax, -c.y, -c.z);
+    const flip = new THREE.Group(); flip.add(clip); flip.position.x = ax - c.x; // turns round the clip's long axis (local y)
+    const holder = new THREE.Group(); holder.add(flip); hs.add(holder);
+    const L0 = 1324 / sz.y, L1 = 1379 / sz.y; // the render is a close perspective shot: its P (start) reads 0.96 of its length, its loops (end) the full 1379
+    const key = new THREE.DirectionalLight(0xFFFFFF, 1.2); key.position.set(-1, 1.2, 1.5);
+    const rim = new THREE.DirectionalLight(0x8FB0FF, 1.4); rim.position.set(1.4, -0.6, 1);
+    hs.add(key, rim);
+    const DIST = 2400, cam = new THREE.PerspectiveCamera(2 * Math.atan(220 / DIST) * 180 / Math.PI, 1, 10, 10000);
+    cam.position.set(0, 0, DIST);
+    let lastP = -1, dirty = true;
+    const hsize = () => { const w = hcv.clientWidth, h = hcv.clientHeight; if (w && h) { hr.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; } };
+    addEventListener('resize', hsize); hsize();
+    const D = Math.PI / 180;
+    (function hframe(){
+      requestAnimationFrame(hframe);
+      const r = hcv.getBoundingClientRect();
+      if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+      const p = parseFloat(band.style.getPropertyValue('--p')) || 0;
+      if (p === lastP && !dirty) return; // scroll-driven: draw only when it moved
+      lastP = p; dirty = false;
+      holder.position.set(766.888 - 720, 220 - (628.887 - 770 * p), 0);
+      holder.rotation.z = (90 - 45 - 97.546 * p) * D;
+      holder.scale.setScalar(L0 + (L1 - L0) * p);
+      flip.rotation.y = p * Math.PI; // half a turn (12-20: one flip, not two)
+      hr.render(hs, cam);
+    })();
+  }
+}
+</script>
+</body>
+</html>

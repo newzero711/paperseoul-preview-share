@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="680" height="680" viewBox="0 0 680 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Arc / Clients">
+<circle cx="340" cy="340" r="340" fill="url(#paint0_linear_0_22)"/>
+<circle cx="340" cy="340" r="339.5" stroke="url(#paint1_linear_0_22)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_22" x1="340" y1="0" x2="340" y2="680" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F4F4F2" stop-opacity="0"/>
+<stop offset="0.699265" stop-color="#F4F4F2" stop-opacity="0"/>
+<stop offset="1" stop-color="#F4F4F2" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_22" x1="340" y1="0" x2="340" y2="680" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F4F4F2" stop-opacity="0"/>
+<stop offset="0.53" stop-color="#F4F4F2" stop-opacity="0"/>
+<stop offset="1" stop-color="#F4F4F2" stop-opacity="0.16"/>
+</linearGradient>
+</defs>
+</svg>

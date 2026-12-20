@@ -6,7 +6,7 @@
 <title>PAPER SEOUL — 최종시안</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500&family=Anton+SC&family=Funnel+Display:wght@800&family=Archivo:wdth,wght@125,800&family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500&family=Anton+SC&family=Funnel+Display:wght@800&family=Archivo:wdth,wght@100,400;125,800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/hololive.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/house-of-cj.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/berry-good.jpg">
 <link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/kream.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/lotteria.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/kream-2.jpg">
@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top.on-fill .brand,.top.on-fill .right button,.top.on-light .brand,.top.on-light .right button{filter:invert(1)} /* dark logo + menu over the light steel / the silver strip above the footer */
 .stmt-copy{position:absolute;left:0;right:0;top:50%;padding:0 64px;transform:translateY(-50%);text-align:center;clip-path:inset(0 100% 0 0)} /* JS wipes this in */
 .stmt-sub{margin:20px 0 0;font:700 clamp(16px,1.67vw,24px)/1.2 Pretendard,var(--kr);letter-spacing:.04em;word-break:keep-all;color:#fff} /* Figma: Pretendard Bold 24, 120%, +4%, 20 under the title; 대안 D: plain white, no effect (client: Korean must read) */
-.stmt-title{margin:0;font:400 clamp(32px,5.56vw,80px)/1.15 "Archivo Black",var(--font);letter-spacing:-.02em;color:#000;filter:url(#deboss)} /* Figma 12-14: Archivo Black 80, 115%, -2%, as typed (client: upper -> mixed case); 대안 D: debossed (#deboss) */
+.stmt-title{margin:0;font:400 clamp(32px,5.56vw,80px)/1.15 Archivo,var(--font);letter-spacing:-.02em;color:#E8EAEC;filter:url(#emboss)} /* Figma 12-20: Archivo Regular 80, 115%, -2%, as typed (client: upper -> mixed case); raised silver emboss (#emboss), drawn above the halftone so no dots on the face */
 /* footer (최종시안: 시안2 composition, Figma 시안3 302:442, in 시안1 colours/type): CTA | NAVIGATION | SOCIAL + BACK TO TOP on the
    Work grid (388 / 40 / 432 / 20 / 432) with thin rules, then the logo lettering across the content width (not cropped: it is the logo) */
 .hi{--dash:rgba(244,244,242,.3);position:relative;z-index:3;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);color:#F4F4F2;font-family:Pretendard,var(--kr);
@@ -147,9 +147,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hi-mail{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:400 16px/24px Pretendard,var(--kr);letter-spacing:-.02em}
 .hi-mail>a:first-child{color:rgba(244,244,242,.72)}
 .hi-mail .pill{margin-top:0} /* Figma Button / Pill instance (CONTACT US) */
-.hi-box{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--rule);border-radius:50%;font:500 15px/24px Inter,var(--font);transition:background .25s,color .25s,border-color .25s} /* Figma Button / Circle: same line as .pill */
-.hi-top:hover .hi-box{background:var(--ink);color:#0F0F0F;border-color:var(--ink)}
-.hi-top:active .hi-box{background:rgba(244,244,242,.72);border-color:rgba(244,244,242,.72);color:#0F0F0F}
+.hi-box,.share{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--rule);border-radius:50%;font:500 15px/24px Inter,var(--font);transition:background .25s,color .25s,border-color .25s} /* Figma Button / Circle: same line as .pill */
+.hi-top:hover .hi-box,.share:hover{background:var(--ink);color:#0F0F0F;border-color:var(--ink)}
+.hi-top:active .hi-box,.share:active{background:rgba(244,244,242,.72);border-color:rgba(244,244,242,.72);color:#0F0F0F}
+/* Figma Button / Share (Work 상세 링크 복사, not placed on any page yet):
+   <button class="share" type="button" aria-label="링크 복사"><svg aria-hidden="true"><use href="#i-share"/></svg></button> */
+.share{padding:0;background:none;color:var(--ink);cursor:pointer}
+.share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.375}
+.share:focus-visible{border-radius:50%} /* ring stays round, like .pill */
 .hi-top:focus-visible{outline:none}
 .hi-top:focus-visible .hi-box{outline:2px solid var(--ink);outline-offset:4px} /* ring on the circle, not around the label */
 .hi-lbl{margin:0;font:500 11px/14px Pretendard,var(--kr);letter-spacing:.1em;color:rgba(244,244,242,.56)}
@@ -180,6 +185,30 @@ dialog.menu::backdrop{background:#000}
 .menu nav a:hover,.menu nav a:focus-visible{color:#fff}
 .menu .contacts{flex:none;padding:0 64px 52px;font:400 16px/22px Pretendard,var(--kr);color:#fff}
 .menu .contacts a{min-height:28px}
+/* menu open (12-20): the black sheet (and its backdrop) drops from the top over the page, the four links rise one by one
+   inside their own lines (fixed mask: the clip shrinks as the text moves up), contacts fade in last; closing stays instant.
+   backwards fill, so no clip is left on the links afterwards to cut their focus ring */
+@media (prefers-reduced-motion: no-preference){
+  dialog.menu[open],dialog.menu[open]::backdrop{animation:mn-drop .7s cubic-bezier(.76,0,.24,1) backwards}
+  .menu[open] nav a{animation:mn-rise .8s cubic-bezier(.16,1,.3,1) .35s backwards}
+  .menu[open] nav a:nth-child(2){animation-delay:.42s}
+  .menu[open] nav a:nth-child(3){animation-delay:.49s}
+  .menu[open] nav a:nth-child(4){animation-delay:.56s}
+  .menu[open] .contacts{animation:mn-fade .5s ease .7s backwards}
+  /* close (.out, set by JS, which closes the dialog at 800ms): links leave upward out of their lines (same fixed mask),
+     contacts fade, then the sheet lifts off the page */
+  dialog.menu.out,dialog.menu.out::backdrop{animation:mn-lift .6s cubic-bezier(.76,0,.24,1) .2s both}
+  .menu.out nav a{animation:mn-exit .45s cubic-bezier(.7,0,.84,0) both}
+  .menu.out nav a:nth-child(2){animation-delay:.04s}
+  .menu.out nav a:nth-child(3){animation-delay:.08s}
+  .menu.out nav a:nth-child(4){animation-delay:.12s}
+  .menu.out .contacts{animation:mn-fade .3s ease reverse both}
+}
+@keyframes mn-lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes mn-exit{from{transform:none;clip-path:inset(0)}to{transform:translateY(-100%);clip-path:inset(100% 0 0 0)}}
+@keyframes mn-drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes mn-rise{from{transform:translateY(100%);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0)}}
+@keyframes mn-fade{from{opacity:0}to{opacity:1}}
 
 
 /* ---- PAPER SEOUL content (Figma 96:100) ---- */
@@ -190,6 +219,11 @@ dialog.menu::backdrop{background:#000}
 .lw{--h:18px;display:inline-block;height:var(--h);aspect-ratio:170.116/18;vertical-align:calc(var(--h) * -.08);background:currentColor;
   -webkit-mask:var(--logo) 0 0/100% 100% no-repeat;mask:var(--logo) 0 0/100% 100% no-repeat}
 .top .right button{font-family:var(--display),var(--font);font-size:16px;line-height:1} /* Figma header: Anton SC 16/16 */
+/* MENU hover (12-14 comment; Figma Design System "Button / Menu" 524:1471): the word rolls up out of its line and a copy rises in from below */
+.roll{display:block;height:1em;overflow:hidden}
+.roll span{display:block;text-shadow:0 1.4em currentColor;transition:transform .45s cubic-bezier(.76,0,.24,1)}
+:is(#menuBtn,#menuClose,.menu nav a):is(:hover,:focus-visible) .roll span{transform:translateY(-1.4em)} /* same roll on CLOSE and the four menu links */
+@media (prefers-reduced-motion: reduce){.roll span{transition:none}}
 
 /* Intro (Figma 120:1901): one big dim paragraph, first line flush right; a 300px light follows the cursor under the 20% text */
 @property --o{syntax:"<number>";inherits:true;initial-value:0}
@@ -397,7 +431,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-clip" viewBox="0 0 16 16"><path d="M7.38835 11.9212L3.33235 7.86523C2.82229 7.34838 2.53736 6.65077 2.53973 5.92462C2.5421 5.19847 2.83158 4.50273 3.345 3.98922C3.85843 3.4757 4.55412 3.1861 5.28027 3.18361C6.00642 3.18111 6.70408 3.46593 7.22102 3.9759L12.937 9.6919C13.277 10.0365 13.4669 10.5016 13.4653 10.9857C13.4637 11.4698 13.2707 11.9336 12.9284 12.2759C12.586 12.6182 12.1222 12.8112 11.6381 12.8129C11.154 12.8145 10.6889 12.6246 10.3444 12.2846L5.30235 7.24257C5.13239 7.07022 5.03749 6.83765 5.03836 6.5956C5.03924 6.35355 5.13581 6.12167 5.30701 5.95056C5.47821 5.77945 5.71014 5.68299 5.95219 5.68225C6.19424 5.6815 6.42676 5.77652 6.59902 5.94657L9.16568 8.51323"/></symbol><symbol id="i-insta" viewBox="0 0 16 16"><path d="M5.66683 2.33301H10.3335C12.1744 2.33301 13.6668 3.82539 13.6668 5.66634V10.333C13.6668 12.174 12.1744 13.6663 10.3335 13.6663H5.66683C3.82588 13.6663 2.3335 12.174 2.3335 10.333V5.66634C2.3335 3.82539 3.82588 2.33301 5.66683 2.33301Z"/><path d="M10.6668 7.99967C10.6668 9.47243 9.47292 10.6663 8.00016 10.6663C6.5274 10.6663 5.3335 9.47243 5.3335 7.99967C5.3335 6.52692 6.5274 5.33301 8.00016 5.33301C9.47292 5.33301 10.6668 6.52692 10.6668 7.99967Z"/><circle cx="11.5" cy="4.5" r=".6" fill="currentColor" stroke="none"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-clip" viewBox="0 0 16 16"><path d="M7.38835 11.9212L3.33235 7.86523C2.82229 7.34838 2.53736 6.65077 2.53973 5.92462C2.5421 5.19847 2.83158 4.50273 3.345 3.98922C3.85843 3.4757 4.55412 3.1861 5.28027 3.18361C6.00642 3.18111 6.70408 3.46593 7.22102 3.9759L12.937 9.6919C13.277 10.0365 13.4669 10.5016 13.4653 10.9857C13.4637 11.4698 13.2707 11.9336 12.9284 12.2759C12.586 12.6182 12.1222 12.8112 11.6381 12.8129C11.154 12.8145 10.6889 12.6246 10.3444 12.2846L5.30235 7.24257C5.13239 7.07022 5.03749 6.83765 5.03836 6.5956C5.03924 6.35355 5.13581 6.12167 5.30701 5.95056C5.47821 5.77945 5.71014 5.68299 5.95219 5.68225C6.19424 5.6815 6.42676 5.77652 6.59902 5.94657L9.16568 8.51323"/></symbol><symbol id="i-insta" viewBox="0 0 16 16"><path d="M5.66683 2.33301H10.3335C12.1744 2.33301 13.6668 3.82539 13.6668 5.66634V10.333C13.6668 12.174 12.1744 13.6663 10.3335 13.6663H5.66683C3.82588 13.6663 2.3335 12.174 2.3335 10.333V5.66634C2.3335 3.82539 3.82588 2.33301 5.66683 2.33301Z"/><path d="M10.6668 7.99967C10.6668 9.47243 9.47292 10.6663 8.00016 10.6663C6.5274 10.6663 5.3335 9.47243 5.3335 7.99967C5.3335 6.52692 6.5274 5.33301 8.00016 5.33301C9.47292 5.33301 10.6668 6.52692 10.6668 7.99967Z"/><circle cx="11.5" cy="4.5" r=".6" fill="currentColor" stroke="none"/></symbol><symbol id="i-share" viewBox="0 0 18 18"><circle cx="13.5" cy="3.75" r="2.25"/><circle cx="4.5" cy="9" r="2.25"/><circle cx="13.5" cy="14.25" r="2.25"/><path d="M6.45 10.125l5.1 3M11.55 4.875l-5.1 3"/></symbol></svg>
 <!-- loader: same clip path/plate as the 3D module (clip-local y-up coords; pose = poseA/poseB) -->
 <div class="loader" id="loader" role="status" aria-label="로딩 중"><div class="box">
   <i class="lw word" aria-hidden="true"></i>
@@ -415,6 +449,10 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 <script>
 (function(){
   var root = document.documentElement, el = document.getElementById('loader'), done = false;
+  // 12-20 comment: the logo (or any link on the site) brings you straight home; the loader plays on a fresh visit or a refresh.
+  // Without has-loader the overlay stays display:none and the 3D draws itself in (see `covered` in the module)
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  if (nav.type !== 'reload' && (nav.type === 'back_forward' || document.referrer.indexOf(location.origin + '/') === 0)) return;
   root.classList.add('has-loader', 'is-loading');
   setTimeout(function(){ if (window.hideLoader) window.hideLoader(); else { root.classList.remove('is-loading'); el.style.display = 'none'; } }, 12000); // safety net first (drawing ends at lead+2.8 = 8.7s): never trap the page behind the loader
   var behind = function(on){ document.querySelectorAll('.top, main').forEach(function(n){ n.inert = on; }); }; // no Tab focus behind the overlay
@@ -470,7 +508,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 <header class="top">
   <a href="#" aria-label="PAPER SEOUL, 처음으로"><span class="brand" role="img" aria-label="PAPER SEOUL"></span></a>
   <div class="right">
-    <button type="button" id="menuBtn" aria-haspopup="dialog">menu</button>
+    <button type="button" id="menuBtn" aria-haspopup="dialog"><span class="roll"><span>menu</span></span></button>
   </div>
 </header>
 
@@ -482,7 +520,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 </div>
 <div class="layer between">
   <p class="lead"><span class="pclip" aria-hidden="true"></span><span class="l1">페이퍼서울은 브랜드의 메시지를 생생한 </span>경험으로 구현하는 크리에이티브 에이전시입니다. 하나의 아이디어가 실제 현장의 경험으로 이어질 수 있도록 기획과 디자인, 공간 설계부터 현장 운영까지 End-to-End 서비스를 제공하며, 새로운 시선과 완성도 높은 실행력으로 브랜드가 가장 빛나는 순간을 만들어 갑니다.</p>
-  <div class="row"><a class="pill" href="#">ABOUT US <span aria-hidden="true">→</span></a></div>
+  <div class="row"><a class="pill" href="about.html">ABOUT US <span aria-hidden="true">→</span></a></div>
 </div>
 
 <main>
@@ -494,18 +532,20 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
       <div class="steel" aria-hidden="true"><canvas></canvas><i></i></div>
       <svg class="pfill" aria-hidden="true" focusable="false">
         <defs>
-          <!-- the title pressed into the steel (Figma: fill #1A1B1D 40% multiply ~ black 36%; inner shadow black .7 at 2,3 r3; inner light .4 at -1.5,-2 r2;
-               lip .3 at 1,1.5 r1 outside only). The fill is drawn here from the glyph alpha, so the text stays solid black where filters fail -->
-          <filter id="deboss" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+          <!-- the title raised out of the steel (Figma 12-20, σ = Figma radius / 2): drop black .3 at 3,5 r7 + .3 at .5,1.5 r1, rim white .5 at -.5,-1 r.5;
+               face #E8EAEC; inner light white 1 at 1,1.5 r1 (top-left edges), inner dark #40454D .5 at -1,-2 r2 (bottom-right edges) -->
+          <filter id="emboss" x="-5%" y="-10%" width="112%" height="130%" color-interpolation-filters="sRGB">
             <feComponentTransfer in="SourceAlpha" result="out"><feFuncA type="linear" slope="-1" intercept="1"/></feComponentTransfer>
-            <feFlood flood-color="#000" flood-opacity=".36"/><feComposite in2="SourceAlpha" operator="in" result="fill"/>
-            <feGaussianBlur in="out" stdDeviation="1.5"/><feOffset dx="2" dy="3" result="o1"/>
-            <feFlood flood-color="#000" flood-opacity=".7"/><feComposite in2="o1" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="dark"/>
-            <feGaussianBlur in="out" stdDeviation="1"/><feOffset dx="-1.5" dy="-2" result="o2"/>
-            <feFlood flood-color="#fff" flood-opacity=".4"/><feComposite in2="o2" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="lite"/>
-            <feGaussianBlur in="SourceAlpha" stdDeviation=".5"/><feOffset dx="1" dy="1.5" result="o3"/>
-            <feFlood flood-color="#fff" flood-opacity=".3"/><feComposite in2="o3" operator="in"/><feComposite in2="SourceAlpha" operator="out" result="lip"/>
-            <feMerge><feMergeNode in="lip"/><feMergeNode in="fill"/><feMergeNode in="dark"/><feMergeNode in="lite"/></feMerge>
+            <feGaussianBlur in="SourceAlpha" stdDeviation="3.5"/><feOffset dx="3" dy="5"/><feComponentTransfer result="cast"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
+            <feGaussianBlur in="SourceAlpha" stdDeviation=".5"/><feOffset dx=".5" dy="1.5"/><feComponentTransfer result="contact"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
+            <feGaussianBlur in="SourceAlpha" stdDeviation=".25"/><feOffset dx="-.5" dy="-1" result="o0"/>
+            <feFlood flood-color="#fff" flood-opacity=".5"/><feComposite in2="o0" operator="in" result="rim"/>
+            <feFlood flood-color="#E8EAEC"/><feComposite in2="SourceAlpha" operator="in" result="face"/>
+            <feGaussianBlur in="out" stdDeviation=".5"/><feOffset dx="1" dy="1.5" result="o1"/>
+            <feFlood flood-color="#fff"/><feComposite in2="o1" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="lite"/>
+            <feGaussianBlur in="out" stdDeviation="1"/><feOffset dx="-1" dy="-2" result="o2"/>
+            <feFlood flood-color="#40454D" flood-opacity=".5"/><feComposite in2="o2" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="dark"/>
+            <feMerge><feMergeNode in="cast"/><feMergeNode in="contact"/><feMergeNode in="rim"/><feMergeNode in="face"/><feMergeNode in="lite"/><feMergeNode in="dark"/></feMerge>
           </filter>
           <!-- the cover keeps the section dark except through the P clip (black in this mask), where the steel below shows -->
           <mask id="pmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
@@ -698,12 +738,12 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 </main>
 
 <dialog class="menu" id="menu" aria-label="메뉴">
-  <div class="bar"><span aria-label="PAPER SEOUL"><span class="brand" role="img" aria-label="PAPER SEOUL"></span></span><button type="button" id="menuClose">CLOSE</button></div>
+  <div class="bar"><span aria-label="PAPER SEOUL"><span class="brand" role="img" aria-label="PAPER SEOUL"></span></span><button type="button" id="menuClose"><span class="roll"><span>CLOSE</span></span></button></div>
   <nav>
-    <a href="#"><span class="no">01</span>ABOUT</a>
-    <a href="#works"><span class="no">02</span>WORK</a>
-    <a href="#"><span class="no">03</span>PEOPLE</a>
-    <a href="#contact"><span class="no">04</span>CONTACT</a>
+    <a href="about.html"><span class="no">01</span><span class="roll"><span>ABOUT</span></span></a>
+    <a href="#works"><span class="no">02</span><span class="roll"><span>WORK</span></span></a>
+    <a href="#"><span class="no">03</span><span class="roll"><span>PEOPLE</span></span></a>
+    <a href="#contact"><span class="no">04</span><span class="roll"><span>CONTACT</span></span></a>
   </nav>
   <div class="contacts">
     <a href="mailto:work@paperseoul.kr"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>work@paperseoul.kr</a>
@@ -715,7 +755,17 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 (function(){
   var d = document.getElementById('menu');
   document.getElementById('menuBtn').addEventListener('click', function(){ d.showModal ? d.showModal() : d.setAttribute('open',''); });
-  document.getElementById('menuClose').addEventListener('click', function(){ d.close ? d.close() : d.removeAttribute('open'); });
+  // close: play the exit (CSS .menu.out), then really close; CLOSE, the links and Esc all go through it
+  var shut = function(){
+    if (!d.hasAttribute('open') || d.classList.contains('out')) return;
+    var end = function(){ d.classList.remove('out'); d.close ? d.close() : d.removeAttribute('open'); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return end();
+    d.classList.add('out'); setTimeout(end, 800);
+  };
+  document.getElementById('menuClose').addEventListener('click', shut);
+  // Esc: take it at keydown (Chrome may send the first Esc's cancel as not cancelable); cancel covers other close requests
+  d.addEventListener('keydown', function(e){ if (e.key === 'Escape') { e.preventDefault(); shut(); } });
+  d.addEventListener('cancel', function(e){ if (e.cancelable) { e.preventDefault(); shut(); } }); // not cancelable: the browser closes at once
   // Intro paragraph: light under the cursor (the layer itself ignores pointer events, so track the window)
   var lead = document.querySelector('.between .lead');
   addEventListener('pointermove', function(e){
@@ -723,7 +773,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
     lead.style.setProperty('--x', x + 'px'); lead.style.setProperty('--y', y + 'px');
     lead.classList.toggle('lit', x > -150 && y > -150 && x < r.width + 150 && y < r.height + 150);
   }, { passive: true });
-  d.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', function(){ d.close ? d.close() : d.removeAttribute('open'); }); });
+  d.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', shut); });
 
   // reels entry window (최종시안 12-14, same in Figma): q 0 -> 1 over the first pinned view. A circle (short side x .36) rises from
   // under the view to the centre while it grows to the full screen and its corners square off. Insets in px from each edge

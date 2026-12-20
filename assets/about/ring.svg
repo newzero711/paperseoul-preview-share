@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Ring">
+<use xlink:href="#stroke0_0_24" fill="url(#paint0_radial_0_24)" fill-opacity="0.14"/>
+<mask id="stroke1_0_24" fill="white">
+<use xlink:href="#stroke0_0_24"/>
+</mask>
+<path d="M600 300C600 465.685 465.685 600 300 600C134.315 600 0 465.685 0 300C0 134.315 134.315 0 300 0C465.685 0 600 134.315 600 300ZM132 300C132 392.784 207.216 468 300 468C392.784 468 468 392.784 468 300C468 207.216 392.784 132 300 132C207.216 132 132 207.216 132 300Z" stroke-width="2" stroke="#F4F4F2" stroke-opacity="0.2" mask="url(#stroke1_0_24)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_24" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 300) rotate(90) scale(300)">
+<stop stop-color="#F4F4F2" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#F4F4F2" stop-opacity="0"/>
+<stop offset="1" stop-color="#F4F4F2"/>
+</radialGradient>
+<path id="stroke0_0_24" d="M600 300C600 465.685 465.685 600 300 600C134.315 600 0 465.685 0 300C0 134.315 134.315 0 300 0C465.685 0 600 134.315 600 300ZM132 300C132 392.784 207.216 468 300 468C392.784 468 468 392.784 468 300C468 207.216 392.784 132 300 132C207.216 132 132 207.216 132 300Z"/>
+</defs>
+</svg>
