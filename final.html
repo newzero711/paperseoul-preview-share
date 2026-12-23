@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500&family=Anton+SC&family=Funnel+Display:wght@800&family=Archivo:wdth,wght@100,400;125,800&display=swap" rel="stylesheet">
+<!-- Inter only draws the pill / back-to-top arrows; the latin subset lacks U+2192, so ask for the two glyphs (as on the sub pages) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&text=%E2%86%92%E2%86%91&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/hololive.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/house-of-cj.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/berry-good.jpg">
 <link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/kream.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/lotteria.jpg"><link rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/loader/kream-2.jpg">
@@ -73,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .logos{margin-top:64px;overflow:hidden;opacity:0;transition:opacity .8s ease}
 .logos.in{opacity:.5} /* Figma Share 16:3596: the logo rows sit at 50% */
 .logos .track{list-style:none;margin:0;padding:0;animation-duration:60s} /* one set per 60s (~70px/s) */
-.logos .track:nth-child(2){margin-left:calc(var(--cw) / -2);animation-direction:reverse}
+.logos .track:nth-child(even){margin-left:calc(var(--cw) / -2);animation-direction:reverse}
 .cell{flex:none;width:var(--cw);height:var(--ch);display:flex;align-items:center;justify-content:center}
 
 /* featured work */
@@ -98,7 +100,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .work .ic .arrow{opacity:0;transform:translateX(-8px)}
 .work:hover .ic .plus,.work:focus-visible .ic .plus{opacity:0;transform:rotate(90deg)}
 .work:hover .ic .arrow,.work:focus-visible .ic .arrow{opacity:1;transform:none}
-/* 최종시안 category filter (client: POP-UP / SHOW EVENT / EXHIBITION / SPACE / ETC): a list under MORE WORK, sticky with the title.
+/* 최종시안 category filter (client 12-23: BRANDING & EVENT / FESTIVAL & ENTERTAINMENT / POP-UP): a list under MORE WORK, sticky with the title.
    The script deals the matching cards into the two columns in reading order (b, a, b, ...), so col a keeps its 224 drop */
 .cats{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:40px}
 .cats button{display:inline-flex;align-items:center;gap:4px;min-height:32px;font:500 15px/24px Inter,Pretendard,var(--kr);letter-spacing:-.02em;text-transform:uppercase;color:rgba(244,244,242,.4);transition:color .2s}
@@ -131,7 +133,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    Work grid (388 / 40 / 432 / 20 / 432) with thin rules, then the logo lettering across the content width (not cropped: it is the logo) */
 .hi{--dash:rgba(244,244,242,.3);position:relative;z-index:3;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);color:#F4F4F2;font-family:Pretendard,var(--kr);
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 464' preserveAspectRatio='none'><defs><radialGradient id='s'><stop offset='0' stop-color='%23C9CED4'/><stop offset='1' stop-color='%23C9CED4' stop-opacity='0'/></radialGradient></defs><ellipse cx='1250' cy='300' rx='380' ry='70' transform='rotate(-35 1250 300)' fill='url(%23s)' opacity='.1'/><ellipse cx='280' cy='434' rx='520' ry='80' transform='rotate(8 280 434)' fill='url(%23s)' opacity='.14'/><ellipse cx='1080' cy='374' rx='640' ry='110' transform='rotate(-12 1080 374)' fill='url(%23s)' opacity='.22'/></svg>") 0 0/100% 100% no-repeat,
-    linear-gradient(#CBD0D6 0,#B4BAC1 28px,#636870 116px,#494D53 150px,#36393F 180px,#282A2E 210px,#1C1E21 244px,#131516 282px,#0E0E0F 330px,#0B0B0C 404px,#0A0A0B 440px) #0A0A0B} /* silver ramp in px (Figma 261214): one bell curve that starts 74px up in the strip (.marquee), so the seam has no slope break (12-14 comment), then dark silk: diagonal silver sheens behind the slogan (client 12-14: texture, not a plain vertical gradient) */
+    linear-gradient(#CBD0D6 0,#B4BAC1 5.9%,#636870 24.6%,#494D53 31.8%,#36393F 38.2%,#282A2E 44.6%,#1C1E21 51.8%,#131516 59.9%,#0E0E0F 70.1%,#0B0B0C 85.8%,#0A0A0B 93.4%) #0A0A0B} /* silver ramp in % of the footer as in Figma (471 desktop: 28 / 116 / ... / 440px; the taller tablet / phone footers stretch it alike): one bell curve that starts 74px up in the strip (.marquee), so the seam has no slope break (12-14 comment), then dark silk: diagonal silver sheens behind the slogan (client 12-14: texture, not a plain vertical gradient) */
 .hi::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.64;background:var(--noise)} /* 시안2 Grain layer, now from the very top (client 12-14); the silver strip above carries the same grain, so there is no texture edge */
 .hi-grid{position:relative;display:grid;grid-template-columns:388fr 40fr 422fr 40fr 422fr;row-gap:64px;padding:104px 64px 32px;background:linear-gradient(var(--dash),var(--dash)) 50% 100%/calc(100% - 128px) 1px no-repeat} /* solid rules (Figma comment: lines, not dashes) */
 .hi-grid::before,.hi-grid::after{content:"";position:absolute;top:0;bottom:0;width:1px;pointer-events:none;background:rgba(244,244,242,.1)}
@@ -173,6 +175,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .contacts a:hover{border-color:currentColor}
 .contacts svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
 
+/* custom scrollbar (Figma Scrollbar 534:1527, as on the sub pages): desktop + fine pointer only; touch and phones keep the native bar.
+   12 track, no fill; thumb 4px ink 28%, right 3 / ends 4; hover or drag 6px 60%; fades out 1.2s after the scroll stops */
+.sbar{display:none}
+@media (pointer:fine) and (min-width:761px){
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  .sbar{display:block;position:fixed;top:0;right:0;bottom:0;width:12px;z-index:50}
+  .sbar i{position:absolute;right:3px;top:4px;width:4px;height:40px;border-radius:999px;background:rgba(244,244,242,.28);opacity:0;transition:opacity .4s,width .2s,background .2s;touch-action:none}
+  .sbar.on i{opacity:1;transition:opacity .15s,width .2s,background .2s}
+  .sbar:hover i,.sbar.drag i{width:6px;background:rgba(244,244,242,.6)}
+}
+
 /* menu (Figma 120:1863): header 100 / list centred / contacts 80 at the bottom, on pure black */
 dialog.menu{margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:env(safe-area-inset-top,0px) 0 0;background:#000;color:#fff}
 dialog.menu[open]{display:flex;flex-direction:column}
@@ -180,7 +194,7 @@ dialog.menu::backdrop{background:#000}
 .menu .bar{display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 64px;flex:none}
 .menu .bar button{min-height:44px;font-family:var(--display),var(--font);font-size:16px;line-height:1}
 .menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 64px}
-.menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:var(--display),var(--font);font-size:clamp(40px,min(7.64vw,calc((100vh - 228px) / 4)),110px);line-height:1;color:#737373;transition:color .2s} /* 110 at 1440; four rows (Figma 120:1863: ABOUT, WORK, PEOPLE, CONTACT) always fit between header and contacts */
+.menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:var(--display),var(--font);font-size:clamp(40px,min(7.64vw,calc((100vh - 240px) / 5)),110px);line-height:1;color:#737373;transition:color .2s} /* 110 at 1440; four rows (Figma 120:1863: ABOUT, WORK, PEOPLE, CONTACT) always fit between header and contacts */
 .menu nav .no{font-size:24px;line-height:1;color:#9E9E9E}
 .menu nav a:hover,.menu nav a:focus-visible{color:#fff}
 .menu .contacts{flex:none;padding:0 64px 52px;font:400 16px/22px Pretendard,var(--kr);color:#fff}
@@ -194,6 +208,7 @@ dialog.menu::backdrop{background:#000}
   .menu[open] nav a:nth-child(2){animation-delay:.42s}
   .menu[open] nav a:nth-child(3){animation-delay:.49s}
   .menu[open] nav a:nth-child(4){animation-delay:.56s}
+  .menu[open] nav a:nth-child(5){animation-delay:.63s}
   .menu[open] .contacts{animation:mn-fade .5s ease .7s backwards}
   /* close (.out, set by JS, which closes the dialog at 800ms): links leave upward out of their lines (same fixed mask),
      contacts fade, then the sheet lifts off the page */
@@ -202,6 +217,7 @@ dialog.menu::backdrop{background:#000}
   .menu.out nav a:nth-child(2){animation-delay:.04s}
   .menu.out nav a:nth-child(3){animation-delay:.08s}
   .menu.out nav a:nth-child(4){animation-delay:.12s}
+  .menu.out nav a:nth-child(5){animation-delay:.16s}
   .menu.out .contacts{animation:mn-fade .3s ease reverse both}
 }
 @keyframes mn-lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
@@ -231,6 +247,7 @@ dialog.menu::backdrop{background:#000}
 .between .lead{position:relative;margin:0;font-family:Pretendard,var(--kr);font-weight:500;font-size:clamp(24px,4.17vw,80px);line-height:1.3;letter-spacing:-.04em;word-break:keep-all;color:rgba(237,235,230,.2);background:radial-gradient(300px circle at var(--x,-999px) var(--y,-999px),rgba(237,235,230,var(--o,0)) 0%,rgba(237,235,230,calc(var(--o,0) * .6)) 20%,rgba(237,235,230,calc(var(--o,0) * .3)) 40%,rgba(237,235,230,calc(var(--o,0) * .1)) 60%,transparent 100%);-webkit-background-clip:text;background-clip:text;transition:--o .5s ease}
 .between .lead.lit{--o:1}
 .between .lead .l1{display:block;text-align:right}
+.between .lead .n2,.between .lead .n3{display:none} /* right-set first line: PC to 생생한, tablet to 메시지를, mobile to 브랜드의 (Figma 593:3832 / 4611 / 4316); the hidden copy is out of the reading order */
 .between .row{display:flex;align-items:flex-end;justify-content:flex-end}
 .between .pclip{position:absolute;left:16.92%;top:23.5%;width:62%;aspect-ratio:813/278} /* Figma 155:2688: the 3D clip lies behind the paragraph here, plate to the left */
 .between .pill{margin-top:0;pointer-events:auto}
@@ -275,15 +292,38 @@ dialog.menu::backdrop{background:#000}
 .reel-meta .clip{width:24px;height:24px;stroke-width:.667} /* Figma: 24px, line kept at 1px */
 .reel-meta,.work .meta{display:flex;align-items:center;gap:4px}
 .reel-meta{margin:16px 0 0;font-family:Pretendard,var(--kr);font-size:15px;line-height:1.45;letter-spacing:-.01em;color:rgba(255,255,255,.7)}
+/* tablet page content (Figma 593:4611): 32 sides; intro 40, statement 58 / 20, reel captions from the left at 48;
+   Work stacked (593:4669): WORK + MORE WORK on one row, the filter across 40 below, the two 342 columns 40 below that;
+   Clients: six rows (JS splits the three) of 240 x 96 cells */
+@media (min-width:761px) and (max-width:1080px){
+  .between{padding:0 32px;gap:48px}
+  .between .lead{font-size:40px}
+  .between .lead .w3{display:none}
+  .between .lead .n3{display:inline}
+  .stmt-copy{padding:0 32px}
+  .stmt-title{font-size:58px}
+  .stmt-sub{font-size:20px}
+  .reel-cap{left:0;padding:0 32px}
+  .reel-name{font-size:48px}
+  .featured{grid-template-columns:minmax(0,1fr);padding:160px 32px}
+  .featured .side{position:static;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .featured .pill{margin-top:0}
+  .cats{flex-direction:row;flex-wrap:wrap;gap:4px 16px;width:100%;margin-top:40px}
+  .col.a{margin-top:177px}
+  .brands{padding:120px 0;--cw:240px;--ch:96px}
+  .brands .sect{padding:0 32px}
+  .logos{margin-top:48px}
+}
 
 .movie{position:relative;z-index:3;background:var(--bg)}
 .movie video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+@media (max-width:760px){.movie video{aspect-ratio:9/16}} /* Figma 593:4558: 360 x 640, the 9:16 cut (Movie/mobile.mp4, picked by the <source media>) */
 
-.marquee{--cut:162px;position:relative;z-index:4;height:362px;overflow:hidden;margin:-162px 0 0;pointer-events:none;background:linear-gradient(to top,#CBD0D6 0,#D3D8DD 12px,#E0E3E7 34px,#E7EAED 54px,#E9ECEF 74px,#E9ECEF calc(100% - var(--cut)),transparent 0)} /* below the video a silver strip; its last 74px start the footer ramp (from the bottom: same curve as .hi), so the movie runs smoothly into the footer */ /* Figma movie section: marquee at y 648 over the 810 video, 200 below the video */
+.marquee{--cut:162px;position:relative;z-index:4;height:312px;overflow:hidden;margin:-162px 0 0;pointer-events:none;background:linear-gradient(to top,#CBD0D6 0,#D3D8DD 12px,#E0E3E7 34px,#E7EAED 54px,#E9ECEF 74px,#E9ECEF calc(100% - var(--cut)),transparent 0)} /* below the video a silver strip; its last 74px start the footer ramp (from the bottom: same curve as .hi), so the movie runs smoothly into the footer */ /* Figma movie section 593:4070 (960): marquee at y 648 over the 810 video, 150 below the video */
 .marquee::before{content:"";position:absolute;left:0;right:0;top:162px;bottom:0;mix-blend-mode:overlay;opacity:.64;background:var(--noise)} /* footer grain on the strip (under the bands: earlier in paint order) */
 .band{position:absolute;left:-300px;right:-300px;overflow:hidden;padding:22px 0}
 /* 최종시안 (client: bands in steel too): dark band gunmetal, light band ("blue", class kept) the statement steel with dark type */
-.band.dark{top:158px;background:linear-gradient(90deg,#1A1C1F,#3B3F45 22%,#202226 48%,#484D54 74%,#1A1C1F);transform:rotate(-4deg)} /* Figma: band centres cross mid-screen at 204 (dark) / 197 (blue) */
+.band.dark{top:130px;background:linear-gradient(90deg,#1A1C1F,#3B3F45 22%,#202226 48%,#484D54 74%,#1A1C1F);transform:rotate(-4deg)} /* Figma 593:4070: band centres cross mid-screen at 176 (dark) / 197 (blue) */
 .band.blue{top:151px;background:#CDD2D8;transform:rotate(4deg)}
 /* the statement steel (1440 wide, reflected) flowing right at 100px/s like .stmt; moved by transform, not repainted */
 .band.blue::before{content:"";position:absolute;top:0;bottom:0;left:-2880px;width:calc(100% + 2880px);background:repeating-linear-gradient(90deg,#E9ECEF 0,#B9BFC6 202px,#F7F8FA 403px,#8E949C 605px,#CDD2D8 806px,#F2F4F6 1008px,#9AA0A8 1210px,#DADEE3 1440px,#9AA0A8 1670px,#F2F4F6 1872px,#CDD2D8 2074px,#8E949C 2275px,#F7F8FA 2477px,#B9BFC6 2678px,#E9ECEF 2880px);animation:flow 28.8s linear infinite}
@@ -296,6 +336,29 @@ dialog.menu::backdrop{background:#000}
 .band.blue .track{animation-direction:reverse;animation-duration:30s}
 .track p{margin:0;padding-right:40px;font-family:Pretendard,var(--kr);font-weight:600;font-size:40px;letter-spacing:-.04em;color:#fff;white-space:pre}
 @keyframes slide{to{transform:translateX(-50%)}}
+
+/* tablet shell (Figma · Tablet 593:4611: Header 80 / 32, Section - movie 593:4863, Footer 593:4875) */
+@media (min-width:761px) and (max-width:1080px){
+  .top{height:calc(80px + env(safe-area-inset-top,0px));padding-left:32px;padding-right:32px}
+  .menu .bar{height:80px}
+  .menu .bar,.menu nav,.menu .contacts{padding-left:32px;padding-right:32px}
+  /* band box from 97 up the video to 90 below it; bands at the 24/40 scale crossing mid-screen 8 / 22 under the video */
+  .marquee{--cut:97px;height:187px;margin:-97px 0 0}
+  .marquee::before{top:97px}
+  .band{padding:13.2px 0}
+  .band.dark{top:78px}.band.blue{top:91px}
+  .track p{font-size:24px;padding-right:24px}
+  .band .lw{--h:19.2px}
+  .band.blue .track p{gap:8.4px}.band.blue .track b{font-size:21px}
+  /* footer: START YOUR PROJECT + mail row across, 56 under it NAVIGATION | SOCIAL + BACK TO TOP (332 / 40 / 332), rule, wordmark */
+  .hi-grid{grid-template-columns:1fr 1fr;column-gap:40px;row-gap:56px;padding:96px 32px 32px;background-size:calc(100% - 64px) 1px}
+  .hi-grid::before,.hi-grid::after{display:none}
+  .hi-cta{grid-area:1/1/2/3}
+  .hi-nav{grid-area:2/1;padding-top:0}
+  .hi-social{grid-area:2/2;padding-top:0;margin-bottom:0;gap:24px}
+  .hi-top{flex:none}
+  .hi-word{padding:48px 32px 40px}
+}
 
 
 /* ---- loader: P clips drawn as an outlined wire, then handed to the 3D ---- */
@@ -385,19 +448,26 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   .loader.open .wi{stroke-width:.066}
   .loader .stack{--s:.17;--r:calc(var(--w) * .54);perspective:calc(var(--w) * 4)} /* the box is 78vw wide here: the ring stays inside the screen */
   .between{padding:0 5vw;gap:2rem}
-  .marquee{--cut:110px;height:250px;margin:-110px 0 0}
-  .marquee::before{top:110px}
-  .band.dark{top:100px}.band.blue{top:50px}
-  .track p{font-size:24px;padding-right:24px}
-  .band .lw{--h:19px} /* cap height of the 24px line */
-  .band.blue .track p{gap:8px}.band.blue .track b{font-size:21px} /* 14 and 35 at the 24/40 scale */
-  .top{height:calc(92px + env(safe-area-inset-top,0px));padding-left:5vw;padding-right:5vw}
+  .between .lead .w2,.between .lead .w3{display:none}
+  .between .lead .n2,.between .lead .n3{display:inline}
+  /* band box (Figma 593:4557) from 81 up the video to 75 below it; bands at the 20/40 scale crossing mid-screen 7 / 18 under the video */
+  .marquee{--cut:81px;height:156px;margin:-81px 0 0}
+  .marquee::before{top:81px}
+  .band{padding:11px 0}
+  .band.dark{top:65px}.band.blue{top:76px}
+  .track p{font-size:20px;padding-right:20px}
+  .band .lw{--h:16px} /* cap height of the 20px line */
+  .band.blue .track p{gap:7px}.band.blue .track b{font-size:17.5px} /* 14 and 35 at the 20/40 scale */
+  .top{height:calc(64px + env(safe-area-inset-top,0px));padding-left:5vw;padding-right:5vw} /* Figma Header · Mobile: 64 */
   .featured{grid-template-columns:1fr}
   .featured,.herofoot{padding-left:5vw;padding-right:5vw}
-  .brands{--cw:180px;--ch:72px}
+  .brands{--cw:180px;--ch:72px;padding:100px 0} /* Figma 593:4316: six rows of 180 x 72, 40 under the title */
   .brands .sect{padding:0 5vw}
+  .logos{margin-top:40px}
   .stmt-copy{padding:0 5vw}
+  .stmt-title{font-size:40px} /* Figma 593:4316: 40, four lines */
   .reel-cap{left:0;padding:0 5vw}
+  .menu .bar{height:64px}
   .menu .bar,.menu nav,.menu .contacts{padding-left:5vw;padding-right:5vw}
   .side{position:static}
   .cols{grid-template-columns:1fr}
@@ -408,10 +478,12 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   .hi-grid{grid-template-columns:1fr;row-gap:40px;padding:80px 5vw 32px;background-size:calc(100% - 10vw) 1px}
   .hi-grid::before,.hi-grid::after{display:none}
   .hi-cta,.hi-nav,.hi-social{grid-area:auto/1}
+  .hi-cta{margin-bottom:8px} /* Figma 593:4569: CTA 48 over NAVIGATION, 40 over SOCIAL | BACK TO TOP */
   .hi-nav,.hi-social{padding-top:0;margin-bottom:0}
+  .hi-social{gap:24px}
   .hi-top{flex:none}
-  .hi ul a{display:inline-flex;align-items:center;min-height:44px} /* touch targets; desktop keeps the Figma 23px rhythm */
-  .hi-word{padding:40px 5vw 32px}
+  .hi ul a{display:inline-block;padding:10px 0;margin:-10px 0} /* 43 tall touch target over the Figma 23 row */
+  .hi-word{padding:32px 5vw 28px}
 }
 @media (prefers-reduced-motion: reduce){
   .loader path{animation:none;stroke-dashoffset:0}
@@ -423,7 +495,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   .wordmark span,#gl{transition:none}
   .track,.band.blue::before{animation:none} /* band text and logo rows stand still */
   .logos{transition:none}
-  .logos .track,.logos .track:nth-child(2){flex-wrap:wrap;width:auto;margin-left:0;justify-content:center} /* still rows wrap so all 40 logos stay visible */
+  .logos .track,.logos .track:nth-child(even){flex-wrap:wrap;width:auto;margin-left:0;justify-content:center} /* still rows wrap so all 40 logos stay visible */
   .logos .cell[aria-hidden]{display:none}
   .col{transform:none!important}
   .work.show{animation:none}
@@ -519,7 +591,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   <span class="hint" aria-hidden="true">KEEP SCROLLING</span>
 </div>
 <div class="layer between">
-  <p class="lead"><span class="pclip" aria-hidden="true"></span><span class="l1">페이퍼서울은 브랜드의 메시지를 생생한 </span>경험으로 구현하는 크리에이티브 에이전시입니다. 하나의 아이디어가 실제 현장의 경험으로 이어질 수 있도록 기획과 디자인, 공간 설계부터 현장 운영까지 End-to-End 서비스를 제공하며, 새로운 시선과 완성도 높은 실행력으로 브랜드가 가장 빛나는 순간을 만들어 갑니다.</p>
+  <p class="lead"><span class="pclip" aria-hidden="true"></span><span class="l1">페이퍼서울은 브랜드의<span class="w2"> 메시지를</span><span class="w3"> 생생한</span> </span><span class="n2">메시지를 </span><span class="n3">생생한 </span>경험으로 구현하는 크리에이티브 에이전시입니다. 하나의 아이디어가 실제 현장의 경험으로 이어질 수 있도록 기획과 디자인, 공간 설계부터 현장 운영까지 End-to-End 서비스를 제공하며, 새로운 시선과 완성도 높은 실행력으로 브랜드가 가장 빛나는 순간을 만들어 갑니다.</p>
   <div class="row"><a class="pill" href="about.html">ABOUT US <span aria-hidden="true">→</span></a></div>
 </div>
 
@@ -568,7 +640,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
       <article class="reel">
         <!-- shortcut: portrait (9:16) source is cover-cropped to the landscape frame, faces kept by object-position; a landscape cut would fit better on desktop -->
         <video src="assets/work-video/gotgot.mp4" poster="assets/work-video/gotgot.jpg" muted loop playsinline preload="none" aria-hidden="true" style="object-position:50% 35%"></video>
-        <div class="reel-cap"><h3 class="reel-name">곳곳산책 올빙고데이</h3><p class="reel-meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EVENT · 2026</p></div>
+        <div class="reel-cap"><h3 class="reel-name">곳곳산책 올빙고데이</h3><p class="reel-meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>BRANDING &amp; EVENT · 2026</p></div>
       </article>
       <article class="reel">
         <video src="assets/work-video/mlb.mp4" poster="assets/work-video/mlb.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -576,7 +648,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
       </article>
       <article class="reel">
         <video src="assets/work-video/benz.mp4" poster="assets/work-video/benz.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <div class="reel-cap"><h3 class="reel-name">MERCEDES-BENZ</h3><p class="reel-meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>BRAND EVENT · 2024</p></div>
+        <div class="reel-cap"><h3 class="reel-name">MERCEDES-BENZ</h3><p class="reel-meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>BRANDING &amp; EVENT · 2024</p></div>
       </article>
     </div>
   </section>
@@ -584,26 +656,24 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   <section class="featured" id="works" aria-labelledby="worksTitle">
     <div class="side">
       <h2 class="sect" id="worksTitle">WORK</h2>
-      <a class="pill" href="#">MORE WORK <span aria-hidden="true">→</span></a>
+      <a class="pill" href="work.html">MORE WORK <span aria-hidden="true">→</span></a>
       <div class="cats" role="group" aria-label="카테고리">
         <button type="button" data-cat="ALL" aria-pressed="true"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>ALL</span></button>
+        <button type="button" data-cat="BRANDING &amp; EVENT" aria-pressed="false"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>BRANDING &amp; EVENT</span></button>
+        <button type="button" data-cat="FESTIVAL &amp; ENTERTAINMENT" aria-pressed="false" disabled><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>FESTIVAL &amp; ENTERTAINMENT</span></button>
         <button type="button" data-cat="POP-UP" aria-pressed="false"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>POP-UP</span></button>
-        <button type="button" data-cat="SHOW EVENT" aria-pressed="false" disabled><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>SHOW EVENT</span></button>
-        <button type="button" data-cat="EXHIBITION" aria-pressed="false"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>EXHIBITION</span></button>
-        <button type="button" data-cat="SPACE" aria-pressed="false" disabled><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>SPACE</span></button>
-        <button type="button" data-cat="ETC" aria-pressed="false" disabled><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg><span>ETC</span></button>
       </div>
     </div>
     <div class="cols">
       <div class="col a">
-        <a class="work" href="#" data-cat="POP-UP"><img class="art" src="assets/work/hololive.jpg" alt="" loading="lazy"><span class="cap"><span class="name">HOLOLIVE POP-UP</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
-        <a class="work" href="#" data-cat="EXHIBITION"><img class="art" src="assets/work/house-of-cj.jpg" alt="" loading="lazy"><span class="cap"><span class="name">HOUSE OF CJ</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EXHIBITION · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
-        <a class="work" href="#" data-cat="POP-UP"><img class="art" src="assets/work/berry-good.jpg" alt="" loading="lazy"><span class="cap"><span class="name">HOLOLIVE POP-UP</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="work-detail.html" data-cat="POP-UP"><img class="art" src="assets/work/hololive.jpg" alt="" loading="lazy"><span class="cap"><span class="name">HOLOLIVE POP-UP</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="work-detail.html" data-cat="BRANDING &amp; EVENT"><img class="art" src="assets/work/house-of-cj.jpg" alt="" loading="lazy"><span class="cap"><span class="name">HOUSE OF CJ</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>BRANDING &amp; EVENT · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="work-detail.html" data-cat="POP-UP"><img class="art" src="assets/work/berry-good.jpg" alt="" loading="lazy"><span class="cap"><span class="name">HOLOLIVE POP-UP</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
       </div>
       <div class="col b">
-        <a class="work" href="#" data-cat="EXHIBITION"><img class="art" src="assets/work/kream.jpg" alt="" loading="lazy"><span class="cap"><span class="name">KREAM TREND CARD GALLERY</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EXHIBITION · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
-        <a class="work" href="#" data-cat="POP-UP"><img class="art" src="assets/work/lotteria.jpg" alt="" loading="lazy"><span class="cap"><span class="name">LOTTERIA 떼리앙</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
-        <a class="work" href="#" data-cat="EXHIBITION"><img class="art" src="assets/work/kream-2.jpg" alt="" loading="lazy"><span class="cap"><span class="name">KREAM TREND CARD GALLERY</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>EXHIBITION · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="work-detail.html" data-cat="BRANDING &amp; EVENT"><img class="art" src="assets/work/kream.jpg" alt="" loading="lazy"><span class="cap"><span class="name">KREAM TREND CARD GALLERY</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>BRANDING &amp; EVENT · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="work-detail.html" data-cat="POP-UP"><img class="art" src="assets/work/lotteria.jpg" alt="" loading="lazy"><span class="cap"><span class="name">LOTTERIA 떼리앙</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
+        <a class="work" href="work-detail.html" data-cat="BRANDING &amp; EVENT"><img class="art" src="assets/work/kream-2.jpg" alt="" loading="lazy"><span class="cap"><span class="name">KREAM TREND CARD GALLERY</span><span class="meta"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>BRANDING &amp; EVENT · 2025</span></span><span class="ic" aria-hidden="true"><svg class="plus" viewBox="0 0 30 30"><path d="M15 3v24M3 15h24"/></svg><svg class="arrow" viewBox="0 0 30 30"><path d="M4 15h22M18 7l8 8-8 8"/></svg></span></a>
       </div>
       <p class="sr-only" role="status" id="catStatus"></p>
     </div>
@@ -702,7 +772,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
   </section>
 
   <section class="movie" aria-label="프로젝트 리캡 영상">
-    <video src="assets/movie.mp4" poster="assets/movie-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <video poster="assets/movie-poster.jpg" autoplay muted loop playsinline preload="metadata"><source src="assets/movie-mobile.mp4" type="video/mp4" media="(max-width:760px)"><source src="assets/movie.mp4" type="video/mp4"></video>
   </section>
 
   <section class="marquee" aria-label="BRAND EVENT, BRAND ACTIVATION, POP-UP &amp; EXHIBITION, EVENT OPERATION. 정답 없는 발상을 하는 곳, PAPERSEOUL">
@@ -720,8 +790,8 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
       <nav class="hi-nav" aria-labelledby="hiNav">
         <p class="hi-lbl" id="hiNav">NAVIGATION</p>
         <ul>
-          <li><a href="#">Home</a></li><li><a href="#">About</a></li><li><a href="#works">Work</a></li>
-          <li><a href="#">People</a></li><li><a href="#contact">Contact</a></li>
+          <li><a href="#">Home</a></li><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li>
+          <li><a href="people.html">People</a></li><li><a href="contact.html">Contact</a></li><li><a href="recruit.html">Recruit</a></li>
         </ul>
       </nav>
       <div class="hi-social">
@@ -738,18 +808,21 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 </main>
 
 <dialog class="menu" id="menu" aria-label="메뉴">
-  <div class="bar"><span aria-label="PAPER SEOUL"><span class="brand" role="img" aria-label="PAPER SEOUL"></span></span><button type="button" id="menuClose"><span class="roll"><span>CLOSE</span></span></button></div>
+  <div class="bar"><span aria-label="PAPER SEOUL"><span class="brand" role="img" aria-label="PAPER SEOUL"></span></span><button type="button" id="menuClose" autofocus><span class="roll"><span>CLOSE</span></span></button></div>
   <nav>
     <a href="about.html"><span class="no">01</span><span class="roll"><span>ABOUT</span></span></a>
-    <a href="#works"><span class="no">02</span><span class="roll"><span>WORK</span></span></a>
-    <a href="#"><span class="no">03</span><span class="roll"><span>PEOPLE</span></span></a>
-    <a href="#contact"><span class="no">04</span><span class="roll"><span>CONTACT</span></span></a>
+    <a href="work.html"><span class="no">02</span><span class="roll"><span>WORK</span></span></a>
+    <a href="people.html"><span class="no">03</span><span class="roll"><span>PEOPLE</span></span></a>
+    <a href="contact.html"><span class="no">04</span><span class="roll"><span>CONTACT</span></span></a>
+    <a href="recruit.html"><span class="no">05</span><span class="roll"><span>RECRUIT</span></span></a>
   </nav>
   <div class="contacts">
     <a href="mailto:work@paperseoul.kr"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>work@paperseoul.kr</a>
     <a href="https://www.instagram.com/paperseoul.kr/" target="_blank" rel="noopener"><svg class="clip" aria-hidden="true"><use href="#i-insta"/></svg>@paperseoul.kr</a>
   </div>
 </dialog>
+
+<div class="sbar" aria-hidden="true"><i></i></div>
 
 <script>
 (function(){
@@ -885,6 +958,18 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { logos.classList.add('in'); io.disconnect(); } }); }, { threshold: 0.25 });
     io.observe(logos);
   } else { logos.classList.add('in'); }
+  // tablet / mobile (Figma 593:4611, 593:4316): each of the three rows becomes two (7 + 7, 7 + 6 logos), each set looped twice
+  var rows3 = [].slice.call(logos.children), rows6 = [];
+  rows3.forEach(function(tr){
+    var own = [].slice.call(tr.querySelectorAll('.cell:not([aria-hidden])')), k = Math.ceil(own.length / 2);
+    [own.slice(0, k), own.slice(k)].forEach(function(set){
+      var ul = document.createElement('ul'); ul.className = 'track';
+      set.concat(set).forEach(function(c, i){ var n = c.cloneNode(true); if (i >= set.length) n.setAttribute('aria-hidden', 'true'); ul.appendChild(n); });
+      rows6.push(ul);
+    });
+  });
+  var sixRows = matchMedia('(max-width:1080px)'), layRows = function(){ logos.replaceChildren.apply(logos, sixRows.matches ? rows6 : rows3); };
+  sixRows.addEventListener('change', layRows); layRows();
 
   // two work columns drift at different speeds
   var featured = document.getElementById('works');
@@ -936,6 +1021,36 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
     topEl.classList.toggle('on-light', b <= y && y <= f.top + 40); // the footer silver darkens past 40px (~#A9AFB7)
   };
   addEventListener('scroll', lightHead, { passive: true }); addEventListener('resize', lightHead); lightHead();
+
+  // custom scrollbar (Figma 534:1527, as on the sub pages); CSS shows .sbar only for a fine pointer on desktop widths
+  (function(){
+    var bar = document.querySelector('.sbar'), th = bar.firstElementChild, t = 0, drag = null, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (getComputedStyle(bar).display === 'none') return;
+    var geo = function(){ var H = document.documentElement.scrollHeight, v = innerHeight, track = v - 8; return { max: H - v, track: track, len: Math.max(40, track * v / H) }; };
+    var draw = function(){
+      var g = geo();
+      bar.hidden = g.max <= 0;
+      th.style.height = g.len + 'px';
+      th.style.transform = 'translateY(' + (g.max > 0 ? (g.track - g.len) * Math.min(1, scrollY / g.max) : 0) + 'px)';
+    };
+    var wake = function(){
+      bar.classList.add('on'); clearTimeout(t);
+      t = setTimeout(function(){ if (!drag && !bar.matches(':hover')) bar.classList.remove('on'); }, 1200);
+    };
+    addEventListener('scroll', function(){ draw(); wake(); }, { passive: true });
+    addEventListener('resize', draw);
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(document.body); // page grows (images, work list filter)
+    bar.addEventListener('pointerenter', wake); bar.addEventListener('pointerleave', wake);
+    th.addEventListener('pointerdown', function(e){ drag = { y: e.clientY, s: scrollY }; th.setPointerCapture(e.pointerId); bar.classList.add('drag'); e.preventDefault(); });
+    th.addEventListener('pointermove', function(e){ if (!drag) return; var g = geo(); scrollTo(0, drag.s + (e.clientY - drag.y) * g.max / Math.max(1, g.track - g.len)); });
+    var drop = function(){ if (!drag) return; drag = null; bar.classList.remove('drag'); wake(); };
+    th.addEventListener('pointerup', drop); th.addEventListener('pointercancel', drop);
+    bar.addEventListener('pointerdown', function(e){ // track click: one page towards the click
+      if (e.target !== bar) return;
+      scrollBy({ top: (e.clientY > th.getBoundingClientRect().top ? 1 : -1) * innerHeight * 0.9, behavior: still ? 'auto' : 'smooth' });
+    });
+    draw();
+  })();
 
   // work reels (ref ghuynguyen): pinned stage. The first pinned view grows the entry window (entryShape); after that each next
   // video sweeps up behind a curved edge (ellipse centred on the bottom edge grows past the top corners).

@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAPER SEOUL — 2% 물투명 편의점</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Inter:wght@500&family=Anton&family=Anton+SC&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<!-- Inter only draws the pill / back-to-top arrows; the latin subset lacks U+2192, so ask for the two glyphs -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&text=%E2%86%92%E2%86%91&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+/* Work 상세 (Figma 414:707, 1440 x 6491; the detail template filled with "2% 물투명 편의점"). Tokens, header, menu, pill, closing marquee and footer are the about.html ones (same Figma components);
+   page title, reveal, scrollbar and the solo marquee / dark footer variants are shared by the four sub pages */
+:root{
+  --logo:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170.117 18' fill='white'><path d='M3.53993 1.52979L0 16.4481H3.67751L4.66289 12.2983H12.1815C15.1563 12.2983 18.1384 9.88878 18.8449 6.91405C19.5514 3.93932 17.7108 1.52979 14.7398 1.52979H3.53993ZM13.0553 8.6208H5.53672L6.34361 5.2073H13.866C14.8067 5.2073 15.3905 5.97329 15.1674 6.91405C14.9443 7.85481 13.9998 8.6208 13.0553 8.6208Z'/><path d='M35.1576 1.52979L31.6177 16.4481H35.2989L36.2806 12.2983H43.8029C46.7776 12.2983 49.7598 9.88878 50.4626 6.91405C51.1691 3.93932 49.3322 1.52979 46.3575 1.52979H35.1576ZM44.6767 8.6208H37.1544L37.965 5.2073H45.4836C46.4281 5.2073 47.0082 5.97329 46.7851 6.91405C46.562 7.85481 45.6175 8.6208 44.6767 8.6208Z'/><path d='M68.4337 5.2073L69.3075 1.52979H52.7234L49.1835 16.4481L65.7639 16.4704L66.634 12.7891H53.7311L54.1922 10.8407H63.3506L64.2244 7.15946H55.066L55.5271 5.2073H68.4337Z'/><path d='M85.345 6.04022C85.5458 3.54145 83.4598 1.52979 80.9313 1.52979H70.2892L66.7492 16.4481H70.4267L71.4121 12.2983H76.4915C78.782 12.2983 79.812 14.1575 79.2654 16.4481H82.9466C83.43 14.4029 83.0805 12.5474 82.1286 11.153C83.8725 10.004 85.1814 8.11509 85.345 6.04022ZM72.2859 8.6208L73.0928 5.2073H80.1467C80.9424 5.2073 81.5745 5.71672 81.5783 6.49015C81.5783 7.61683 80.4999 8.6208 79.4179 8.6208H72.2859Z'/><path d='M26.9585 16.4481H30.636L27.7654 1.52979H24.0842L14.1337 16.4481H17.8112L18.5326 15.366H26.7503L26.9585 16.4481ZM20.9867 11.6885L24.9096 5.80968L26.0438 11.6885H20.9867Z'/><path d='M123.265 7.78398L122.689 10.2158C121.83 13.8227 124.061 16.7491 127.668 16.7491H131.029C134.636 16.7491 138.254 13.8227 139.113 10.2158L139.689 7.78398C140.545 4.1734 138.314 1.25073 134.707 1.25073H131.345C127.738 1.25073 124.12 4.1734 123.265 7.78398ZM131.903 13.0678H128.542C126.965 13.0678 125.991 11.7924 126.366 10.2158L126.943 7.78398C127.318 6.20738 128.899 4.92824 130.471 4.92824H133.833C135.409 4.92824 136.384 6.20738 136.008 7.78398L135.432 10.2158C135.06 11.7924 133.48 13.0678 131.903 13.0678Z'/><path d='M104.971 5.31496L105.841 1.63745H93.912C91.3426 1.63745 88.762 3.71976 88.1522 6.2929C87.5424 8.86232 89.1338 10.9446 91.7033 10.9446H99.7536C100.293 10.9446 100.624 11.3834 100.497 11.9226C100.367 12.4617 99.828 12.8968 99.2888 12.8968H87.3602L86.4863 16.578H98.415C100.988 16.578 103.565 14.492 104.175 11.9226C104.785 9.35316 103.197 7.26713 100.624 7.26713H92.5771C92.0379 7.26713 91.7033 6.83207 91.8334 6.2929C91.9598 5.75373 92.5027 5.31496 93.0382 5.31496H104.971Z'/><path d='M123.113 5.31496L123.987 1.63745H107.402L103.859 16.578H120.443L121.317 12.8968H108.41L108.875 10.9446H118.03L118.903 7.26713H109.745L110.21 5.31496H123.113Z'/><path d='M154.381 1.63745L152.373 10.108C152.008 11.6363 150.477 12.8745 148.948 12.8745H146.122C144.594 12.8745 143.646 11.6363 144.01 10.108L146.018 1.63745H142.341L140.329 10.108C139.485 13.6665 141.686 16.5557 145.248 16.5557H148.074C151.637 16.5557 155.206 13.6665 156.05 10.108L158.062 1.63745H154.381Z'/><path d='M160.427 12.8745L163.093 1.63745H159.416L155.876 16.5557H169.247L170.117 12.8745H160.427Z'/></svg>");
+  --bg:#0F0F0F;
+  --ink:#F4F4F2;
+  --rule:rgba(244,244,242,.16);
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); /* grain tile, overlay-blended (strip, footer) */
+  --ease:cubic-bezier(.16,1,.3,1); /* expo-ish out: reveals */
+  --swing:cubic-bezier(.76,0,.24,1); /* in-out: wipes, menu */
+
+  --font:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --kr:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display:"Anton SC";
+  color-scheme:dark;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header (Figma Header / 최종시안, as on final.html) */
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;height:calc(100px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 64px 0;transition:background .4s}
+.top.solid{background:linear-gradient(to bottom,rgba(15,15,15,.96),rgba(15,15,15,0))}
+.top.on-light{background:none}
+.top.on-light .brand,.top.on-light button{filter:invert(1)} /* dark logo + menu over the silver strip above the footer */
+.top a,.top button{min-height:44px;display:inline-flex;align-items:center}
+.top button{font-family:var(--display),var(--font);font-size:16px;line-height:1}
+/* MENU hover (Figma Design System "Button / Menu" 524:1471): the word rolls up out of its line and a copy rises in from below */
+.roll{display:block;height:1em;overflow:hidden}
+.roll span{display:block;text-shadow:0 1.4em currentColor;transition:transform .45s cubic-bezier(.76,0,.24,1)}
+:is(#menuBtn,#menuClose,.menu nav a):is(:hover,:focus-visible) .roll span{transform:translateY(-1.4em)}
+@media (prefers-reduced-motion: reduce){.roll span{transition:none}}
+.brand{display:block;width:132px;height:13.97px;background:var(--logo) 0 0/100% 100% no-repeat}
+/* logo lettering as one masked box: takes currentColor, scales with --h (its height) */
+.lw{--h:18px;display:inline-block;height:var(--h);aspect-ratio:170.116/18;vertical-align:calc(var(--h) * -.08);background:currentColor;
+  -webkit-mask:var(--logo) 0 0/100% 100% no-repeat;mask:var(--logo) 0 0/100% 100% no-repeat}
+
+/* Button / Pill (Figma 419:9302) */
+.pill{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 26px;border:1px solid var(--rule);border-radius:999px;font:400 15px/24px Pretendard,var(--kr);letter-spacing:-.04em;color:#F4F4F2;transition:background .25s,color .25s,border-color .25s}
+.pill:hover{background:var(--ink);color:#0F0F0F;border-color:var(--ink)}
+.pill:active{background:rgba(244,244,242,.72);border-color:rgba(244,244,242,.72);color:#0F0F0F}
+.pill:focus-visible{border-radius:999px}
+.pill span{font-family:Inter,var(--font);font-weight:500}
+.sect{margin:0;font-family:var(--display),var(--font);font-weight:400;font-size:30px;line-height:normal;text-transform:uppercase}
+
+main{padding-top:100px} /* under the fixed 100 header (Figma: Intro at y 100) */
+
+/* Page title (Figma "Page title / 서브페이지" 426:945): Anton 44 / 1.4, -3%, 80 under the header. Rises out of its own line on load */
+.ptitle{margin:0;padding:80px 64px 0;font:400 44px/1.4 Anton,var(--font);letter-spacing:-.03em}
+.ptitle .ln{display:block;overflow:hidden}
+.ptitle .ln>span{display:inline-block}
+@media (prefers-reduced-motion: no-preference){
+  .ptitle .ln>span{animation:pt-rise 1.1s var(--ease) .15s backwards}
+}
+@keyframes pt-rise{from{transform:translateY(105%)}}
+
+/* 388 | 40 | 884 rows (Figma Left / Right) */
+.split{display:grid;grid-template-columns:388fr 884fr;gap:40px;padding:0 64px}
+.split>*{min-width:0}
+
+/* scroll reveal: [data-rv] rises 32px and fades in once it enters the view (JS adds .js-rv to <html> and .in to the element).
+   --rd: stagger delay. wipe = photos (clip opens from the bottom, the image settles from 1.15); rule = lines drawn left to right */
+@media (prefers-reduced-motion: no-preference){
+  .js-rv [data-rv]{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease) var(--rd,0s),transform 1.1s var(--ease) var(--rd,0s)}
+  .js-rv [data-rv].in{opacity:1;transform:none}
+  /* wipe = a page-coloured curtain over the frame that lifts from the bottom up, not a clip-path on the frame itself: Chrome's
+     IntersectionObserver measures a target through its own clip-path (inset(100% 0 0 0) = a 0-high box on the frame's top edge),
+     so a frame jumped past with its top above the view never reported and stayed blank */
+  .js-rv [data-rv=wipe]{opacity:1;transform:none}
+  .js-rv [data-rv=wipe]::after{content:"";position:absolute;inset:0;background:var(--bg);transform-origin:50% 0;transition:transform 1.2s var(--swing) var(--rd,0s)}
+  .js-rv [data-rv=wipe].in::after{transform:scaleY(0)}
+  .js-rv [data-rv=wipe] img{transform:scale(1.15);transition:transform 1.8s var(--ease) var(--rd,0s)}
+  .js-rv [data-rv=wipe].in img{transform:none}
+  .js-rv [data-rv=rule]{opacity:1;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--swing) var(--rd,0s)}
+  .js-rv [data-rv=rule].in{transform:none}
+}
+
+/* custom scrollbar (Figma Scrollbar 534:1527): desktop + fine pointer only; touch and phones keep the native bar.
+   12 track, no fill; thumb 4px ink 28%, right 3 / ends 4; hover or drag 6px 60%; fades out 1.2s after the scroll stops */
+.sbar{display:none}
+@media (pointer:fine) and (min-width:761px){
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  .sbar{display:block;position:fixed;top:0;right:0;bottom:0;width:12px;z-index:50}
+  .sbar i{position:absolute;right:3px;top:4px;width:4px;height:40px;border-radius:999px;background:rgba(244,244,242,.28);opacity:0;transition:opacity .4s,width .2s,background .2s;touch-action:none}
+  .sbar.on i{opacity:1;transition:opacity .15s,width .2s,background .2s}
+  .sbar:hover i,.sbar.drag i{width:6px;background:rgba(244,244,242,.6)}
+}
+
+/* closing marquee, sub-page version (Figma "Section - Closing" 485:1315: the closing CTA is hidden, the bands stay): a 380 section,
+   black, then the About silver ramp over its bottom 268 (same stops, as a share of the ramp), grain strip from 230, bands 40 lower than on About */
+.marquee{--cut:162px;position:relative;z-index:4;height:380px;overflow:hidden;pointer-events:none;
+  background:linear-gradient(to top,#CBD0D6 0,#D3D8DD 4.47%,#E0E3E7 12.68%,#E7EAED 20.15%,#E9ECEF 27.61%,rgb(227,230,233) 34.85%,rgb(210,213,216) 42.09%,rgb(186,188,191) 49.33%,rgb(156,158,160) 56.57%,rgb(124,126,127) 63.81%,rgb(92,93,94) 71.05%,rgb(62,63,63) 78.29%,rgb(38,38,38) 85.52%,rgb(21,21,21) 92.76%,#0F0F0F 100%) 0 100%/100% 268px no-repeat var(--bg)}
+.marquee::before{content:"";position:absolute;left:0;right:0;top:230px;bottom:0;mix-blend-mode:overlay;opacity:.64;background:var(--noise)} /* footer grain on the strip (under the bands: earlier in paint order) */
+.band{position:absolute;left:-300px;right:-300px;overflow:hidden;padding:22px 0}
+/* 최종시안 (client: bands in steel too): dark band gunmetal, light band ("blue", class kept) the statement steel with dark type */
+.band.dark{top:170px;background:linear-gradient(90deg,#1A1C1F,#3B3F45 22%,#202226 48%,#484D54 74%,#1A1C1F);transform:rotate(-4deg)} /* Figma 593:3546: band centres cross mid-screen at 216 (dark) / 237 (blue) */
+.band.blue{top:191px;background:#CDD2D8;transform:rotate(4deg)}
+.band.blue::before{content:"";position:absolute;top:0;bottom:0;left:-2880px;width:calc(100% + 2880px);background:repeating-linear-gradient(90deg,#E9ECEF 0,#B9BFC6 202px,#F7F8FA 403px,#8E949C 605px,#CDD2D8 806px,#F2F4F6 1008px,#9AA0A8 1210px,#DADEE3 1440px,#9AA0A8 1670px,#F2F4F6 1872px,#CDD2D8 2074px,#8E949C 2275px,#F7F8FA 2477px,#B9BFC6 2678px,#E9ECEF 2880px);animation:flow 28.8s linear infinite}
+.band .track{position:relative}
+.band.blue .track p{color:#0F0F0F;display:flex;align-items:center;gap:14px}
+.band.blue .track b{font-weight:800;font-size:35px;letter-spacing:-.04em}
+.band .lw{--h:32px}
+@keyframes flow{to{transform:translateX(2880px)}}
+.track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.band.blue .track{animation-direction:reverse;animation-duration:30s}
+.track p{margin:0;padding-right:40px;font-family:Pretendard,var(--kr);font-weight:600;font-size:40px;letter-spacing:-.04em;color:#fff;white-space:pre}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.track,.band.blue::before{animation:none}}
+
+/* footer: about.html footer (Figma Footer / 최종시안 423:1497, silver ramp + grain) */
+.hi{--dash:rgba(244,244,242,.3);position:relative;z-index:3;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);color:#F4F4F2;font-family:Pretendard,var(--kr);
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 464' preserveAspectRatio='none'><defs><radialGradient id='s'><stop offset='0' stop-color='%23C9CED4'/><stop offset='1' stop-color='%23C9CED4' stop-opacity='0'/></radialGradient></defs><ellipse cx='1250' cy='300' rx='380' ry='70' transform='rotate(-35 1250 300)' fill='url(%23s)' opacity='.1'/><ellipse cx='280' cy='434' rx='520' ry='80' transform='rotate(8 280 434)' fill='url(%23s)' opacity='.14'/><ellipse cx='1080' cy='374' rx='640' ry='110' transform='rotate(-12 1080 374)' fill='url(%23s)' opacity='.22'/></svg>") 0 0/100% 100% no-repeat,
+    linear-gradient(#CBD0D6 0,#B4BAC1 5.9%,#636870 24.6%,#494D53 31.8%,#36393F 38.2%,#282A2E 44.6%,#1C1E21 51.8%,#131516 59.9%,#0E0E0F 70.1%,#0B0B0C 85.8%,#0A0A0B 93.4%) #0A0A0B} /* ramp in % of the footer as in Figma (471 desktop: 28 / 116 / ... / 440px), so the taller tablet / phone footers stretch it alike */
+.hi::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.64;background:var(--noise)}
+/* dark variant (Work / Work 상세, Figma footer fill #0F0F0F, no marquee above): flat black, no grain, wordmark ink 10% to clear */
+.hi.dk{background:var(--bg)}
+.hi.dk::before{display:none}
+.hi.dk .hi-word span{background-image:linear-gradient(#F4F4F2 10%,rgba(244,244,242,0))}
+.hi-grid{position:relative;display:grid;grid-template-columns:388fr 40fr 422fr 40fr 422fr;row-gap:64px;padding:104px 64px 32px;background:linear-gradient(var(--dash),var(--dash)) 50% 100%/calc(100% - 128px) 1px no-repeat}
+.hi-grid::before,.hi-grid::after{content:"";position:absolute;top:0;bottom:0;width:1px;pointer-events:none;background:rgba(244,244,242,.1)}
+.hi-grid::before{left:calc(64px + (100% - 128px) * 408 / 1312)}
+.hi-grid::after{left:calc(64px + (100% - 128px) * 870 / 1312)}
+.hi-cta{grid-area:1/1}
+.hi-nav{grid-area:1/3;padding-top:38px}
+.hi-social{grid-area:1/5;padding-top:38px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:flex-start}
+.hi-social>div{align-self:stretch;display:flex;flex-direction:column}
+.hi-social .hi-copy{margin-top:auto;padding-top:20px}
+.clip{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.hi-mark.clip{display:block;width:20px;height:20px;margin-bottom:10px;stroke-width:.8}
+.hi-title{margin:0 0 40px;font:400 30px/30px var(--display),var(--font);text-transform:uppercase}
+.hi-mail{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:400 16px/24px Pretendard,var(--kr);letter-spacing:-.02em}
+.hi-mail>a:first-child{color:rgba(244,244,242,.72)}
+.hi-box{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--rule);border-radius:50%;font:500 15px/24px Inter,var(--font);transition:background .25s,color .25s,border-color .25s}
+.hi-top:hover .hi-box{background:var(--ink);color:#0F0F0F;border-color:var(--ink)}
+.hi-top:active .hi-box{background:rgba(244,244,242,.72);border-color:rgba(244,244,242,.72);color:#0F0F0F}
+.hi-top:focus-visible{outline:none}
+.hi-top:focus-visible .hi-box{outline:2px solid var(--ink);outline-offset:4px}
+.hi-lbl{margin:0;font:500 11px/14px Pretendard,var(--kr);letter-spacing:.1em;color:rgba(244,244,242,.56)}
+.hi ul{list-style:none;margin:20px 0 0;padding:0;font:500 16px/23px Pretendard,var(--kr);letter-spacing:-.02em}
+.hi-nav ul{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:20px}
+.hi ul a:hover{text-decoration:underline;text-underline-offset:3px}
+.hi-top{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.hi-word{position:relative;margin:0;padding:64px 64px 48px;container-type:inline-size}
+.hi-word span{display:block;font:800 calc(100cqw * 74.8 / 1312)/1 Archivo,var(--font);font-stretch:125%;letter-spacing:-.01em;white-space:nowrap;text-align:center;color:transparent;background:linear-gradient(rgba(255,255,255,.96) 14.919%,rgba(185,191,198,.3) 76.027%);-webkit-background-clip:text;background-clip:text}
+
+/* menu (Figma 120:1863), as on final.html */
+.contacts{display:flex;flex-wrap:wrap;gap:0 40px}
+.contacts a{min-height:44px;display:inline-flex;align-items:center;gap:4px;line-height:22px;border-bottom:1px solid transparent;transition:border-color .2s}
+.contacts a:hover{border-color:currentColor}
+.contacts svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+dialog.menu{margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:env(safe-area-inset-top,0px) 0 0;background:#000;color:#fff}
+dialog.menu[open]{display:flex;flex-direction:column}
+dialog.menu::backdrop{background:#000}
+.menu .bar{display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 64px;flex:none}
+.menu .bar button{min-height:44px;font-family:var(--display),var(--font);font-size:16px;line-height:1}
+.menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 64px}
+.menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:var(--display),var(--font);font-size:clamp(40px,min(7.64vw,calc((100vh - 240px) / 5)),110px);line-height:1;color:#737373;transition:color .2s}
+.menu nav .no{font-size:24px;line-height:1;color:#9E9E9E}
+.menu nav a:hover,.menu nav a:focus-visible,.menu nav a[aria-current]{color:#fff} /* "true" here: a project of the Work section, not the Work page itself */
+.menu .contacts{flex:none;padding:0 64px 52px;font:400 16px/22px Pretendard,var(--kr);color:#fff}
+.menu .contacts a{min-height:28px}
+@media (prefers-reduced-motion: no-preference){
+  dialog.menu[open],dialog.menu[open]::backdrop{animation:mn-drop .7s cubic-bezier(.76,0,.24,1) backwards}
+  .menu[open] nav a{animation:mn-rise .8s cubic-bezier(.16,1,.3,1) .35s backwards}
+  .menu[open] nav a:nth-child(2){animation-delay:.42s}
+  .menu[open] nav a:nth-child(3){animation-delay:.49s}
+  .menu[open] nav a:nth-child(4){animation-delay:.56s}
+  .menu[open] nav a:nth-child(5){animation-delay:.63s}
+  .menu[open] .contacts{animation:mn-fade .5s ease .7s backwards}
+  dialog.menu.out,dialog.menu.out::backdrop{animation:mn-lift .6s cubic-bezier(.76,0,.24,1) .2s both}
+  .menu.out nav a{animation:mn-exit .45s cubic-bezier(.7,0,.84,0) both}
+  .menu.out nav a:nth-child(2){animation-delay:.04s}
+  .menu.out nav a:nth-child(3){animation-delay:.08s}
+  .menu.out nav a:nth-child(4){animation-delay:.12s}
+  .menu.out nav a:nth-child(5){animation-delay:.16s}
+  .menu.out .contacts{animation:mn-fade .3s ease reverse both}
+}
+@keyframes mn-lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes mn-exit{from{transform:none;clip-path:inset(0)}to{transform:translateY(-100%);clip-path:inset(100% 0 0 0)}}
+@keyframes mn-drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes mn-rise{from{transform:translateY(100%);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0)}}
+@keyframes mn-fade{from{opacity:0}to{opacity:1}}
+
+/* tablet shell (Figma · Tablet 768: Header 80 / 32, dark Footer 594:6573; closing marquee as Contact 594:6928) */
+@media (min-width:761px) and (max-width:1080px){
+  .top{height:calc(80px + env(safe-area-inset-top,0px));padding-left:32px;padding-right:32px}
+  main{padding-top:80px}
+  .menu .bar{height:80px}
+  .menu .bar,.menu nav,.menu .contacts{padding-left:32px;padding-right:32px}
+  /* closing 240: ramp over the bottom 220, grain from 117, bands at the 24/40 scale crossing mid-screen at 125 / 139 */
+  .marquee{height:240px;background-size:100% 220px}
+  .marquee::before{top:117px}
+  .band{padding:13.2px 0}
+  .band.dark{top:98px}.band.blue{top:111px}
+  .track p{font-size:24px;padding-right:24px}
+  .band .lw{--h:19.2px}
+  .band.blue .track p{gap:8.4px}.band.blue .track b{font-size:21px}
+  /* footer: START YOUR PROJECT + mail row across, 56 under it NAVIGATION | SOCIAL + BACK TO TOP (332 / 40 / 332), rule, wordmark */
+  .hi-grid{grid-template-columns:1fr 1fr;column-gap:40px;row-gap:56px;padding:96px 32px 32px;background-size:calc(100% - 64px) 1px}
+  .hi-grid::before,.hi-grid::after{display:none}
+  .hi-cta{grid-area:1/1/2/3}
+  .hi-nav{grid-area:2/1;padding-top:0}
+  .hi-social{grid-area:2/2;padding-top:0;margin-bottom:0;gap:24px}
+  .hi-top{flex:none}
+  .hi-word{padding:48px 32px 40px}
+}
+
+/* ==== page sections (Work 상세) ==== */
+/* no page title here: the project name is the page's h1 (Figma 414:707 has no "Page title") */
+
+/* main visual (Figma 414:707, 1312 x 820, radius 8, 64 sides). Once its photo is decoded (JS .go) the frame opens from a smaller rounded inset
+   while the photo settles from 1.12; till then it waits as that inset, photo hidden. [data-px] frames (this one and the gallery) drift:
+   the photo is taller than its frame (8% over each edge here, 4% in the gallery) and the script moves it through that slack */
+.wd-vis{position:relative;margin:0 64px;aspect-ratio:1312/820;border-radius:8px;overflow:hidden;background:#1A1A1A}
+.wd-vis img,.wd-gal img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion: no-preference){
+  .wd-vis img{top:-8%;height:116%}
+  .wd-gal img{top:-4%;height:108%}
+  .wd-vis.js:not(.go){clip-path:inset(8% 6% round 8px)}
+  .wd-vis.js:not(.go) img{opacity:0}
+  .wd-vis.go{animation:wd-open 1.4s var(--swing)}
+  .wd-vis.go img{animation:wd-settle 2s var(--ease)}
+}
+@keyframes wd-open{from{clip-path:inset(8% 6% round 8px)}to{clip-path:inset(0 round 8px)}}
+@keyframes wd-settle{from{opacity:0;scale:1.12}}
+
+/* title row (Figma 414:707, 64 under the visual): meta (clip 16 + category · year), project name, subtitle (gap 12); share on the right, bottom-aligned.
+   The three lines rise out of their own lines one after another, then the share button pops in: on entering the view (data-rv),
+   and never before the visual has started (.wd-vis.go ~), so on load they follow it */
+.wd-title{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:64px 64px 0}
+.wd-head{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wd-head>*{margin:0}
+.wd-head .ln{display:block;overflow:hidden}
+.wd-head .ln>span{display:inline-flex;align-items:center;gap:6px}
+.wd-meta{font:400 14px/20px Pretendard,var(--kr);color:rgba(244,244,242,.6)}
+.wd-head h1{font:700 56px/1.2 Pretendard,var(--kr);letter-spacing:-.03em;color:#F4F4F2;word-break:keep-all}
+.wd-sub{font:600 22px/1.4 Pretendard,var(--kr);letter-spacing:-.01em;color:rgba(244,244,242,.6)}
+@media (prefers-reduced-motion: no-preference){
+  .js-rv .wd-title[data-rv]{opacity:1;transform:none}
+  .js-rv .wd-title .ln>span{transform:translateY(105%);transition:transform 1.1s var(--ease) var(--rd,0s)}
+  .js-rv .wd-title .wd-act{opacity:0;transform:scale(.6);transition:opacity .6s var(--ease) var(--rd,0s),transform .9s var(--ease) var(--rd,0s)}
+  .wd-vis.go~.wd-title.in .ln>span,.wd-vis.go~.wd-title.in .wd-act{opacity:1;transform:none}
+}
+
+/* Button / Share (Figma 525:1528): the Button / Circle states of the footer .hi-box (hover ink fill, pressed ink 72%) with icon/share 18.
+   Click copies the page address; for 2s the icon turns into a drawn check and a tip rises above the button (the same words go to the status line) */
+.wd-act{position:relative;flex:none}
+.wd-share{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--rule);border-radius:50%;transition:background .25s,color .25s,border-color .25s}
+.wd-share:hover{background:var(--ink);color:#0F0F0F;border-color:var(--ink)}
+.wd-share:active{background:rgba(244,244,242,.72);border-color:rgba(244,244,242,.72);color:#0F0F0F}
+.wd-share:focus-visible{border-radius:50%} /* the shared button ring is 3px-cornered */
+.wd-share svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.375;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,transform .4s var(--ease)}
+.wd-share .i-ok{opacity:0;stroke-dasharray:1;stroke-dashoffset:1;transition:opacity .2s,stroke-dashoffset .5s var(--ease) .1s} /* path has pathLength=1 */
+.wd-act.done .i-sh{opacity:0;transform:scale(.6)}
+.wd-act.done .i-ok{opacity:1;stroke-dashoffset:0}
+.wd-tip{position:absolute;right:0;bottom:calc(100% + 12px);padding:8px 14px;border-radius:999px;background:var(--ink);color:#0F0F0F;font:500 13px/18px Pretendard,var(--kr);letter-spacing:-.02em;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .4s var(--ease)}
+.wd-act.on .wd-tip{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .wd-share,.wd-share svg,.wd-tip{transition:none}
+}
+
+/* info (Figma 414:707, 48 below): DATE / VENUE / CLIENT between two rules, three equal columns. The rules draw left to right, the cells rise one by one */
+.wd-info{padding:48px 64px 0}
+.wd-info>i{display:block;height:1px;background:var(--rule)}
+.wd-info dl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:0;padding:28px 0}
+.wd-info dl>div{min-width:0}
+.wd-info dt{font:500 11px/14px Pretendard,var(--kr);letter-spacing:.12em;color:rgba(244,244,242,.5)}
+.wd-info dd{margin:10px 0 0;font:400 20px/28px Pretendard,var(--kr);letter-spacing:-.02em}
+
+/* overview (Figma 414:707, 100 below): OVERVIEW | copy, and 32 under it the Work detail / Service tag pills (418:925).
+   The copy rises; the tags pop in one by one (scale .9 + fade, 50ms apart) */
+.wd-over{padding-top:100px}
+.wd-copy{display:flex;flex-direction:column;gap:32px}
+.wd-copy p{margin:0;font:400 22px/1.7 Pretendard,var(--kr);letter-spacing:-.02em;color:rgba(244,244,242,.8);word-break:keep-all}
+.wd-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.wd-tags li{padding:8px 16px;border:1px solid rgba(244,244,242,.24);border-radius:999px;font:500 13px/16px Inter,var(--font);letter-spacing:.02em;color:rgba(244,244,242,.8)}
+@media (prefers-reduced-motion: no-preference){
+  .js-rv .wd-tags[data-rv]{opacity:1;transform:none}
+  .js-rv .wd-tags li{opacity:0;transform:scale(.9);transition:opacity .5s var(--ease) var(--rd,0s),transform .7s var(--ease) var(--rd,0s)}
+  .js-rv .wd-tags.in li{opacity:1;transform:none}
+}
+
+/* gallery (Figma 414:707, 120 below, rows 20 apart): full 1312 x 738 rows and 2-up 646 x 364 rows, alternating.
+   Each photo wipes in from the bottom (data-rv=wipe; the second of a pair .12s later) and drifts a little inside its frame */
+.wd-gal{display:flex;flex-direction:column;gap:20px;padding:120px 64px 0}
+.wd-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.wd-gal .ph{position:relative;aspect-ratio:1312/738;border-radius:8px;overflow:hidden;background:#1A1A1A}
+.wd-two .ph{aspect-ratio:646/364}
+/* text block after the first 2-up row (Figma 637:5831 / 637:5844 / 637:5857): 100 / 56 / 40 above and below, heading 388 | copy; stacked from tablet down */
+.wd-txt{display:grid;grid-template-columns:388px minmax(0,1fr);gap:40px;padding:100px 0}
+.wd-txt h2{margin:0;font:400 30px/normal Anton,var(--display),var(--font);text-transform:uppercase}
+.wd-txt p{margin:0;font:400 22px/1.7 Pretendard,var(--kr);letter-spacing:-.02em;color:rgba(244,244,242,.8);word-break:keep-all}
+@media (max-width:1080px){.wd-txt{grid-template-columns:1fr;gap:24px;padding:56px 0}.wd-txt p{font-size:18px}}
+
+/* back to the list (Figma 414:707): ALL WORK pill on the right, 40 above / 100 below */
+.wd-more{display:flex;justify-content:flex-end;margin:0;padding:40px 64px 100px}
+
+/* tablet (Figma 594:6516): 32 sides; visual 704 x 440; title 48 under it (name 40, subtitle 18); info 40 under that (values 18);
+   80 above OVERVIEW, the copy (18) 24 under it; gallery 64 above; ALL WORK 40 / 80 */
+@media (min-width:761px) and (max-width:1080px){
+  .wd-vis{margin:0 32px}
+  .wd-title{padding:48px 32px 0}
+  .wd-head h1{font-size:40px}
+  .wd-sub{font-size:18px;line-height:normal}
+  .wd-info{padding:40px 32px 0}
+  .wd-info dd{font-size:18px;line-height:normal}
+  .split.wd-over{grid-template-columns:1fr;gap:24px;padding:80px 32px 0}
+  .wd-copy p{font-size:18px}
+  .wd-gal{padding:64px 32px 0}
+  .wd-more{padding:40px 32px 80px}
+}
+
+@media (max-width:760px){
+  .top{height:calc(64px + env(safe-area-inset-top,0px));padding-left:5vw;padding-right:5vw} /* Figma Header · Mobile: 64 */
+  main{padding-top:64px}
+  .ptitle{padding:56px 5vw 0;font-size:36px}
+  .split{grid-template-columns:1fr;gap:24px;padding:0 5vw}
+  /* closing 200 (as Contact 594:7029): ramp over the bottom 177, grain from 101, bands at the 20/40 scale crossing mid-screen at 108 / 119 */
+  .marquee{height:200px;background-size:100% 177px}
+  .marquee::before{top:101px}
+  .band{padding:11px 0}
+  .band.dark{top:85px}.band.blue{top:96px}
+  .track p{font-size:20px;padding-right:20px}
+  .band .lw{--h:16px}
+  .band.blue .track p{gap:7px}.band.blue .track b{font-size:17.5px}
+  .menu .bar{height:64px}
+  .menu .bar,.menu nav,.menu .contacts{padding-left:5vw;padding-right:5vw}
+  /* footer (Figma 594:6672): one column; CTA 48 over NAVIGATION, 40 over SOCIAL | BACK TO TOP; links keep the 23 rhythm */
+  .hi-grid{grid-template-columns:1fr;row-gap:40px;padding:80px 5vw 32px;background-size:calc(100% - 10vw) 1px}
+  .hi-grid::before,.hi-grid::after{display:none}
+  .hi-cta,.hi-nav,.hi-social{grid-area:auto/1}
+  .hi-cta{margin-bottom:8px}
+  .hi-nav,.hi-social{padding-top:0;margin-bottom:0}
+  .hi-social{gap:24px}
+  .hi-top{flex:none}
+  .hi ul a{display:inline-block;padding:10px 0;margin:-10px 0} /* 43 tall touch target over the 23 row */
+  .hi-word{padding:32px 5vw 28px}
+  .wd-vis{margin:0 5vw}
+  /* phone (Figma 594:6615): title 32 under the visual (name 28, subtitle 16), values 16, OVERVIEW 24 at 64, copy 16,
+     gallery 48 above with 12 gaps, ALL WORK 40 / 80 */
+  .wd-title{gap:16px;padding:32px 5vw 0}
+  .wd-head h1{font-size:28px}
+  .wd-sub{font-size:16px;line-height:normal}
+  .wd-info{padding:32px 5vw 0}
+  .wd-info dl{grid-template-columns:1fr;gap:20px;padding:24px 0}
+  .wd-info dd{font-size:16px;line-height:normal}
+  .wd-over{padding-top:64px} /* the shell's phone .split padding comes after the desktop .wd-over, so set the top again */
+  .wd-over .sect{font-size:24px}
+  .wd-copy p{font-size:16px}
+  .wd-gal{gap:12px;padding:48px 5vw 0}
+  .wd-two{grid-template-columns:1fr;gap:12px}
+  .wd-txt{padding:40px 0}
+  .wd-txt h2{font-size:24px}
+  .wd-txt p{font-size:16px}
+  .wd-more{padding:40px 5vw 80px}
+}
+@media (prefers-reduced-motion: reduce){
+  .pill,.top{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-clip" viewBox="0 0 16 16"><path d="M7.38835 11.9212L3.33235 7.86523C2.82229 7.34838 2.53736 6.65077 2.53973 5.92462C2.5421 5.19847 2.83158 4.50273 3.345 3.98922C3.85843 3.4757 4.55412 3.1861 5.28027 3.18361C6.00642 3.18111 6.70408 3.46593 7.22102 3.9759L12.937 9.6919C13.277 10.0365 13.4669 10.5016 13.4653 10.9857C13.4637 11.4698 13.2707 11.9336 12.9284 12.2759C12.586 12.6182 12.1222 12.8112 11.6381 12.8129C11.154 12.8145 10.6889 12.6246 10.3444 12.2846L5.30235 7.24257C5.13239 7.07022 5.03749 6.83765 5.03836 6.5956C5.03924 6.35355 5.13581 6.12167 5.30701 5.95056C5.47821 5.77945 5.71014 5.68299 5.95219 5.68225C6.19424 5.6815 6.42676 5.77652 6.59902 5.94657L9.16568 8.51323"/></symbol><symbol id="i-insta" viewBox="0 0 16 16"><path d="M5.66683 2.33301H10.3335C12.1744 2.33301 13.6668 3.82539 13.6668 5.66634V10.333C13.6668 12.174 12.1744 13.6663 10.3335 13.6663H5.66683C3.82588 13.6663 2.3335 12.174 2.3335 10.333V5.66634C2.3335 3.82539 3.82588 2.33301 5.66683 2.33301Z"/><path d="M10.6668 7.99967C10.6668 9.47243 9.47292 10.6663 8.00016 10.6663C6.5274 10.6663 5.3335 9.47243 5.3335 7.99967C5.3335 6.52692 6.5274 5.33301 8.00016 5.33301C9.47292 5.33301 10.6668 6.52692 10.6668 7.99967Z"/><circle cx="11.5" cy="4.5" r=".6" fill="currentColor" stroke="none"/></symbol></svg>
+
+<header class="top">
+  <a href="final.html" aria-label="PAPER SEOUL, 홈으로"><span class="brand" role="img" aria-label="PAPER SEOUL"></span></a>
+  <button type="button" id="menuBtn" aria-haspopup="dialog"><span class="roll"><span>menu</span></span></button>
+</header>
+
+<main>
+  <div class="wd-vis" data-px><img src="assets/work-detail/main.jpg" alt="2% 물투명 편의점 팝업스토어 전경" fetchpriority="high"></div>
+
+  <div class="wd-title" data-rv>
+    <div class="wd-head">
+      <p class="wd-meta"><span class="ln" style="--rd:.25s"><span><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>POP-UP · 2025</span></span></p>
+      <h1><span class="ln" style="--rd:.35s"><span>2% 물투명 편의점</span></span></h1>
+      <p class="wd-sub"><span class="ln" style="--rd:.45s"><span>2% POP-UP STORE</span></span></p>
+    </div>
+    <div class="wd-act" style="--rd:.6s">
+      <button type="button" class="wd-share" aria-label="링크 복사">
+        <svg class="i-sh" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M15.75 3.75C15.75 4.99264 14.7426 6 13.5 6C12.2574 6 11.25 4.99264 11.25 3.75C11.25 2.50736 12.2574 1.5 13.5 1.5C14.7426 1.5 15.75 2.50736 15.75 3.75Z"/><path d="M6.75 9C6.75 10.2426 5.74264 11.25 4.5 11.25C3.25736 11.25 2.25 10.2426 2.25 9C2.25 7.75736 3.25736 6.75 4.5 6.75C5.74264 6.75 6.75 7.75736 6.75 9Z"/><path d="M15.75 14.25C15.75 15.4926 14.7426 16.5 13.5 16.5C12.2574 16.5 11.25 15.4926 11.25 14.25C11.25 13.0074 12.2574 12 13.5 12C14.7426 12 15.75 13.0074 15.75 14.25Z"/><path d="M6.45 10.125L11.55 13.125M11.55 4.875L6.45 7.875"/></svg>
+        <svg class="i-ok" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path pathLength="1" d="M3.75 9.375L7.125 12.75L14.25 5.25"/></svg>
+      </button>
+      <span class="wd-tip" aria-hidden="true">링크가 복사되었습니다</span>
+      <span class="sr-only" role="status"></span>
+    </div>
+  </div>
+
+  <div class="wd-info">
+    <i data-rv="rule"></i>
+    <dl>
+      <div data-rv style="--rd:.1s"><dt>DATE</dt><dd>2025. 10. 29 - 11. 02</dd></div>
+      <div data-rv style="--rd:.18s"><dt>VENUE</dt><dd>롯데월드 (위니비니 광장)</dd></div>
+      <div data-rv style="--rd:.26s"><dt>CLIENT</dt><dd>스튜디오 좋</dd></div>
+    </dl>
+    <i data-rv="rule" style="--rd:.15s"></i>
+  </div>
+
+  <section class="split wd-over" aria-labelledby="wdOverview">
+    <h2 class="sect" id="wdOverview" data-rv>Overview</h2>
+    <div class="wd-copy">
+      <p data-rv style="--rd:.08s">2% 리뉴얼 런칭 캠페인의 일환으로 진행된 롯데월드 팝업스토어는 브랜드 아이덴티티와 제품 특성을 공간으로 전달하기 위해 기획된 브랜드 체험 프로젝트입니다. 공간 연출과 디스플레이, 그래픽 요소를 설계하고, 방문객 참여를 유도하는 콘텐츠와 현장 운영을 통해 몰입도 높은 브랜드 경험을 구현했습니다.</p>
+      <ul class="wd-tags" data-rv aria-label="서비스">
+        <li style="--rd:.2s">TOTAL PLANNING</li><li style="--rd:.25s">OPERATING</li><li style="--rd:.3s">DESIGN IDENTITY</li><li style="--rd:.35s">SPACE DESIGN</li><li style="--rd:.4s">GRAPHIC DESIGN</li><li style="--rd:.45s">INSTALLATION</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wd-gal" aria-label="현장 사진">
+    <div class="ph" data-rv="wipe" data-px><img src="assets/work-detail/01.jpg" alt="2% 물투명 편의점 현장 사진 1" loading="lazy"></div>
+    <div class="wd-two">
+      <div class="ph" data-rv="wipe" data-px><img src="assets/work-detail/02.jpg" alt="2% 물투명 편의점 현장 사진 2" loading="lazy"></div>
+      <div class="ph" data-rv="wipe" data-px style="--rd:.12s"><img src="assets/work-detail/03.jpg" alt="2% 물투명 편의점 현장 사진 3" loading="lazy"></div>
+    </div>
+    <div class="wd-txt" data-rv>
+      <h2>Space Concept</h2>
+      <p>물처럼 투명한 편의점이라는 콘셉트로, 제품의 맑고 가벼운 이미지를 공간 전체의 소재와 조명으로 풀어냈습니다. 투명 아크릴과 유광 메탈을 겹겹이 세워 진열대와 동선을 만들고, 빛이 통과하며 생기는 반사와 굴절이 곧 브랜드의 얼굴이 되도록 설계했습니다.</p>
+    </div>
+    <div class="ph" data-rv="wipe" data-px><img src="assets/work-detail/04.jpg" alt="2% 물투명 편의점 현장 사진 4" loading="lazy"></div>
+    <div class="wd-two">
+      <div class="ph" data-rv="wipe" data-px><img src="assets/work-detail/05.jpg" alt="2% 물투명 편의점 현장 사진 5" loading="lazy"></div>
+      <div class="ph" data-rv="wipe" data-px style="--rd:.12s"><img src="assets/work-detail/06.jpg" alt="2% 물투명 편의점 현장 사진 6" loading="lazy"></div>
+    </div>
+    <div class="ph" data-rv="wipe" data-px><img src="assets/work-detail/07.jpg" alt="2% 물투명 편의점 현장 사진 7" loading="lazy"></div>
+    <div class="wd-two">
+      <div class="ph" data-rv="wipe" data-px><img src="assets/work-detail/08.jpg" alt="2% 물투명 편의점 현장 사진 8" loading="lazy"></div>
+      <div class="ph" data-rv="wipe" data-px style="--rd:.12s"><img src="assets/work-detail/09.jpg" alt="2% 물투명 편의점 현장 사진 9" loading="lazy"></div>
+    </div>
+    <div class="ph" data-rv="wipe" data-px><img src="assets/work-detail/10.jpg" alt="2% 물투명 편의점 현장 사진 10" loading="lazy"></div>
+  </section>
+
+  <p class="wd-more"><a class="pill" href="work.html" data-rv>ALL WORK <span aria-hidden="true">→</span></a></p>
+
+  <footer class="hi dk" id="contact">
+    <div class="hi-grid">
+      <div class="hi-cta">
+        <svg class="clip hi-mark" aria-hidden="true"><use href="#i-clip"/></svg>
+        <h2 class="hi-title">Start your project</h2>
+        <p class="hi-mail"><a href="mailto:work@paperseoul.kr">work@paperseoul.kr</a><a class="pill" href="mailto:work@paperseoul.kr">CONTACT US <span aria-hidden="true">→</span></a></p>
+      </div>
+      <nav class="hi-nav" aria-labelledby="hiNav">
+        <p class="hi-lbl" id="hiNav">NAVIGATION</p>
+        <ul>
+          <li><a href="final.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="work.html" aria-current="true">Work</a></li>
+          <li><a href="people.html">People</a></li><li><a href="contact.html">Contact</a></li><li><a href="recruit.html">Recruit</a></li>
+        </ul>
+      </nav>
+      <div class="hi-social">
+        <div>
+          <p class="hi-lbl" id="hiSocial">SOCIAL</p>
+          <ul aria-labelledby="hiSocial"><li><a href="https://www.instagram.com/paperseoul.kr/" target="_blank" rel="noopener">Instagram</a></li></ul>
+          <p class="hi-copy hi-lbl">© 2026 PAPERSEOUL. ALL RIGHTS RESERVED.</p>
+        </div>
+        <a class="hi-top" href="#"><span class="hi-lbl">BACK TO TOP</span><span class="hi-box" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+    <p class="hi-word"><span>YOUR CREATIVE BASED ON</span></p>
+  </footer>
+</main>
+
+<dialog class="menu" id="menu" aria-label="메뉴">
+  <div class="bar"><a class="brand" href="final.html" aria-label="PAPER SEOUL 홈"></a><button type="button" id="menuClose" autofocus><span class="roll"><span>CLOSE</span></span></button></div>
+  <nav>
+    <a href="about.html"><span class="no">01</span><span class="roll"><span>ABOUT</span></span></a>
+    <a href="work.html" aria-current="true"><span class="no">02</span><span class="roll"><span>WORK</span></span></a>
+    <a href="people.html"><span class="no">03</span><span class="roll"><span>PEOPLE</span></span></a>
+    <a href="contact.html"><span class="no">04</span><span class="roll"><span>CONTACT</span></span></a>
+    <a href="recruit.html"><span class="no">05</span><span class="roll"><span>RECRUIT</span></span></a>
+  </nav>
+  <div class="contacts">
+    <a href="mailto:work@paperseoul.kr"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>work@paperseoul.kr</a>
+    <a href="https://www.instagram.com/paperseoul.kr/" target="_blank" rel="noopener"><svg class="clip" aria-hidden="true"><use href="#i-insta"/></svg>@paperseoul.kr</a>
+  </div>
+</dialog>
+
+<div class="sbar" aria-hidden="true"><i></i></div>
+
+<script>
+(function(){
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // menu (as on about.html)
+  var d = document.getElementById('menu'), top = document.querySelector('.top');
+  document.getElementById('menuBtn').addEventListener('click', function(){ d.showModal ? d.showModal() : d.setAttribute('open', ''); });
+  var shut = function(){
+    if (!d.hasAttribute('open') || d.classList.contains('out')) return;
+    var end = function(){ d.classList.remove('out'); d.close ? d.close() : d.removeAttribute('open'); };
+    if (still) return end();
+    d.classList.add('out'); setTimeout(end, 800);
+  };
+  document.getElementById('menuClose').addEventListener('click', shut);
+  d.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', shut); });
+  d.addEventListener('keydown', function(e){ if (e.key === 'Escape') { e.preventDefault(); shut(); } });
+  d.addEventListener('cancel', function(e){ if (e.cancelable) { e.preventDefault(); shut(); } });
+  var solid = function(){ top.classList.toggle('solid', scrollY > 8); };
+  addEventListener('scroll', solid, { passive: true }); solid();
+
+  // header over the silver strip and the light top of the footer: dark logo + menu (only where the marquee exists: People / Contact)
+  var bandEls = document.querySelectorAll('.marquee .band'), footEl = document.querySelector('.hi');
+  if (bandEls.length) {
+    var lightHead = function(){
+      var y = top.offsetHeight / 2, f = footEl.getBoundingClientRect(), b = -Infinity;
+      bandEls.forEach(function(el){ b = Math.max(b, el.getBoundingClientRect().bottom); });
+      top.classList.toggle('on-light', b <= y && y <= f.top + 40);
+    };
+    addEventListener('scroll', lightHead, { passive: true }); addEventListener('resize', lightHead); lightHead();
+  }
+
+  // scroll reveal ([data-rv]): once, when ~10% inside the view
+  if ('IntersectionObserver' in window && !still) {
+    document.documentElement.classList.add('js-rv');
+    var rio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('[data-rv]').forEach(function(el){ rio.observe(el); });
+    window.reveal = function(el){ rio.observe(el); }; // for content added later (Work load more)
+    // Tab can land on a block still under the reveal line (browsers scroll a focused element only to the edge): show it at once
+    document.addEventListener('focusin', function(e){
+      for (var el = e.target; el && (el = el.closest('[data-rv],.work')); el = el.parentElement) el.classList.add('in');
+    });
+  } else window.reveal = function(){};
+
+  // custom scrollbar (Figma 534:1527); CSS shows .sbar only for a fine pointer on desktop widths
+  (function(){
+    var bar = document.querySelector('.sbar'), th = bar.firstElementChild, t = 0, drag = null;
+    if (getComputedStyle(bar).display === 'none') return;
+    var geo = function(){ var H = document.documentElement.scrollHeight, v = innerHeight, track = v - 8; return { max: H - v, track: track, len: Math.max(40, track * v / H) }; };
+    var draw = function(){
+      var g = geo();
+      bar.hidden = g.max <= 0;
+      th.style.height = g.len + 'px';
+      th.style.transform = 'translateY(' + (g.max > 0 ? (g.track - g.len) * Math.min(1, scrollY / g.max) : 0) + 'px)';
+    };
+    var wake = function(){
+      bar.classList.add('on'); clearTimeout(t);
+      t = setTimeout(function(){ if (!drag && !bar.matches(':hover')) bar.classList.remove('on'); }, 1200);
+    };
+    addEventListener('scroll', function(){ draw(); wake(); }, { passive: true });
+    addEventListener('resize', draw);
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(document.body); // page grows (images, load more)
+    bar.addEventListener('pointerenter', wake); bar.addEventListener('pointerleave', wake);
+    th.addEventListener('pointerdown', function(e){ drag = { y: e.clientY, s: scrollY }; th.setPointerCapture(e.pointerId); bar.classList.add('drag'); e.preventDefault(); });
+    th.addEventListener('pointermove', function(e){ if (!drag) return; var g = geo(); scrollTo(0, drag.s + (e.clientY - drag.y) * g.max / Math.max(1, g.track - g.len)); });
+    var drop = function(){ if (!drag) return; drag = null; bar.classList.remove('drag'); wake(); };
+    th.addEventListener('pointerup', drop); th.addEventListener('pointercancel', drop);
+    bar.addEventListener('pointerdown', function(e){ // track click: one page towards the click
+      if (e.target !== bar) return;
+      scrollBy({ top: (e.clientY > th.getBoundingClientRect().top ? 1 : -1) * innerHeight * 0.9, behavior: still ? 'auto' : 'smooth' });
+    });
+    draw();
+  })();
+
+  // main visual: opens once its photo is decoded (CSS .wd-vis.go; the title lines wait for it). A failed decode opens it too
+  var vis = document.querySelector('.wd-vis');
+  if (!still) {
+    var visImg = vis.firstElementChild, open = function(){ vis.classList.add('go'); };
+    vis.classList.add('js');
+    (visImg.decode ? visImg.decode() : Promise.resolve()).then(open, open);
+    setTimeout(open, 1200); // a slow photo (944 KB) must not keep the project name hidden
+  }
+
+  // inner parallax ([data-px]: main visual, gallery): each photo is taller than its frame (CSS) and moves through that slack while the frame
+  // crosses the screen, from -slack (frame top at the screen bottom) to +slack (frame bottom at the screen top). rAF, frames on screen only
+  if (!still && 'IntersectionObserver' in window) {
+    var seen = new Set(), praf = 0;
+    var drift = function(){
+      praf = 0;
+      var moves = [];
+      seen.forEach(function(f){
+        var r = f.getBoundingClientRect(), img = f.firstElementChild, slack = (img.offsetHeight - r.height) / 2;
+        var p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+        moves.push([img, slack * (2 * p - 1)]);
+      });
+      moves.forEach(function(m){ m[0].style.translate = '0 ' + m[1].toFixed(1) + 'px'; }); // all reads first, then the writes
+    };
+    var ask = function(){ if (!praf) praf = requestAnimationFrame(drift); };
+    var pio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      ask();
+    });
+    document.querySelectorAll('[data-px]').forEach(function(f){ pio.observe(f); });
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  }
+
+  // share (Button / Share 525:1528): copy the page address with the clipboard API, or the old textarea + execCommand way where that is missing
+  // or refused (no secure context, no permission). 2s of feedback: check + tip (.done / .on), the same words in the status line
+  var act = document.querySelector('.wd-act'), shareBtn = act.querySelector('button'), tip = act.querySelector('.wd-tip'), say = act.querySelector('[role=status]'), tipT = 0;
+  var oldCopy = function(text){
+    var ta = document.createElement('textarea'), ok = false;
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); shareBtn.focus(); // select() took the focus
+    return ok;
+  };
+  var told = function(ok){
+    tip.textContent = say.textContent = ok ? '링크가 복사되었습니다' : '링크를 복사하지 못했습니다';
+    act.classList.add('on'); act.classList.toggle('done', ok);
+    clearTimeout(tipT);
+    tipT = setTimeout(function(){ act.classList.remove('on', 'done'); say.textContent = ''; }, 2000);
+  };
+  shareBtn.addEventListener('click', function(){
+    var url = location.href;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+      .then(function(){ return true; }, function(){ return oldCopy(url); })
+      .then(told);
+  });
+})();
+</script>
+</body>
+</html>

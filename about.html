@@ -7,9 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Anton+SC&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
-<!-- Inter only draws the pill / back-to-top arrows; the latin subset lacks U+2192, so ask for the two glyphs -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&text=%E2%86%92%E2%86%91&display=swap" rel="stylesheet">
+<!-- Inter only draws the pill / back-to-top arrows; the latin subset lacks U+2192, so ask for the three glyphs (→ ↑ ↓) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&text=%E2%86%92%E2%86%91%E2%86%93&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<!-- preload: the hero clip render (first screen; ahead of the 39 client logos) and three.js (1.2 MB, else fetched only once the module at the
+     end of the page runs). The import map moved up here: a module preload ahead of it would make older browsers drop it -->
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+<link rel="preload" as="image" href="assets/about/clip-steel.png" fetchpriority="high">
 <style>
 /* About (Figma 471:7781 PAPERSEOUL_Web_About, 1440 x 5552). Tokens, header, menu, pill, logo lettering and footer are the
    final.html ones (same Figma components); only the About sections are new */
@@ -84,6 +91,7 @@ main{padding-top:100px} /* under the fixed 100 header (Figma: Intro at y 100) */
   .ab-band.js.open>div{clip-path:inset(0)}
 }
 .ab-band canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.top,.ab-band>div,.ab-band canvas,.ab-hero .sub{transform:translateZ(0)} /* own GPU layers for the first screen's moving parts (fixed header, opening band, its canvases, the sliding Korean line): no repaint around them */
 .ab-band i{position:absolute;inset:0;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAO0lEQVR4nGNgYGB45ubmdvj///9pyBgkBpJjADEuXrxYi64AJAZWhC6AroEBw0g0K4lXgNMKgo4k5E0A0ZSkYW7k6vEAAAAASUVORK5CYII=) 0 0/4px 4px;mix-blend-mode:overlay;opacity:.8}
 /* Figma 485:1486 (1380.8 x 443.2, turned 45deg, top left corner at 435.4 / -16 of the 1440 x 440 band) in band-height units, kept centred on wide screens;
    end frame 485:7040: turned 142.55deg, centre straight above the start one by 770 (766.9 / 628.9 to 766.9 / -141.1). On the way the centre rises the 770,
@@ -112,6 +120,7 @@ main{padding-top:100px} /* under the fixed 100 header (Figma: Intro at y 100) */
 .proc .gl{width:calc(var(--w) / 1440 * 100%);aspect-ratio:1;pointer-events:none} /* home 3D clip pair, drawn by the module at the end */
 .proc.gl-on img.core3d{display:none} /* the still render stays only as the no-WebGL fallback */
 .proc .t span{display:inline-block}
+.proc .m-st{display:none} /* phone-only stage circle, see the 760 block */
 /* entrance (ref infinique.kr/about diagram, ~2.2s): plays each time the diagram comes ~half into view.
    CLIENTS arc drops in, caption, core, ring and orbit grow out of the centre one after another, the 3D clip eases in, stages unfold outward from behind the core
    (inner stage from the core, outer stage from the inner one; outer lines word by word), bottom caption, BRAND EXPERIENCE arc rises. Moves are 180 / 20 / 10 px of the 1440 design */
@@ -133,10 +142,9 @@ main{padding-top:100px} /* under the fixed 100 header (Figma: Intro at y 100) */
 @keyframes pr-w{from{opacity:0;transform:translateY(calc(10 * 100cqw / 1440))}to{opacity:1;transform:none}}
 @keyframes pr-grow{from{opacity:0;transform:scale(0)}30%{opacity:1}to{opacity:1;transform:none}}
 @keyframes pr-clip{from{opacity:0;transform:scale(.82);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@keyframes pr-fade{from{opacity:0}to{opacity:1}}
 
 /* Values (Figma 478:10024): OUR VALUES + five About / Value rows (441:1026, "Hover = 펼침/반전").
-   Closed row: number, title centred in its 520 box, plus (193 tall). Open row: ink fill, title to the left, copy, minus (206 tall).
+   Closed row: number, title, plus (193 tall). Open row: ink fill, title, copy, minus (206 tall). The title starts at one x open or closed (261222: 593:3623).
    Hover or focus opens a row; all rows start closed (12-20 comment: not opened before a hover; Figma shows row 1 open as the hover state).
    12-20 comment: a row keeps one height open or closed, so the closed copy stays laid out (hidden) and every row is the open 206 */
 .vals{padding:160px 64px}
@@ -146,9 +154,6 @@ main{padding-top:100px} /* under the fixed 100 header (Figma: Intro at y 100) */
 .vrow,.vin{display:flex;align-items:center;gap:40px;padding:48px 32px}
 .vrow .no{flex:none;width:80px;font:400 30px/normal var(--display),var(--font);color:rgba(244,244,242,.4)}
 .vrow h3{flex:none;width:min(520px,36.11vw);margin:0;font:400 clamp(44px,6.67vw,96px)/1 var(--display),var(--font)}
-/* the title box keeps its open (left) spot; closed, the word is shifted to sit centred between number and icon as in Figma:
-   centre (row inner + 50) / 2 minus its left 120 minus half its own width, with 100cqw = list width, row inner = 100cqw - 64 */
-.vrow h3 span{display:inline-block;transform:translateX(calc(50cqw - 127px - 50%));transition:transform .7s cubic-bezier(.16,1,.3,1)}
 /* closed copy: invisible, still read out, full height so opening a row does not change its height */
 .vrow .copy{flex:1 1 0;min-width:0;overflow:hidden;opacity:0;transform:translateY(32px);transition:opacity .2s ease,transform .3s ease,max-height .45s ease,margin .45s ease}
 .vrow .head{margin:0;font:700 28px/1.4 Pretendard,var(--kr);letter-spacing:-.02em;word-break:keep-all}
@@ -161,41 +166,106 @@ main{padding-top:100px} /* under the fixed 100 header (Figma: Intro at y 100) */
 .vfill .no{color:#0F0F0F}
 .vfill .ic{background-image:url(assets/about/minus.svg)}
 .vrow:hover .vfill,.vrow:focus-within .vfill{clip-path:inset(0)}
-.vrow:hover .vin,.vrow:focus-within .vin,.vrow:hover .vfill h3 span,.vrow:focus-within .vfill h3 span{transform:none}
+.vrow:hover .vin,.vrow:focus-within .vin{transform:none}
 .vrow:hover .copy,.vrow:focus-within .copy{max-height:60em} /* phones: the closed row grows too, so the copy on top has room */
 .vrow:hover .vfill .copy,.vrow:focus-within .vfill .copy{opacity:1;transform:none;transition:opacity .5s ease .15s,transform .7s cubic-bezier(.16,1,.3,1) .15s,max-height .45s ease,margin .45s ease}
 
-/* Trusted by (Figma 476:8030): title column 192, 40 gap, 1080 grid of 5 x 8 cells (216 x 86, 1px ink 16% inside line),
-   logos at 50% (12-20 comment), cross marks (Figma Grid crosses) over the corners */
-.trust{display:grid;grid-template-columns:192px minmax(0,1080px);gap:40px;padding:160px 64px}
-.trust .sect{line-height:23px}
-.tgrid{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.tgrid::after{content:"";position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px);background:url(assets/about/grid-crosses.svg) 0 0/100% 100% no-repeat;pointer-events:none}
-.tcell{position:relative;aspect-ratio:216/86;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
-.logo{position:relative;display:block;overflow:hidden;opacity:.5;transition:opacity .3s ease,transform .4s cubic-bezier(.16,1,.3,1)}
-.tcell:hover .logo{opacity:1;transform:scale(1.06)} /* 12-20: full logo, a touch bigger, on hover */
-.logo img{position:absolute;display:block;max-width:none}
-/* first view only: logos rise in as a diagonal wave (top left to bottom right, 45ms a step), crosses fade in */
-@media (prefers-reduced-motion: no-preference){
-  .tgrid.js:not(.on) .logo,.tgrid.js::after{opacity:0}
-  .tgrid.on .logo{animation:tg-in .6s cubic-bezier(.16,1,.3,1) var(--d,0s) backwards} /* backwards, not both: a held end frame would block the hover */
-  .tgrid.on::after{animation:pr-fade .8s ease both}
-}
-@keyframes tg-in{from{opacity:0;transform:translateY(16px)}to{opacity:.5;transform:none}}
+/* History (Figma 593:3717): HISTORY, 48 under it the year rows (1px ink 16% lines): year (Anton 40, 388 column), 40 gap,
+   projects in 2 columns (432, 20 apart, rows 4 apart), Pretendard 16/26 at 70% */
+.hist{padding:160px 64px}
+.hist .sect{line-height:normal}
+.hlist{list-style:none;margin:48px 0 0;padding:0;border-bottom:1px solid var(--rule)}
+.hrow{display:grid;grid-template-columns:388fr 884fr;gap:40px;padding:40px 0 48px;border-top:1px solid var(--rule)}
+.hrow h3{margin:0;font:400 40px/1.1 var(--display),var(--font)}
+.hrow ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;font:400 16px/26px Pretendard,var(--kr);letter-spacing:-.02em;color:rgba(244,244,242,.7)}
 
-/* Closing (Figma 485:1115, 518 tall): copy + pill on black at 120 / 177; the bands start at 178 (= 340 - the 162 cut) */
+/* Closing (Figma 485:1115, 518 tall): copy + pills on black at 120 / 177; the bands start at 178 (= 340 - the 162 cut).
+   12-23 (593:3804): 회사소개서 다운로드 (outline, opens the popup below) + 프로젝트 문의 (filled), 12 apart */
 .closing{position:relative;z-index:3;background:var(--bg);padding:120px 0 115px;text-align:center}
 .cl-copy{display:flex;flex-direction:column;align-items:center;gap:28px;padding:0 64px}
 .cl-copy p{margin:0;font:500 24px/normal Pretendard,var(--kr);color:rgba(244,244,242,.85);word-break:keep-all}
+.cl-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .pill.fill{position:relative;background:var(--ink);color:#0F0F0F} /* Figma Button / Pill · 프로젝트 문의 (filled) */
 .pill.fill:hover{background:rgba(244,244,242,.72);border-color:rgba(244,244,242,.72)}
 
+/* 회사소개서 popup (Figma A2: PC 610:9999 입력 / 610:10032 완료, mobile 610:10050 / 610:10408): a 720 (done: 520) modal, padding 48, radius 12,
+   over a 72% black dim; at ≤760 a sheet from the bottom, radius 16 on top (full height for the form, as tall as its content when done).
+   Fields, consents and error lines are the Contact form ones (contact.html .qform), on the #1A1A1A panel */
+dialog.bro{width:min(720px,calc(100% - 48px));max-width:none;max-height:calc(100% - 48px);margin:auto;padding:48px;border:1px solid var(--rule);border-radius:12px;background:#1A1A1A;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog.bro.sent{width:min(520px,calc(100% - 48px))}
+dialog.bro::backdrop{background:rgba(0,0,0,.72)}
+.bro h2:focus{outline:none} /* the done title takes focus (read out), it is not a control */
+html:has(dialog.bro[open]) body{overflow:hidden} /* page scroll locked under the popup (body: its overflow goes to the viewport, the hero's sticky keeps working) */
+.bro form,.bro-done{display:flex;flex-direction:column;gap:36px}
+.bro.sent form,.bro:not(.sent) .bro-done{display:none}
+.bro-hd{display:flex;align-items:flex-start;gap:2px} /* + the ✕ box's 14 inset = Figma's 16 to the ✕ */
+.bro-hd>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.bro-k{margin:0;font:500 11px/normal Pretendard,var(--kr);letter-spacing:.1em;color:rgba(244,244,242,.5)}
+.bro h2{margin:0;font:600 32px/normal Pretendard,var(--kr);letter-spacing:-.04em}
+.bro-d{margin:0;font:400 15px/1.6 Pretendard,var(--kr);letter-spacing:-.02em;color:rgba(244,244,242,.6);word-break:keep-all}
+.bro-x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-12px -14px 0 0;border-radius:50%;color:rgba(244,244,242,.7);transition:color .2s} /* the 16 ✕ in a 44 hit box */
+.bro-x:hover{color:var(--ink)}
+.bro-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4}
+.bro-f{display:grid;grid-template-columns:1fr 1fr;gap:36px 32px}
+.fld{min-width:0}
+.q-lbl{display:block;font:500 15px/normal Pretendard,var(--kr);letter-spacing:-.02em;color:rgba(244,244,242,.6);transition:color .3s}
+.fld:focus-within>.q-lbl{color:var(--ink)}
+.bro ::placeholder{color:rgba(244,244,242,.3);opacity:1}
+.uline{position:relative;display:block;margin-top:14px;border-bottom:1px solid rgba(244,244,242,.24)}
+.uline::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.uline:focus-within::after{transform:none}
+.uline input{display:block;width:100%;margin:0;padding:0 0 16px;border:0;border-radius:0;background:none;font:400 20px/normal Pretendard,var(--kr);letter-spacing:-.02em;color:#F4F4F2;outline:none}
+.uline input:is(:autofill,:-webkit-autofill){-webkit-text-fill-color:#F4F4F2;box-shadow:0 0 0 40px #1A1A1A inset}
+.bro-c{display:flex;flex-direction:column;gap:18px}
+.bro-c hr{width:100%;margin:0;border:0;border-top:1px solid var(--rule)}
+.consent label{display:flex;align-items:flex-start;gap:14px;cursor:pointer}
+.box{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid rgba(244,244,242,.4);border-radius:4px;transition:background .25s,border-color .25s}
+.box svg{width:14px;height:14px}
+.box path{stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .35s cubic-bezier(.16,1,.3,1)}
+.consent:hover .box{border-color:rgba(244,244,242,.6)}
+.consent input:checked+label .box{background:var(--ink);border-color:var(--ink)}
+.consent input:checked+label .box path{stroke-dashoffset:0;transition-delay:.08s}
+.consent input:indeterminate+label .box{border-color:var(--ink)}
+.consent input:indeterminate+label .box::after{content:"";position:absolute;width:10px;height:1.5px;background:var(--ink)} /* 전체 동의 with one of the two checked */
+.consent input:focus-visible+label .box{outline:2px solid var(--ink);outline-offset:4px}
+.ctext b{display:block;font:600 16px/normal Pretendard,var(--kr);letter-spacing:-.02em}
+.ctext span{display:block;margin-top:6px;font:400 14px/normal Pretendard,var(--kr);letter-spacing:-.02em;color:rgba(244,244,242,.5);word-break:keep-all}
+.err{margin:10px 0 0;font:400 13px/normal Pretendard,var(--kr);letter-spacing:-.02em;color:#FF7A6B}
+.err:empty{display:none}
+.consent .err{margin-left:36px}
+.fld.bad .uline{border-color:#FF7A6B}
+.fld.bad .uline::after{background:#FF7A6B}
+.consent.bad .box{border-color:#FF7A6B}
+.bro .pill{padding:0 40px} /* Figma Button / Submit: the pill with px 40 */
+.bro-s,.bro-act{display:flex;justify-content:flex-end;gap:12px}
+.bro-file{display:flex;flex-direction:column;gap:4px;margin:0;padding:16px 18px;border-radius:8px;background:rgba(244,244,242,.06)}
+.bro-file b{font:500 16px/normal Pretendard,var(--kr);letter-spacing:-.02em;overflow-wrap:anywhere}
+.bro-file span{font:400 13px/normal Pretendard,var(--kr);letter-spacing:-.02em;color:rgba(244,244,242,.5)}
+@media (prefers-reduced-motion: no-preference){
+  dialog.bro[open]{animation:br-in .5s cubic-bezier(.16,1,.3,1)}
+  dialog.bro[open]::backdrop{animation:mn-fade .3s ease}
+}
+@keyframes br-in{from{opacity:0;transform:translateY(24px)}}
+@keyframes br-up{from{transform:translateY(100%)}}
+
+/* custom scrollbar (Figma Scrollbar 534:1527, as on the sub pages): desktop + fine pointer only; touch and phones keep the native bar.
+   12 track, no fill; thumb 4px ink 28%, right 3 / ends 4; hover or drag 6px 60%; fades out 1.2s after the scroll stops */
+.sbar{display:none}
+@media (pointer:fine) and (min-width:761px){
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  .sbar{display:block;position:fixed;top:0;right:0;bottom:0;width:12px;z-index:50}
+  .sbar i{position:absolute;right:3px;top:4px;width:4px;height:40px;border-radius:999px;background:rgba(244,244,242,.28);opacity:0;transition:opacity .4s,width .2s,background .2s;touch-action:none}
+  .sbar.on i{opacity:1;transition:opacity .15s,width .2s,background .2s}
+  .sbar:hover i,.sbar.drag i{width:6px;background:rgba(244,244,242,.6)}
+}
+
 /* bands crossing over the video bottom and the silver strip into the footer: final.html rules (Figma 485:1118 is the same instance) */
-.marquee{--cut:162px;position:relative;z-index:4;height:362px;overflow:hidden;margin:-162px 0 0;pointer-events:none;background:linear-gradient(to top,#CBD0D6 0,#D3D8DD 3.31%,#E0E3E7 9.39%,#E7EAED 14.92%,#E9ECEF 20.44%,rgb(227,230,233) 25.80%,rgb(210,213,216) 31.16%,rgb(186,188,191) 36.52%,rgb(156,158,160) 41.88%,rgb(124,126,127) 47.24%,rgb(92,93,94) 52.60%,rgb(62,63,63) 57.96%,rgb(38,38,38) 63.31%,rgb(21,21,21) 68.67%,#0F0F0F 74.03%,transparent 0)} /* Figma 485:1115 fill: black above the bands, smoothstep to silver behind them, then the start of the footer ramp (.hi); in % so the mobile band box scales alike. Transparent on top, over .closing */
-.marquee::before{content:"";position:absolute;left:0;right:0;top:162px;bottom:0;mix-blend-mode:overlay;opacity:.64;background:var(--noise)} /* footer grain on the strip (under the bands: earlier in paint order) */
+.marquee{--cut:162px;position:relative;z-index:4;height:340px;overflow:hidden;margin:-162px 0 0;pointer-events:none;background:linear-gradient(to top,#CBD0D6 0,#D3D8DD 4.47%,#E0E3E7 12.68%,#E7EAED 20.15%,#E9ECEF 27.61%,rgb(227,230,233) 34.85%,rgb(210,213,216) 42.09%,rgb(186,188,191) 49.33%,rgb(156,158,160) 56.57%,rgb(124,126,127) 63.81%,rgb(92,93,94) 71.05%,rgb(62,63,63) 78.29%,rgb(38,38,38) 85.52%,rgb(21,21,21) 92.76%,#0F0F0F 100%) 0 100%/100% 268px no-repeat} /* Figma 593:3803 (518 tall): the 340 band box ends the section; fill black above the bands, smoothstep to silver over the bottom 268 (stops as a share of the ramp, sized per width below), then the footer ramp (.hi). Transparent above the ramp, over .closing */
+.marquee::before{content:"";position:absolute;left:0;right:0;top:190px;bottom:0;mix-blend-mode:overlay;opacity:.64;background:var(--noise)} /* footer grain on the strip (under the bands: earlier in paint order) */
 .band{position:absolute;left:-300px;right:-300px;overflow:hidden;padding:22px 0}
 /* 최종시안 (client: bands in steel too): dark band gunmetal, light band ("blue", class kept) the statement steel with dark type */
-.band.dark{top:158px;background:linear-gradient(90deg,#1A1C1F,#3B3F45 22%,#202226 48%,#484D54 74%,#1A1C1F);transform:rotate(-4deg)} /* Figma: band centres cross mid-screen at 204 (dark) / 197 (blue) */
+.band.dark{top:130px;background:linear-gradient(90deg,#1A1C1F,#3B3F45 22%,#202226 48%,#484D54 74%,#1A1C1F);transform:rotate(-4deg)} /* Figma 593:3803: band centres cross mid-screen at 176 (dark) / 197 (blue) of the band box */
 .band.blue{top:151px;background:#CDD2D8;transform:rotate(4deg)}
 /* the statement steel (1440 wide, reflected) flowing right at 100px/s like .stmt; moved by transform, not repainted */
 .band.blue::before{content:"";position:absolute;top:0;bottom:0;left:-2880px;width:calc(100% + 2880px);background:repeating-linear-gradient(90deg,#E9ECEF 0,#B9BFC6 202px,#F7F8FA 403px,#8E949C 605px,#CDD2D8 806px,#F2F4F6 1008px,#9AA0A8 1210px,#DADEE3 1440px,#9AA0A8 1670px,#F2F4F6 1872px,#CDD2D8 2074px,#8E949C 2275px,#F7F8FA 2477px,#B9BFC6 2678px,#E9ECEF 2880px);animation:flow 28.8s linear infinite}
@@ -212,7 +282,7 @@ main{padding-top:100px} /* under the fixed 100 header (Figma: Intro at y 100) */
 /* footer: final.html footer markup and rules (Figma 485:1027, 12-20: the home silver ramp + grain now) */
 .hi{--dash:rgba(244,244,242,.3);position:relative;z-index:3;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);color:#F4F4F2;font-family:Pretendard,var(--kr);
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 464' preserveAspectRatio='none'><defs><radialGradient id='s'><stop offset='0' stop-color='%23C9CED4'/><stop offset='1' stop-color='%23C9CED4' stop-opacity='0'/></radialGradient></defs><ellipse cx='1250' cy='300' rx='380' ry='70' transform='rotate(-35 1250 300)' fill='url(%23s)' opacity='.1'/><ellipse cx='280' cy='434' rx='520' ry='80' transform='rotate(8 280 434)' fill='url(%23s)' opacity='.14'/><ellipse cx='1080' cy='374' rx='640' ry='110' transform='rotate(-12 1080 374)' fill='url(%23s)' opacity='.22'/></svg>") 0 0/100% 100% no-repeat,
-    linear-gradient(#CBD0D6 0,#B4BAC1 28px,#636870 116px,#494D53 150px,#36393F 180px,#282A2E 210px,#1C1E21 244px,#131516 282px,#0E0E0F 330px,#0B0B0C 404px,#0A0A0B 440px) #0A0A0B}
+    linear-gradient(#CBD0D6 0,#B4BAC1 5.9%,#636870 24.6%,#494D53 31.8%,#36393F 38.2%,#282A2E 44.6%,#1C1E21 51.8%,#131516 59.9%,#0E0E0F 70.1%,#0B0B0C 85.8%,#0A0A0B 93.4%) #0A0A0B} /* ramp in % of the footer as in Figma (471 desktop: 28 / 116 / ... / 440px), so the taller tablet / phone footers stretch it alike */
 .hi::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.64;background:var(--noise)}
 .hi-grid{position:relative;display:grid;grid-template-columns:388fr 40fr 422fr 40fr 422fr;row-gap:64px;padding:104px 64px 32px;background:linear-gradient(var(--dash),var(--dash)) 50% 100%/calc(100% - 128px) 1px no-repeat}
 .hi-grid::before,.hi-grid::after{content:"";position:absolute;top:0;bottom:0;width:1px;pointer-events:none;background:rgba(244,244,242,.1)}
@@ -252,7 +322,7 @@ dialog.menu::backdrop{background:#000}
 .menu .bar{display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 64px;flex:none}
 .menu .bar button{min-height:44px;font-family:var(--display),var(--font);font-size:16px;line-height:1}
 .menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 64px}
-.menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:var(--display),var(--font);font-size:clamp(40px,min(7.64vw,calc((100vh - 228px) / 4)),110px);line-height:1;color:#737373;transition:color .2s}
+.menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:var(--display),var(--font);font-size:clamp(40px,min(7.64vw,calc((100vh - 240px) / 5)),110px);line-height:1;color:#737373;transition:color .2s}
 .menu nav .no{font-size:24px;line-height:1;color:#9E9E9E}
 .menu nav a:hover,.menu nav a:focus-visible,.menu nav a[aria-current="page"]{color:#fff}
 .menu .contacts{flex:none;padding:0 64px 52px;font:400 16px/22px Pretendard,var(--kr);color:#fff}
@@ -266,6 +336,7 @@ dialog.menu::backdrop{background:#000}
   .menu[open] nav a:nth-child(2){animation-delay:.42s}
   .menu[open] nav a:nth-child(3){animation-delay:.49s}
   .menu[open] nav a:nth-child(4){animation-delay:.56s}
+  .menu[open] nav a:nth-child(5){animation-delay:.63s}
   .menu[open] .contacts{animation:mn-fade .5s ease .7s backwards}
   /* close (.out, set by JS, which closes the dialog at 800ms): links leave upward out of their lines (same fixed mask),
      contacts fade, then the sheet lifts off the page */
@@ -274,6 +345,7 @@ dialog.menu::backdrop{background:#000}
   .menu.out nav a:nth-child(2){animation-delay:.04s}
   .menu.out nav a:nth-child(3){animation-delay:.08s}
   .menu.out nav a:nth-child(4){animation-delay:.12s}
+  .menu.out nav a:nth-child(5){animation-delay:.16s}
   .menu.out .contacts{animation:mn-fade .3s ease reverse both}
 }
 @keyframes mn-lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
@@ -282,43 +354,135 @@ dialog.menu::backdrop{background:#000}
 @keyframes mn-rise{from{transform:translateY(100%);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0)}}
 @keyframes mn-fade{from{opacity:0}to{opacity:1}}
 
-@media (max-width:760px){
-  .vlist{display:block} /* phone accordion: only the open row grows */
-  .top{height:calc(92px + env(safe-area-inset-top,0px));padding-left:5vw;padding-right:5vw}
-  main{padding-top:92px}
-  .ab-hero{padding:56px 0 120px}
-  .ab-hero h1,.ab-hero .sub{padding:0 5vw}
-  .proc-wrap{overflow-x:auto} /* shortcut: the desktop diagram, scrolled sideways; a stacked mobile diagram needs its own Figma frame */
-  .proc{min-width:760px}
-  .vals{padding:96px 5vw}
-  .vrow,.vin{flex-wrap:wrap;gap:16px;padding:32px 16px}
-  .vrow .no{width:auto}
-  .vrow h3{flex:1 1 0;min-width:0;width:auto}
-  .vrow h3 span{transform:none}
+/* tablet shell (Figma · Tablet 768: Header 80 / 32, Section - Closing 594:7240, Footer 594:7255) */
+@media (min-width:761px) and (max-width:1080px){
+  .top{height:calc(80px + env(safe-area-inset-top,0px));padding-left:32px;padding-right:32px}
+  main{padding-top:80px}
+  .menu .bar{height:80px}
+  .menu .bar,.menu nav,.menu .contacts{padding-left:32px;padding-right:32px}
+  /* band box from the pills' bottom (margin = .closing padding-bottom 115) to the section end 230 below: ramp over its bottom 209,
+     grain from 113, bands at the 24/40 scale crossing mid-screen at 121 / 135 */
+  .marquee{height:230px;margin-top:-115px;background-size:100% 209px}
+  .marquee::before{top:113px}
+  .band{padding:13.2px 0}
+  .band.dark{top:94px}.band.blue{top:107px}
+  .track p{font-size:24px;padding-right:24px}
+  .band .lw{--h:19.2px}
+  .band.blue .track p{gap:8.4px}.band.blue .track b{font-size:21px}
+  /* footer: START YOUR PROJECT + mail row across, 56 under it NAVIGATION | SOCIAL + BACK TO TOP (332 / 40 / 332), rule, wordmark */
+  .hi-grid{grid-template-columns:1fr 1fr;column-gap:40px;row-gap:56px;padding:96px 32px 32px;background-size:calc(100% - 64px) 1px}
+  .hi-grid::before,.hi-grid::after{display:none}
+  .hi-cta{grid-area:1/1/2/3}
+  .hi-nav{grid-area:2/1;padding-top:0}
+  .hi-social{grid-area:2/2;padding-top:0;margin-bottom:0;gap:24px}
+  .hi-top{flex:none}
+  .hi-word{padding:48px 32px 40px}
+}
+
+/* Values on tablet and phone (Figma 594:7136 / 594:7351): an accordion, only the open row grows; the copy folds out under the title line.
+   The number column is fixed (24, phone 18), so every title, open or closed, starts at one x (tablet 72, phone 50 in the row) */
+@media (max-width:1080px){
+  /* tablet sections (Figma · Tablet 768): hero 594:7084 (band 440, headline 48, Korean line 18 at 56 under it), Values 594:7136 / History 594:8458
+     (120 / 32, list 32 under the title), Closing 594:7240 (copy 20 at 64) */
+  .ab-hero{padding:64px 0 120px}
+  .ab-band{--h:440px}
+  .ab-hero h1{padding:0 32px;font-size:48px}
+  .ab-hero .sub{margin-top:56px;padding:0 32px;font-size:18px}
+  .vals,.hist{padding:120px 32px}
+  .vlist,.hlist{margin-top:32px}
+  .hrow{grid-template-columns:120px minmax(0,1fr);gap:24px;padding:32px 0 40px}
+  .hrow h3{font-size:32px}
+  .hrow ul{font-size:15px;line-height:24px}
+  .closing{padding-top:64px}
+  .cl-copy p{font-size:20px}
+  /* Process diagram (594:7105, 768 x 694, 12-23 comment): the PC composition scaled, smaller type. Every piece at its frame
+     x / y / width (--tx --ty --tw); type in cqw of the 768 box. The stages travel out of the core as on PC */
+  .proc{max-width:none;aspect-ratio:768/694}
+  .proc>*{left:calc(var(--tx) / 768 * 100%);top:calc(var(--ty) / 694 * 100%)}
+  .proc img,.proc .gl{width:calc(var(--tw) / 768 * 100%)}
+  .proc .t{font-size:calc(var(--fs) * 100cqw / 768)}
+  .proc .en{--fs:14}.proc .ko{--fs:10}.proc .flow{--fs:12}.proc .end{--fs:16}
+  .vlist{display:block}
+  .vrow,.vin{flex-wrap:wrap;gap:0 24px;padding:40px 24px}
+  .vrow .no{width:24px;font-size:24px}
+  .vrow h3{flex:1 1 0;min-width:0;width:auto;font-size:64px}
   .vrow .ic{order:2}
-  .vrow .copy{order:3;flex:1 1 100%;max-height:0;margin-top:-16px} /* closed: folded under the title line */
-  .vrow:hover .copy,.vrow:focus-within .copy{margin-top:0}
+  .vrow .copy{order:3;flex:1 1 100%;max-height:0;margin-top:0;padding-left:48px} /* closed: folded under the title line; open: 16 under it, in line with the title */
+  .vrow:hover .copy,.vrow:focus-within .copy{margin-top:16px} /* a margin, not a row gap: a gap would stay under the folded copy */
+  .vrow .head{font-size:24px}.vrow .body{font-size:17px}
+}
+@media (max-width:760px){
+  .top{height:calc(64px + env(safe-area-inset-top,0px));padding-left:5vw;padding-right:5vw} /* Figma Header · Mobile: 64 */
+  main{padding-top:64px}
+  /* phone sections (Figma · Mobile 360): hero 594:7299 (band 400, headline 34, Korean line 16 at 40), Values 594:7351 / History 594:8548
+     (96 / 20, title 24, list 24 under it; History one column), Closing 594:7455 (copy at 56) */
+  .ab-hero{padding:56px 0 96px}
+  .ab-band{--h:400px}
+  .ab-hero h1,.ab-hero .sub{padding:0 5vw}
+  .ab-hero h1{font-size:34px}
+  .ab-hero .sub{max-width:calc(250px + 10vw);margin:40px auto 0;font-size:16px} /* 250 of text: breaks as Figma, 방식으로 / 브랜드의 가치를 확장합니다. */
+  /* Process diagram (594:7320, 360 x 730): stage pairs above and below the clip; --mx --my --mw, type in cqw of the 360 box */
+  .proc{aspect-ratio:360/730}
+  .proc>*{left:calc(var(--mx) / 360 * 100%);top:calc(var(--my) / 730 * 100%)}
+  .proc img,.proc .gl{width:calc(var(--mw) / 360 * 100%)}
+  .proc .t{font-size:calc(var(--fs) * 100cqw / 360)}
+  .proc .en{--fs:13}.proc .ko{--fs:10}.proc .flow{--fs:11}.proc .end{--fs:15}
+  .proc [data-a=out]{--k:pr-w} /* pairs sit in rows, no sideways unfold */
+  .proc .m-st{display:block}.proc .d-st{display:none} /* one circle size and colour for all four (12-23 comment) */
+  .vals .sect,.hist .sect{font-size:24px}
+  .vlist,.hlist{margin-top:24px}
+  .vals,.hist{padding:96px 5vw}
+  .hrow{grid-template-columns:minmax(0,1fr);gap:16px;padding:32px 0}
+  .hrow h3{font-size:28px}
+  .hrow ul{grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .vrow,.vin{gap:0 16px;padding:32px 16px}
+  .vrow .no{width:18px;font-size:18px}
+  .vrow h3{font-size:min(40px,11.5vw)} /* PERSPECTIVE fits the 320 row */
+  .vrow .copy{padding-left:0} /* phone: the copy runs the full row width, 12 under the title line */
+  .vrow:hover .copy,.vrow:focus-within .copy{margin-top:12px}
   .vrow .head{font-size:20px}.vrow .body{font-size:15px}
-  .trust{grid-template-columns:1fr;padding:96px 5vw}
-  .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .tgrid::after{display:none} /* the crosses are drawn for the 5-column grid */
   .cl-copy{padding:0 5vw}
   .cl-copy p{font-size:18px}
-  .closing{padding:88px 0 96px}
-  .marquee{--cut:110px;height:250px;margin:-110px 0 0}
-  .marquee::before{top:110px}
-  .band.dark{top:100px}.band.blue{top:50px}
+  .cl-btns{flex-direction:column;align-items:center;gap:10px} /* Figma 594:7458: stacked, both 220, label centred */
+  .cl-btns .pill{width:220px;justify-content:center}
+  .closing{padding:56px 0 96px}
+  dialog.bro,dialog.bro.sent{width:100%;max-height:calc(100% - 16px);margin:auto 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0}
+  dialog.bro:not(.sent){height:calc(100% - 16px)}
+  dialog.bro[open]{animation-name:br-up} /* the sheet rises from the bottom edge */
+  .bro form,.bro-done{gap:28px}
+  .bro-hd>div{gap:10px}
+  .bro h2{font-size:24px}
+  .bro-d{font-size:14px}
+  .bro-f{grid-template-columns:1fr;gap:28px}
+  .bro-file b{font-size:14px}
+  .bro-act{flex-direction:column} /* stacked, full width (stretch) */
+  .bro-s .pill{flex:1}
+  .bro-s .pill,.bro-act .pill{justify-content:center}
+  /* band box (Figma 594:7455) from the pills' bottom (margin = .closing padding-bottom 96) to the section end 192 below: ramp over its bottom 177,
+     grain from 93, bands at the 20/40 scale crossing mid-screen at 100 / 111 */
+  .marquee{height:192px;margin:-96px 0 0;background-size:100% 177px}
+  .marquee::before{top:93px}
+  .band{padding:11px 0}
+  .band.dark{top:77px}.band.blue{top:88px}
+  .track p{font-size:20px;padding-right:20px}
+  .band .lw{--h:16px}
+  .band.blue .track p{gap:7px}.band.blue .track b{font-size:17.5px}
+  .menu .bar{height:64px}
   .menu .bar,.menu nav,.menu .contacts{padding-left:5vw;padding-right:5vw}
+  /* footer (Figma 594:7470): one column; CTA 48 over NAVIGATION, 40 over SOCIAL | BACK TO TOP; links keep the 23 rhythm */
   .hi-grid{grid-template-columns:1fr;row-gap:40px;padding:80px 5vw 32px;background-size:calc(100% - 10vw) 1px}
   .hi-grid::before,.hi-grid::after{display:none}
   .hi-cta,.hi-nav,.hi-social{grid-area:auto/1}
+  .hi-cta{margin-bottom:8px}
   .hi-nav,.hi-social{padding-top:0;margin-bottom:0}
-  .hi ul a{display:inline-flex;align-items:center;min-height:44px}
-  .hi-word{padding:40px 5vw 32px}
+  .hi-social{gap:24px}
+  .hi-top{flex:none}
+  .hi ul a{display:inline-block;padding:10px 0;margin:-10px 0} /* 43 tall touch target over the 23 row */
+  .hi-word{padding:32px 5vw 28px}
 }
 @media (prefers-reduced-motion: reduce){
   .vfill,.vin,.pill,.top{transition:none}
-  .vrow h3 span,.vrow .copy{transition:none!important}
+  .vrow .copy{transition:none!important}
 }
 </style>
 </head>
@@ -343,31 +507,33 @@ dialog.menu::backdrop{background:#000}
 
   <section class="proc-wrap" aria-label="페이퍼서울의 일하는 방식: 클라이언트의 과제를 네 단계로 풀어 브랜드 경험으로 만듭니다">
     <div class="proc">
-      <img src="assets/about/orbit.svg" alt="" data-a="grow" style="--x:160;--y:60;--w:1120;--t:.64s;--d:.6s">
-      <img src="assets/about/arc-clients.svg" alt="" data-a="top" style="--x:380;--y:-360;--w:680;--t:0s">
-      <img src="assets/about/arc-brand.svg" alt="" data-a="bot" style="--x:380;--y:920;--w:680;--t:1.72s">
-      <img src="assets/about/ring.svg" alt="" data-a="grow" style="--x:420;--y:320;--w:600;--t:.52s">
-      <img class="core" src="assets/about/core.svg" alt="" data-a="grow" style="--x:557;--y:457;--w:326;--t:.4s;--d:.5s">
-      <img src="assets/about/stage-outer.svg" alt="" data-a="out" style="--dx:205;--x:105;--y:480;--w:280;--t:1.1s">
-      <p class="t en" data-a="out" style="--dx:205;--x:245;--y:562;--t:1.1s"><span data-a="w" style="--t:1.2s">Direction</span><br><span data-a="w" style="--t:1.3s">Insight</span><br><span data-a="w" style="--t:1.4s">Strategy</span></p>
-      <p class="t ko" data-a="out" style="--dx:205;--x:245;--y:656;--t:1.1s"><span data-a="w" style="--t:1.5s">방향 설정과 전략 수립</span></p>
-      <img src="assets/about/stage-concept.svg" alt="" data-a="out" style="--dx:270;--x:330;--y:500;--w:240;--t:.9s">
-      <p class="t en" data-a="out" style="--dx:270;--x:450.5;--y:562;--t:.9s">Concept<br>Planning<br>Operating</p>
-      <p class="t ko" data-a="out" style="--dx:270;--x:450;--y:656;--t:.9s">컨셉 기획과 운영 설계</p>
-      <img src="assets/about/stage-creative.svg" alt="" data-a="out" style="--dx:-270;--x:870;--y:500;--w:240;--t:.9s">
-      <p class="t en" data-a="out" style="--dx:-270;--x:990.5;--y:562;--t:.9s">Creative<br>Space<br>Graphic</p>
-      <p class="t ko" data-a="out" style="--dx:-270;--x:990.5;--y:656;--t:.9s">공간 · 그래픽 디자인</p>
-      <img src="assets/about/stage-outer.svg" alt="" data-a="out" style="--dx:-205;--x:1055;--y:480;--w:280;--t:1.1s">
-      <p class="t en" data-a="out" style="--dx:-205;--x:1195;--y:562;--t:1.1s"><span data-a="w" style="--t:1.2s">Build</span><br><span data-a="w" style="--t:1.3s">Install</span><br><span data-a="w" style="--t:1.4s">Run</span></p>
-      <p class="t ko" data-a="out" style="--dx:-205;--x:1195;--y:656;--t:1.1s"><span data-a="w" style="--t:1.5s">제작 · 설치 · 현장 운영</span></p>
-      <img class="core3d" src="assets/about/clip-3d.png" alt="PAPER SEOUL P 클립" data-a="clip" style="--x:645.5;--y:521;--w:149;--t:.8s">
-      <canvas class="gl" data-a="clip" style="--x:520;--y:420;--w:400;--t:.8s" aria-hidden="true"></canvas>
-      <p class="t end" data-a="top" style="--x:720.5;--y:226;--t:0s">CLIENTS</p>
-      <img src="assets/about/arrow.svg" alt="" data-a="cap" style="--x:702;--y:282;--w:36;--t:.3s">
-      <p class="t flow" data-a="cap" style="--x:720;--y:336;--t:.3s">브랜드의 과제 전달</p>
-      <img src="assets/about/arrow.svg" alt="" data-a="cap" style="--x:702;--y:882;--w:36;--t:1.6s">
-      <p class="t flow" data-a="cap" style="--x:720.5;--y:936;--t:1.6s">기억에 남는 브랜드 경험</p>
-      <p class="t end" data-a="bot" style="--x:720;--y:1040;--t:1.72s">BRAND EXPERIENCE</p>
+      <img src="assets/about/orbit.svg" alt="" data-a="grow" style="--x:160;--y:60;--w:1120;--t:.64s;--d:.6s;--tx:70;--ty:33;--tw:628;--mx:10;--my:168;--mw:340">
+      <img src="assets/about/arc-clients.svg" alt="" data-a="top" style="--x:380;--y:-360;--w:680;--t:0s;--tx:194;--ty:-201;--tw:380;--mx:20;--my:-200;--mw:320">
+      <img src="assets/about/arc-brand.svg" alt="" data-a="bot" style="--x:380;--y:920;--w:680;--t:1.72s;--tx:194;--ty:515;--tw:380;--mx:20;--my:560;--mw:320">
+      <img src="assets/about/ring.svg" alt="" data-a="grow" style="--x:420;--y:320;--w:600;--t:.52s;--tx:216;--ty:179;--tw:336;--mx:65;--my:223;--mw:230">
+      <img class="core" src="assets/about/core.svg" alt="" data-a="grow" style="--x:557;--y:457;--w:326;--t:.4s;--d:.5s;--tx:292.7;--ty:255.7;--tw:182.6;--mx:117.5;--my:275.5;--mw:125">
+      <img src="assets/about/stage-outer.svg" alt="" data-a="out" style="--dx:205;--x:105;--y:480;--w:280;--t:1.1s;--tx:40;--ty:269;--tw:156;--mx:55;--my:167;--mw:140">
+      <p class="t en" data-a="out" style="--dx:205;--x:245;--y:562;--t:1.1s;--tx:118;--ty:309;--mx:125;--my:199"><span data-a="w" style="--t:1.2s">Direction</span><br><span data-a="w" style="--t:1.3s">Insight</span><br><span data-a="w" style="--t:1.4s">Strategy</span></p>
+      <p class="t ko" data-a="out" style="--dx:205;--x:245;--y:656;--t:1.1s;--tx:118;--ty:366;--mx:125;--my:258"><span data-a="w" style="--t:1.5s">방향 설정과 전략 수립</span></p>
+      <img class="d-st" src="assets/about/stage-concept.svg" alt="" data-a="out" style="--dx:270;--x:330;--y:500;--w:240;--t:.9s;--tx:166;--ty:280;--tw:134;--mx:165;--my:167;--mw:140">
+      <img class="m-st" src="assets/about/stage-outer.svg" alt="" data-a="out" style="--dx:270;--x:330;--y:500;--w:240;--t:.9s;--tx:166;--ty:280;--tw:134;--mx:165;--my:167;--mw:140">
+      <p class="t en" data-a="out" style="--dx:270;--x:450.5;--y:562;--t:.9s;--tx:233;--ty:309;--mx:235.5;--my:199">Concept<br>Planning<br>Operating</p>
+      <p class="t ko" data-a="out" style="--dx:270;--x:450;--y:656;--t:.9s;--tx:233;--ty:366;--mx:235;--my:258">컨셉 기획과 운영 설계</p>
+      <img class="d-st" src="assets/about/stage-creative.svg" alt="" data-a="out" style="--dx:-270;--x:870;--y:500;--w:240;--t:.9s;--tx:468;--ty:280;--tw:134;--mx:55;--my:368;--mw:140">
+      <img class="m-st" src="assets/about/stage-outer.svg" alt="" data-a="out" style="--dx:-270;--x:870;--y:500;--w:240;--t:.9s;--tx:468;--ty:280;--tw:134;--mx:55;--my:368;--mw:140">
+      <p class="t en" data-a="out" style="--dx:-270;--x:990.5;--y:562;--t:.9s;--tx:535;--ty:309;--mx:125;--my:400">Creative<br>Space<br>Graphic</p>
+      <p class="t ko" data-a="out" style="--dx:-270;--x:990.5;--y:656;--t:.9s;--tx:535;--ty:366;--mx:125;--my:459">공간 · 그래픽 디자인</p>
+      <img src="assets/about/stage-outer.svg" alt="" data-a="out" style="--dx:-205;--x:1055;--y:480;--w:280;--t:1.1s;--tx:572;--ty:269;--tw:156;--mx:165;--my:368;--mw:140">
+      <p class="t en" data-a="out" style="--dx:-205;--x:1195;--y:562;--t:1.1s;--tx:650;--ty:309;--mx:235.5;--my:400"><span data-a="w" style="--t:1.2s">Build</span><br><span data-a="w" style="--t:1.3s">Install</span><br><span data-a="w" style="--t:1.4s">Run</span></p>
+      <p class="t ko" data-a="out" style="--dx:-205;--x:1195;--y:656;--t:1.1s;--tx:650.5;--ty:366;--mx:235.5;--my:459"><span data-a="w" style="--t:1.5s">제작 · 설치 · 현장 운영</span></p>
+      <img class="core3d" src="assets/about/clip-3d.png" alt="PAPER SEOUL P 클립" data-a="clip" style="--x:645.5;--y:521;--w:149;--t:.8s;--tx:342.3;--ty:291.6;--tw:83.4;--mx:151.4;--my:300.1;--mw:57.1">
+      <canvas class="gl" data-a="clip" style="--x:520;--y:420;--w:400;--t:.8s;--tx:272;--ty:235;--tw:224;--mx:103.3;--my:261.3;--mw:153.3" aria-hidden="true"></canvas>
+      <p class="t end" data-a="top" style="--x:720.5;--y:226;--t:0s;--tx:384;--ty:127;--mx:180;--my:64">CLIENTS</p>
+      <img src="assets/about/arrow.svg" alt="" data-a="cap" style="--x:702;--y:282;--w:36;--t:.3s;--tx:366;--ty:158;--tw:36;--mx:162;--my:96;--mw:36">
+      <p class="t flow" data-a="cap" style="--x:720;--y:336;--t:.3s;--tx:384.5;--ty:188;--mx:180;--my:126">브랜드의 과제 전달</p>
+      <img src="assets/about/arrow.svg" alt="" data-a="cap" style="--x:702;--y:882;--w:36;--t:1.6s;--tx:366;--ty:494;--tw:36;--mx:162;--my:541;--mw:36">
+      <p class="t flow" data-a="cap" style="--x:720.5;--y:936;--t:1.6s;--tx:384.5;--ty:524;--mx:180;--my:571">기억에 남는 브랜드 경험</p>
+      <p class="t end" data-a="bot" style="--x:720;--y:1040;--t:1.72s;--tx:384;--ty:582;--mx:180.5;--my:624">BRAND EXPERIENCE</p>
     </div>
   </section>
 
@@ -382,56 +548,25 @@ dialog.menu::backdrop{background:#000}
     </ol>
   </section>
 
-  <section class="trust" aria-labelledby="trustTitle">
-    <h2 class="sect" id="trustTitle">Clients</h2>
-    <ul class="tgrid" role="list" aria-label="함께한 브랜드 로고 40개">
-      <li class="tcell"><span class="logo" style="width:83.33%;aspect-ratio:180/20.87"><img src="assets/clients/01.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:48.15%;aspect-ratio:104.18/20.25"><img src="assets/clients/02.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:49.07%;aspect-ratio:105.57/28.5"><img src="assets/clients/03.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:57.87%;aspect-ratio:125.42/28.5"><img src="assets/clients/04.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:84.26%;aspect-ratio:182.03/21.09"><img src="assets/clients/05.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:36.11%;aspect-ratio:77.51/41.25"><img src="assets/clients/06.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:81.94%;aspect-ratio:177.17/14.66"><img src="assets/clients/07.png" alt="" style="width:95.54%;height:100%;left:1.87%;top:0%"></span></li>
-      <li class="tcell"><span class="logo" style="width:20.37%;aspect-ratio:43.96/42.75"><img src="assets/clients/08.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:83.33%;aspect-ratio:179.89/38.98"><img src="assets/clients/09.png" alt="" style="width:100%;height:461.54%;left:0%;top:-181.54%"></span></li>
-      <li class="tcell"><span class="logo" style="width:72.22%;aspect-ratio:155.71/60.75"><img src="assets/clients/10.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:60.65%;aspect-ratio:131.25/42"><img src="assets/clients/11.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:59.67%;aspect-ratio:131.25/22.43"><img src="assets/clients/12-a.svg" alt="" style="left:0.0%;top:0.0%;width:17.20%;height:99.89%"><img src="assets/clients/12-b.svg" alt="" style="left:22.04%;top:10.92%;width:77.96%;height:77.07%"></span></li>
-      <li class="tcell"><span class="logo" style="width:70.83%;aspect-ratio:153/86.125"><img src="assets/clients/13.png" alt="" style="width:100%;height:177.65%;left:0%;top:-38.83%"></span></li>
-      <li class="tcell"><span class="logo" style="width:25.93%;aspect-ratio:55.54/21.75"><img src="assets/clients/14.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:39.81%;aspect-ratio:85.61/25.5"><img src="assets/clients/15.png" alt="" style="width:100.27%;height:142.86%;left:-0.13%;top:-42.86%"></span></li>
-      <li class="tcell"><span class="logo" style="width:65.74%;aspect-ratio:141.87/27"><img src="assets/clients/16.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:69.91%;aspect-ratio:151.27/19.5"><img src="assets/clients/17.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:48.15%;aspect-ratio:103.5/29.49"><img src="assets/clients/18.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:46.76%;aspect-ratio:100.5/27"><img src="assets/clients/19.svg" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:77.31%;aspect-ratio:167.25/13.98"><img src="assets/clients/20.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:34.72%;aspect-ratio:75.44/25.5"><img src="assets/clients/21.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:47.22%;aspect-ratio:102/33"><img src="assets/clients/22.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:42.13%;aspect-ratio:91.15/35.25"><img src="assets/clients/23.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:71.30%;aspect-ratio:153.75/17.81"><img src="assets/clients/24.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:43.52%;aspect-ratio:94.26/30"><img src="assets/clients/25.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:54.17%;aspect-ratio:117/33"><img src="assets/clients/26.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:28.70%;aspect-ratio:62.31/60"><img src="assets/clients/27.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:53.70%;aspect-ratio:116.49/48"><img src="assets/clients/28.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:44.91%;aspect-ratio:96.88/23.25"><img src="assets/clients/29.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:69.44%;aspect-ratio:150/37.5"><img src="assets/clients/30.png" alt="" style="width:100%;height:200%;left:0%;top:-53.33%"></span></li>
-      <li class="tcell"><span class="logo" style="width:49.07%;aspect-ratio:106.04/33.75"><img src="assets/clients/31.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:62.04%;aspect-ratio:134.15/44.25"><img src="assets/clients/32.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:51.39%;aspect-ratio:111/27"><img src="assets/clients/33.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:39.81%;aspect-ratio:85.94/33"><img src="assets/clients/34.png" alt="" style="width:100.36%;height:145.83%;left:-0.18%;top:-20.83%"></span></li>
-      <li class="tcell"><span class="logo" style="width:81.48%;aspect-ratio:176.25/36.73"><img src="assets/clients/35-a.svg" alt="" style="left:0.0%;top:44.79%;width:100.00%;height:46.86%"><img src="assets/clients/35-b.svg" alt="" style="left:42.0%;top:36.42%;width:14.23%;height:63.56%"><img src="assets/clients/35-c.svg" alt="" style="left:44.11%;top:0.02%;width:9.89%;height:44.13%"></span></li>
-      <li class="tcell"><span class="logo" style="width:56.02%;aspect-ratio:120.61/52.5"><img src="assets/clients/36.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:65.28%;aspect-ratio:141.07/20.25"><img src="assets/clients/37.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:78.70%;aspect-ratio:170.45/17.25"><img src="assets/clients/38.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:46.76%;aspect-ratio:100.69/33.75"><img src="assets/clients/39.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-      <li class="tcell"><span class="logo" style="width:56.48%;aspect-ratio:121.76/40.5"><img src="assets/clients/40.png" alt="" style="left:0;top:0;width:100%;height:100%"></span></li>
-    </ul>
+  <!-- History (Figma 593:3717, 12-21: in place of the client logos, which the home page already shows) -->
+  <section class="hist" aria-labelledby="histTitle">
+    <h2 class="sect" id="histTitle">History</h2>
+    <ol class="hlist">
+      <li class="hrow"><h3>2026</h3><ul><li>팬딩 푸른상자 2기 팝업스토어</li><li>GLOWY NIGHT with SKIN1004: Midnight Recharge</li><li>예술의전당 The GIFT : 크리스마스 소동</li><li>팬딩 홀로라이브 미코멧 컴퍼니 팝업스토어</li><li>덴티스테 in 컬리뷰티페스타 2026</li><li>DENTISTE 미니무비 촬영소</li><li>FOOD WEEK KOREA 2026 쩝쩝박사들의 대단한 밥상</li><li>팬딩 타몬군 지금 어느쪽?! 팝업스토어</li><li>카카오 곳곳산책 올빙고데이</li><li>EDC Korea 2026</li><li>롯데칠성 오트몬드 in 2026 T1 WISH RUN</li><li>팬딩 청춘은 바로 지금! Summer MT 팝업</li><li>KREAM Trend Card Gallery TCG 도산 팝업</li><li>스픽 2026 영어울렁증 퇴마식</li><li>배스킨라빈스 2026 그래이맛 콘테스트</li><li>여의도 한강공원 수영장 Uber Lounge</li><li>롯데리아 떼리앙 in 서울파크뮤직페스티벌</li><li>EDC Korea 2026 Press Party</li><li>2026 HOUSE OF CJ</li><li>Uber 멤버 데이 혜택 유랑단</li><li>롯데칠성 in 2026 부산오픈 국제남자 챌린저 테니스대회</li><li>BONAVIE X BTS 더 시티 아리랑 서울</li><li>카카오페이 제정신유지웍크샵</li></ul></li>
+      <li class="hrow"><h3>2025</h3><ul><li>SPEAK '새해엔 트일 것이다' 팝업스토어</li><li>GLOWNY'S LAUNDRY SALE 신세계백화점 센텀시티 팝업스토어</li><li>52TOYS 메리 크리스마스 더현대 팝업스토어</li><li>배스킨라빈스 2025 크리스마스 케이크 쇼케이스</li><li>2% 물투명 편의점</li><li>우버 택시 PICK-UP ZONE</li><li>GLOWNY'S LAUNDRY SALE 더현대 서울 팝업스토어</li><li>LOF 칠성사이다 샘플링</li><li>MEDIHEAL × 플레이브 팝업스토어</li><li>칠성사이다 제로 오렌지 KR:OWN COMPETITION 2025</li><li>2% 수분 충전 스테이션</li><li>배스킨라빈스 2025 그래이맛 콘테스트 &amp; 어워드</li><li>Mercedes-Benz AMG 반얀트리 풀파티</li><li>우버 택시 in 대구 치맥페스티벌</li><li>우버 택시 인천항 크루즈</li><li>유안타 증권 in EDC Korea 2025 Festival</li><li>배스킨라빈스 언텁쇼</li><li>스탠리 퀜처 프로투어 팝업스토어</li></ul></li>
+      <li class="hrow"><h3>2024</h3><ul><li>WISHes in AGF KOREA 2024</li><li>스탠리 X 메시 1913 컬렉션 출시 기념 팝업스토어</li><li>Mercedes-Benz Off-Road</li><li>MLB 한남 플래그십 스토어 오픈 파티</li><li>현대아울렛 X YES24 '북크닉' 캠페인</li><li>WONDERUST FESTIVAL</li><li>Uber Taxi in ULTRA MUSIC FESTIVAL KOREA 2024</li><li>Mercedes-Benz in ULTRA MUSIC FESTIVAL KOREA 2024</li><li>현대백화점 X 서수현 작가 '가정의 달' 전시</li><li>INTEL X SAMSUNG 'TOUCH THE REAL'</li></ul></li>
+      <li class="hrow"><h3>2023</h3><ul><li>배달의 민족 기업 송년회</li><li>샤크 플렉스타일 팝업스토어</li><li>BAEMIN DAMOIM 배민다모임</li><li>HI-HAT GLOBAL AUDITION</li><li>아디다스 오리지널스 ‘A THOUSAND BACK’</li><li>NOICE &amp; 디오스피스 팝업스토어</li><li>SHINSEGAE LOVES ANDRE</li><li>GATORADE 'SUMMER 23'</li><li>WONSOJU IN WATERBOMB</li><li>CHARGE YOUR ENERGY 정관장 활기력 부스터</li><li>KREAM X AIRHOUSE FESTIVAL</li><li>ADIDAS VIP FLAGSHIP STORE</li></ul></li>
+      <li class="hrow"><h3>2022</h3><ul><li>신한 퓨처스랩</li><li>THE BODY SHOP '이상한 나라의 웰니스'</li><li>배달의 민족 사내행사 '여름소풍'</li><li>INSTUNTFUNK 'FUNK T BOX' 팝업스토어</li></ul></li>
+    </ol>
   </section>
 
   <section class="closing" aria-label="프로젝트 문의">
     <div class="cl-copy">
       <p>페이퍼서울과 함께 브랜드의 다음 경험을 만들어 보세요.</p>
-      <a class="pill fill" href="mailto:work@paperseoul.kr">프로젝트 문의 <span aria-hidden="true">→</span></a>
+      <div class="cl-btns">
+        <button type="button" class="pill" id="broBtn" aria-haspopup="dialog">회사소개서 다운로드 <span aria-hidden="true">↓</span></button>
+        <a class="pill fill" href="mailto:work@paperseoul.kr">프로젝트 문의 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
@@ -450,8 +585,8 @@ dialog.menu::backdrop{background:#000}
       <nav class="hi-nav" aria-labelledby="hiNav">
         <p class="hi-lbl" id="hiNav">NAVIGATION</p>
         <ul>
-          <li><a href="final.html">Home</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="final.html#works">Work</a></li>
-          <li><a href="#">People</a></li><li><a href="#contact">Contact</a></li>
+          <li><a href="final.html">Home</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="work.html">Work</a></li>
+          <li><a href="people.html">People</a></li><li><a href="contact.html">Contact</a></li><li><a href="recruit.html">Recruit</a></li>
         </ul>
       </nav>
       <div class="hi-social">
@@ -468,16 +603,87 @@ dialog.menu::backdrop{background:#000}
 </main>
 
 <dialog class="menu" id="menu" aria-label="메뉴">
-  <div class="bar"><span class="brand" role="img" aria-label="PAPER SEOUL"></span><button type="button" id="menuClose"><span class="roll"><span>CLOSE</span></span></button></div>
+  <div class="bar"><a class="brand" href="final.html" aria-label="PAPER SEOUL 홈"></a><button type="button" id="menuClose" autofocus><span class="roll"><span>CLOSE</span></span></button></div>
   <nav>
     <a href="about.html" aria-current="page"><span class="no">01</span><span class="roll"><span>ABOUT</span></span></a>
-    <a href="final.html#works"><span class="no">02</span><span class="roll"><span>WORK</span></span></a>
-    <a href="#"><span class="no">03</span><span class="roll"><span>PEOPLE</span></span></a>
-    <a href="#contact"><span class="no">04</span><span class="roll"><span>CONTACT</span></span></a>
+    <a href="work.html"><span class="no">02</span><span class="roll"><span>WORK</span></span></a>
+    <a href="people.html"><span class="no">03</span><span class="roll"><span>PEOPLE</span></span></a>
+    <a href="contact.html"><span class="no">04</span><span class="roll"><span>CONTACT</span></span></a>
+    <a href="recruit.html"><span class="no">05</span><span class="roll"><span>RECRUIT</span></span></a>
   </nav>
   <div class="contacts">
     <a href="mailto:work@paperseoul.kr"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>work@paperseoul.kr</a>
     <a href="https://www.instagram.com/paperseoul.kr/" target="_blank" rel="noopener"><svg class="clip" aria-hidden="true"><use href="#i-insta"/></svg>@paperseoul.kr</a>
+  </div>
+</dialog>
+
+<div class="sbar" aria-hidden="true"><i></i></div>
+
+<dialog class="bro" id="bro" aria-labelledby="broTitle">
+  <form id="broForm" novalidate>
+    <div class="bro-hd">
+      <div><p class="bro-k">COMPANY PROFILE</p><h2 id="broTitle">회사소개서 다운로드</h2><p class="bro-d">간단한 정보를 남겨 주시면 페이퍼서울 회사소개서(PDF)를 바로 받아보실 수 있습니다.</p></div>
+      <button type="button" class="bro-x" aria-label="닫기"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+    </div>
+    <div class="bro-f">
+      <div class="fld">
+        <label class="q-lbl" for="b-name">이름 <span aria-hidden="true">*</span></label>
+        <span class="uline"><input id="b-name" name="name" type="text" placeholder="이름을 입력해 주세요" autocomplete="name" required aria-describedby="b-name-err"></span>
+        <p class="err" id="b-name-err"></p>
+      </div>
+      <div class="fld">
+        <label class="q-lbl" for="b-company">회사명 <span aria-hidden="true">*</span></label>
+        <span class="uline"><input id="b-company" name="company" type="text" placeholder="회사명을 입력해 주세요" autocomplete="organization" required aria-describedby="b-company-err"></span>
+        <p class="err" id="b-company-err"></p>
+      </div>
+      <div class="fld">
+        <label class="q-lbl" for="b-email">이메일 <span aria-hidden="true">*</span></label>
+        <span class="uline"><input id="b-email" name="email" type="email" placeholder="이메일 주소를 입력해 주세요" autocomplete="email" required aria-describedby="b-email-err"></span>
+        <p class="err" id="b-email-err"></p>
+      </div>
+      <div class="fld">
+        <label class="q-lbl" for="b-tel">연락처 (선택)</label>
+        <span class="uline"><input id="b-tel" name="tel" type="tel" placeholder="연락처를 입력해 주세요" autocomplete="tel"></span>
+      </div>
+    </div>
+    <div class="bro-c">
+      <div class="consent">
+        <input class="sr-only" type="checkbox" id="b-all" name="all" aria-labelledby="b-all-title" aria-describedby="b-all-desc">
+        <label for="b-all">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.2L5.6 10.2L11.5 4" stroke="#0F0F0F" stroke-width="1.8" fill="none"/></svg></span>
+          <span class="ctext"><b id="b-all-title">전체 동의</b><span id="b-all-desc">필수 · 선택 항목에 모두 동의합니다.</span></span>
+        </label>
+      </div>
+      <hr>
+      <div class="consent">
+        <input class="sr-only" type="checkbox" id="b-agree" name="agree" required aria-labelledby="b-agree-title" aria-describedby="b-agree-desc b-agree-err">
+        <label for="b-agree">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.2L5.6 10.2L11.5 4" stroke="#0F0F0F" stroke-width="1.8" fill="none"/></svg></span>
+          <span class="ctext"><b id="b-agree-title">개인정보 수집·이용 동의 (필수)</b><span id="b-agree-desc">회사소개서 제공을 위한 개인정보 수집·이용에 동의합니다. 신청일로부터 180일 보관 후 파기됩니다.</span></span>
+        </label>
+        <p class="err" id="b-agree-err"></p>
+      </div>
+      <div class="consent">
+        <input class="sr-only" type="checkbox" id="b-marketing" name="marketing" aria-labelledby="b-marketing-title" aria-describedby="b-marketing-desc">
+        <label for="b-marketing">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.2L5.6 10.2L11.5 4" stroke="#0F0F0F" stroke-width="1.8" fill="none"/></svg></span>
+          <span class="ctext"><b id="b-marketing-title">마케팅 정보 수신 동의 (선택)</b><span id="b-marketing-desc">페이퍼서울의 새 프로젝트 소식을 이메일로 받아봅니다. 언제든 수신 거부할 수 있습니다.</span></span>
+        </label>
+      </div>
+    </div>
+    <div class="bro-s"><button type="submit" class="pill fill">다운로드 <span aria-hidden="true">→</span></button></div>
+  </form>
+  <div class="bro-done">
+    <div class="bro-hd">
+      <div><p class="bro-k">DOWNLOAD STARTED</p><h2 id="broDone" tabindex="-1">다운로드가 시작되었습니다</h2><p class="bro-d">다운로드가 시작되지 않으면 아래 버튼을 눌러 주세요. 입력하신 이메일로도 다운로드 링크를 보내드렸습니다.</p></div>
+      <button type="button" class="bro-x" aria-label="닫기"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+    </div>
+    <p class="bro-file"><b>PAPERSEOUL_Company_Profile_2026.pdf</b><span>PDF · 18.2MB</span></p>
+    <div class="bro-act">
+      <!-- placeholder path: the client's PDF is not in the repo yet -->
+      <a class="pill" href="assets/brochure/PAPERSEOUL_Company_Profile_2026.pdf" download>다시 다운로드 <span aria-hidden="true">→</span></a>
+      <button type="button" class="pill fill bro-end">닫기</button>
+    </div>
   </div>
 </dialog>
 
@@ -508,6 +714,36 @@ dialog.menu::backdrop{background:#000}
     top.classList.toggle('on-light', b <= y && y <= f.top + 40);
   };
   addEventListener('scroll', lightHead, { passive: true }); addEventListener('resize', lightHead); lightHead();
+
+  // custom scrollbar (Figma 534:1527, as on the sub pages); CSS shows .sbar only for a fine pointer on desktop widths
+  (function(){
+    var bar = document.querySelector('.sbar'), th = bar.firstElementChild, t = 0, drag = null, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (getComputedStyle(bar).display === 'none') return;
+    var geo = function(){ var H = document.documentElement.scrollHeight, v = innerHeight, track = v - 8; return { max: H - v, track: track, len: Math.max(40, track * v / H) }; };
+    var draw = function(){
+      var g = geo();
+      bar.hidden = g.max <= 0;
+      th.style.height = g.len + 'px';
+      th.style.transform = 'translateY(' + (g.max > 0 ? (g.track - g.len) * Math.min(1, scrollY / g.max) : 0) + 'px)';
+    };
+    var wake = function(){
+      bar.classList.add('on'); clearTimeout(t);
+      t = setTimeout(function(){ if (!drag && !bar.matches(':hover')) bar.classList.remove('on'); }, 1200);
+    };
+    addEventListener('scroll', function(){ draw(); wake(); }, { passive: true });
+    addEventListener('resize', draw);
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(document.body); // page grows (hero pin run, images)
+    bar.addEventListener('pointerenter', wake); bar.addEventListener('pointerleave', wake);
+    th.addEventListener('pointerdown', function(e){ drag = { y: e.clientY, s: scrollY }; th.setPointerCapture(e.pointerId); bar.classList.add('drag'); e.preventDefault(); });
+    th.addEventListener('pointermove', function(e){ if (!drag) return; var g = geo(); scrollTo(0, drag.s + (e.clientY - drag.y) * g.max / Math.max(1, g.track - g.len)); });
+    var drop = function(){ if (!drag) return; drag = null; bar.classList.remove('drag'); wake(); };
+    th.addEventListener('pointerup', drop); th.addEventListener('pointercancel', drop);
+    bar.addEventListener('pointerdown', function(e){ // track click: one page towards the click
+      if (e.target !== bar) return;
+      scrollBy({ top: (e.clientY > th.getBoundingClientRect().top ? 1 : -1) * innerHeight * 0.9, behavior: still ? 'auto' : 'smooth' });
+    });
+    draw();
+  })();
 
   // hero steel band: the home statement shader (folds drift and ripple), laid out in its 1440 x 900 frame units, top 440 shown
   (function(){
@@ -577,7 +813,7 @@ dialog.menu::backdrop{background:#000}
     var lay = function(){
       rg.selectNodeContents(hd.querySelector('[aria-hidden]') || hd); // the typed copy once it exists (the screen-reader one overflows its 1px box)
       abBand.style.setProperty('--cx', Math.max(0, (abBand.offsetWidth - rg.getBoundingClientRect().width) / 2) + 'px'); // the shut band: a slit as wide as the headline
-      hero.style.setProperty('--sy', -(abBand.offsetHeight - hd.offsetHeight) / 2 - 80 + 32 + 'px'); // shut: the Korean line 32 under the headline, as before
+      hero.style.setProperty('--sy', -(abBand.offsetHeight - hd.offsetHeight) / 2 - parseFloat(getComputedStyle(abBand.nextElementSibling).marginTop) + 32 + 'px'); // shut: the Korean line 32 under the headline, as before (its gap: 80, tablet 56, phone 40)
       // band to Korean line centred in the screen under the header; when it does not fit, the Korean line sits on the bottom edge
       var h = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingBottom), free = innerHeight - top.offsetHeight - h;
       var t = top.offsetHeight + (free > 0 ? free / 2 : free);
@@ -634,10 +870,59 @@ dialog.menu::backdrop{background:#000}
     f.appendChild(v); r.appendChild(f);
   });
 
+  // 회사소개서 popup (A2): the closing's download pill opens it; a valid form starts the PDF download and turns the popup to its done
+  // state. No backend: nothing typed here is sent anywhere. Closing (✕, 닫기, Esc, a click on the dim) keeps the fields; it reopens on the form
+  (function(){
+    var dlg = document.getElementById('bro'), form = document.getElementById('broForm'), f = form.elements;
+    var opener = document.getElementById('broBtn'), file = dlg.querySelector('a[download]');
+    opener.addEventListener('click', function(){
+      dlg.classList.remove('sent'); dlg.setAttribute('aria-labelledby', 'broTitle');
+      dlg.showModal();
+    });
+    dlg.querySelectorAll('.bro-x,.bro-end').forEach(function(b){ b.addEventListener('click', function(){ dlg.close(); }); });
+    // the dim: a press and release both outside the panel (a text selection dragged out of a field does not close it)
+    var out = function(e){ var r = dlg.getBoundingClientRect(); return e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+    var downOut = false;
+    dlg.addEventListener('pointerdown', function(e){ downOut = out(e); });
+    dlg.addEventListener('click', function(e){ if (downOut && out(e)) dlg.close(); });
+    dlg.addEventListener('close', function(){ opener.focus(); });
+
+    // 전체 동의 checks / unchecks both; with one of the two checked it shows the mixed state
+    var sync = function(){ var n = f.agree.checked + f.marketing.checked; f.all.checked = n === 2; f.all.indeterminate = n === 1; };
+    f.all.addEventListener('change', function(){ f.agree.checked = f.marketing.checked = f.all.checked; sync(); if (f.agree.hasAttribute('aria-invalid')) check(f.agree); });
+    f.agree.addEventListener('change', sync); f.marketing.addEventListener('change', sync);
+
+    // submit check as on the Contact form: message under each field, the first wrong one focused
+    var rules = {
+      name: function(el){ return el.value.trim() ? '' : '이름을 입력해 주세요.'; },
+      company: function(el){ return el.value.trim() ? '' : '회사명을 입력해 주세요.'; },
+      email: function(el){ var v = el.value.trim(); return !v ? '이메일 주소를 입력해 주세요.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : '이메일 주소 형식을 확인해 주세요.'; },
+      agree: function(el){ return el.checked ? '' : '개인정보 수집·이용에 동의해 주세요.'; }
+    };
+    var check = function(el){
+      var msg = rules[el.name](el);
+      document.getElementById(el.id + '-err').textContent = msg;
+      if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+      el.closest('.fld,.consent').classList.toggle('bad', !!msg);
+      return !msg;
+    };
+    Object.keys(rules).forEach(function(n){
+      f[n].addEventListener(n === 'agree' ? 'change' : 'input', function(){ if (f[n].hasAttribute('aria-invalid')) check(f[n]); });
+    });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var bad = Object.keys(rules).map(function(n){ return f[n]; }).filter(function(el){ return !check(el); });
+      if (bad.length) { bad[0].focus(); return; }
+      dlg.classList.add('sent'); dlg.setAttribute('aria-labelledby', 'broDone');
+      dlg.scrollTop = 0; document.getElementById('broDone').focus();
+      file.click(); // the download link itself: a download, the page stays
+    });
+  })();
+
   var proc = document.querySelector('.proc');
   if ('IntersectionObserver' in window) {
     proc.classList.add('js');
-    // ref plays at 25% inside a pinned viewport; this 1240-tall diagram is not pinned, so wait until ~half shows,
+    // ref plays at 25% inside a pinned viewport; this diagram (about a screen tall) is not pinned, so wait until ~half shows,
     // and reset only once it is fully off screen (a small scroll back does not hide it)
     new IntersectionObserver(function(es){
       es.forEach(function(e){
@@ -645,60 +930,41 @@ dialog.menu::backdrop{background:#000}
         else if (!e.isIntersecting) proc.classList.remove('on');
       });
     }, { threshold: [0, 0.45] }).observe(proc);
-
-    var tg = document.querySelector('.tgrid');
-    tg.classList.add('js');
-    var tio = new IntersectionObserver(function(es){
-      if (es[0].intersectionRatio < 0.2) return;
-      var cols = getComputedStyle(tg).gridTemplateColumns.split(' ').length; // 5, or 3 on phones
-      [].forEach.call(tg.children, function(li, i){ li.firstElementChild.style.setProperty('--d', ((i % cols) + Math.floor(i / cols)) * 45 + 'ms'); });
-      tg.classList.add('on'); tio.disconnect();
-    }, { threshold: [0, 0.2] });
-    tio.observe(tg);
   }
 })();
 </script>
 
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
-</script>
 <script type="module">
 // Process diagram core: the final.html hero clip pair (same path, P plates, chrome, studio env, glints and tumble),
 // without the mouse follow. It starts face-on as the canvas eases in (.proc.on, data-a=clip) and eases into the tumble.
 // Hero band: the same clip, one, in black steel in place of the Figma render (12-20: "3d클립으로 변경"), set by the band's --p (scroll).
+// Load (12-21): each context with its studio env and shaders was one 0.5-0.7s main-thread task at page start. Now the hero clip builds
+// in short steps with its shaders compiled off the main thread where the browser can (compileAsync; the still render shows till then),
+// and the process core makes its context later: in idle time after the hero, or once the diagram is within a screen of the view.
 import * as THREE from 'three';
 
 const proc = document.querySelector('.proc'), cv = proc.querySelector('.gl');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer = null;
-try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { renderer = null; }
-if (!renderer) cv.remove(); else { proc.classList.add('gl-on'); init(); }
+const breath = () => new Promise(r => setTimeout(r)); // a task break between heavy steps: input and paint get in
+const glr = canvas => {
+  let r = null;
+  try { r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return null; }
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = THREE.SRGBColorSpace;
+  return r;
+};
+init();
 
 function init(){
   const clamp01 = v => Math.max(0, Math.min(1, v));
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  camera.position.set(0, 0, 11);
 
-  // studio reflections for chrome (home values)
-  const pmrem = new THREE.PMREMGenerator(renderer);
+  // studio reflections for chrome (home values); each renderer bakes its own env from this scene
   const env = new THREE.Scene(); env.background = new THREE.Color(0);
   const box = (w, h, x, y, z, k, r = 1, g = 1, b = 1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k * r, k * g, k * b), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
   box(0.8, 12, -5, 0, -5, 4, 0.55, 0.72, 1.0);
   box(0.8, 12, 5.5, -1, 4.5, 4, 0.78, 0.86, 1.0);
   box(9, 0.6, 0, -6.5, -3, 2.5, 0.45, 0.6, 0.9);
   box(12, 2.2, 0, 7, 2, 6); box(1.4, 12, -7, 0, 3, 4.5); box(1.2, 12, 7, 1, -2, 3); box(7, 7, 0, 0, 9, 1.15); box(4, .7, 4, -6, 4, 2.2);
-  scene.environment = pmrem.fromScene(env, 0.02).texture;
-
-  const mat = new THREE.MeshPhysicalMaterial({
-    color: 0xC3CEDB, metalness: 1, roughness: 0.14, side: THREE.DoubleSide,
-    clearcoat: 1, clearcoatRoughness: 0.08,
-    iridescence: 0.18, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 300]
-  });
 
   // clip wire path, clip-local (home numbers)
   const OX = -0.46, OY = 1.88, pts = [];
@@ -726,7 +992,7 @@ function init(){
   plateGeo.translate(-PCX, -PCY, -0.07);
 
   // one clip = wire + end caps + plate, turned by rz inside a pivot at the pose position (as on home)
-  const makeClip = (pose, m = mat) => {
+  const makeClip = (pose, m) => {
     const clip = new THREE.Group();
     const c0 = new THREE.Mesh(capGeo, m), c1 = new THREE.Mesh(capGeo, m), plate = new THREE.Mesh(plateGeo, m);
     c0.position.copy(pts[0]); c1.position.copy(pts[pts.length - 1]);
@@ -736,60 +1002,84 @@ function init(){
     const pivot = new THREE.Group(); pivot.position.set(pose.x, pose.y, 0); pivot.add(clip);
     return pivot;
   };
-  // linked at their big loops: B turns on its own long axis, in front of A on one side, behind it on the other
-  const poseA = { x: -0.6, y: -0.2, rz: 0.18 }, poseB = { x: 0.6, y: 0.2, rz: -0.42 };
-  const axisB = new THREE.Vector3(-Math.sin(poseB.rz), Math.cos(poseB.rz), 0).normalize();
-  const pivotA = makeClip(poseA), pivotB = makeClip(poseB);
-  const stage = new THREE.Group(); stage.add(pivotA, pivotB); scene.add(stage);
-  stage.scale.setScalar(0.79); // ~210 of the 400 design px canvas: inside the 326 core
-
-  const glintBlue = new THREE.PointLight(0x7FB2FF, 22, 14, 2);
-  const glintAmber = new THREE.PointLight(0xDCEBFF, 18, 14, 2);
-  const glintWhite = new THREE.PointLight(0xFFFFFF, 16, 12, 2);
-  glintWhite.position.set(0, 0, 3.2); // home moves this one with the mouse; here it stays front-centre
-  scene.add(glintBlue, glintAmber, glintWhite);
-
-  const size = () => { const w = cv.clientWidth; if (w) renderer.setSize(w, w, false); };
-  addEventListener('resize', size); size();
-
-  const clock = new THREE.Clock(), eTmp = new THREE.Euler(), qB = new THREE.Quaternion();
-  let last = 0, phase = 0, onAt = Infinity, wasOn = false;
-  function frame(){
-    requestAnimationFrame(frame);
-    const r = cv.getBoundingClientRect();
-    if (document.hidden || r.bottom < 0 || r.top > innerHeight) return; // draw only while the core is on screen
-    const time = clock.getElapsedTime(), dt = Math.min(0.05, time - last); last = time;
-    const on = proc.classList.contains('on');
-    if (on && !wasOn) { onAt = time + 0.8; phase = 0; } // replays with the diagram: face-on again, motion from the canvas' --t
-    wasOn = on;
-    // face-on while it eases in, then into the hero tumble over 2s (home: live)
-    const live = still ? 0 : 1 - Math.pow(1 - clamp01((time - onAt) / 2), 2);
-    phase += dt * 0.65 * live;
-    eTmp.set(0.38 * Math.sin(time * 0.52) * live, phase, 0.14 * Math.sin(time * 0.36) * live);
-    stage.quaternion.setFromEuler(eTmp);
-    stage.position.y = still ? 0 : Math.sin(time * 0.9) * 0.05 * live;
-    qB.setFromAxisAngle(axisB, 0.25 + 0.35 * live + Math.sin(time * 1.2) * 0.1 * live);
-    pivotB.quaternion.copy(qB);
-    const gt = still ? 0.6 : time * 0.55;
-    glintBlue.position.set(Math.cos(gt) * 3.4, Math.sin(gt * 1.3) * 2.6, 2.6 + Math.sin(gt * 0.7));
-    glintAmber.position.set(Math.cos(gt + 2.3) * 3.2, Math.sin(gt * 0.9 + 1.1) * 2.8, 2.4);
-    mat.iridescenceThicknessRange[1] = 280 + Math.sin(gt * 0.8) * 40;
-    renderer.render(scene, camera);
+  // process core: its context, env and shaders not at load but in idle time once the hero clip is up, or as soon as the diagram is within
+  // a screen of the view, whichever comes first (built during a scroll, a slow GPU would stutter there)
+  let coreOn = false, near = null;
+  const startCore = () => { if (coreOn) return; coreOn = true; if (near) near.disconnect(); core(); };
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 3000 }) : f => setTimeout(f, 1000);
+  hero().then(() => idle(startCore));
+  if ('IntersectionObserver' in window) {
+    near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) startCore(); }, { rootMargin: '100% 0px' });
+    near.observe(proc);
   }
-  frame();
-  hero();
+
+  async function core(){
+    const renderer = glr(cv);
+    if (!renderer) { cv.remove(); return; }
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    camera.position.set(0, 0, 11);
+    await breath();
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(env, 0.02).texture;
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: 0xC3CEDB, metalness: 1, roughness: 0.14, side: THREE.DoubleSide,
+      clearcoat: 1, clearcoatRoughness: 0.08,
+      iridescence: 0.18, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 300]
+    });
+
+    // linked at their big loops: B turns on its own long axis, in front of A on one side, behind it on the other
+    const poseA = { x: -0.6, y: -0.2, rz: 0.18 }, poseB = { x: 0.6, y: 0.2, rz: -0.42 };
+    const axisB = new THREE.Vector3(-Math.sin(poseB.rz), Math.cos(poseB.rz), 0).normalize();
+    const pivotA = makeClip(poseA, mat), pivotB = makeClip(poseB, mat);
+    const stage = new THREE.Group(); stage.add(pivotA, pivotB); scene.add(stage);
+    stage.scale.setScalar(0.79); // ~210 of the 400 design px canvas: inside the 326 core
+
+    const glintBlue = new THREE.PointLight(0x7FB2FF, 22, 14, 2);
+    const glintAmber = new THREE.PointLight(0xDCEBFF, 18, 14, 2);
+    const glintWhite = new THREE.PointLight(0xFFFFFF, 16, 12, 2);
+    glintWhite.position.set(0, 0, 3.2); // home moves this one with the mouse; here it stays front-centre
+    scene.add(glintBlue, glintAmber, glintWhite);
+
+    const size = () => { const w = cv.clientWidth; if (w) renderer.setSize(w, w, false); };
+    addEventListener('resize', size); size();
+
+    const clock = new THREE.Clock(), eTmp = new THREE.Euler(), qB = new THREE.Quaternion();
+    let last = 0, phase = 0, onAt = Infinity, wasOn = false;
+    function frame(){
+      requestAnimationFrame(frame);
+      const r = cv.getBoundingClientRect();
+      if (document.hidden || r.bottom < 0 || r.top > innerHeight) return; // draw only while the core is on screen
+      const time = clock.getElapsedTime(), dt = Math.min(0.05, time - last); last = time;
+      const on = proc.classList.contains('on');
+      if (on && !wasOn) { onAt = time + 0.8; phase = 0; } // replays with the diagram: face-on again, motion from the canvas' --t
+      wasOn = on;
+      // face-on while it eases in, then into the hero tumble over 2s (home: live)
+      const live = still ? 0 : 1 - Math.pow(1 - clamp01((time - onAt) / 2), 2);
+      phase += dt * 0.65 * live;
+      eTmp.set(0.38 * Math.sin(time * 0.52) * live, phase, 0.14 * Math.sin(time * 0.36) * live);
+      stage.quaternion.setFromEuler(eTmp);
+      stage.position.y = still ? 0 : Math.sin(time * 0.9) * 0.05 * live;
+      qB.setFromAxisAngle(axisB, 0.25 + 0.35 * live + Math.sin(time * 1.2) * 0.1 * live);
+      pivotB.quaternion.copy(qB);
+      const gt = still ? 0.6 : time * 0.55;
+      glintBlue.position.set(Math.cos(gt) * 3.4, Math.sin(gt * 1.3) * 2.6, 2.6 + Math.sin(gt * 0.7));
+      glintAmber.position.set(Math.cos(gt + 2.3) * 3.2, Math.sin(gt * 0.9 + 1.1) * 2.8, 2.4);
+      mat.iridescenceThicknessRange[1] = 280 + Math.sin(gt * 0.8) * 40;
+      renderer.render(scene, camera);
+    }
+    await breath();
+    await renderer.compileAsync(scene, camera);
+    frame(); proc.classList.add('gl-on'); // the still render stays till the first 3D frame is in
+  }
 
   // hero band: own renderer and env, world units = 1440 x 440 band design px around the band centre (y up), so it scales with the
   // band height like the CSS fallback. The Figma render is this model turned 90deg (P left, loops right), ~1324-1379 long.
   // Start 485:1486: centre 766.9 / 628.9, turned 45deg (clockwise). End 485:7040: 770 higher, 142.55deg. On the way half a turn round the long axis
-  function hero(){
+  async function hero(){
     const band = document.querySelector('.ab-band'), hcv = band.querySelector('.gl3d');
-    let hr = null;
-    try { hr = new THREE.WebGLRenderer({ canvas: hcv, antialias: true, alpha: true }); } catch (e) { hr = null; }
+    const hr = glr(hcv);
     if (!hr) { hcv.remove(); return; }
-    band.classList.add('gl-on');
-    hr.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    hr.toneMapping = THREE.ACESFilmicToneMapping; hr.toneMappingExposure = 1.05; hr.outputColorSpace = THREE.SRGBColorSpace;
+    await breath();
     const hs = new THREE.Scene();
     hs.environment = new THREE.PMREMGenerator(hr).fromScene(env, 0.02).texture;
     const steel = new THREE.MeshPhysicalMaterial({ color: 0x08090B, metalness: 1, roughness: 0.32, side: THREE.DoubleSide, clearcoat: 0.8, clearcoatRoughness: 0.15, envMapIntensity: 0.45 }); // black steel: faces near black, edges catch the light
@@ -811,6 +1101,8 @@ function init(){
     const hsize = () => { const w = hcv.clientWidth, h = hcv.clientHeight; if (w && h) { hr.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; } };
     addEventListener('resize', hsize); hsize();
     const D = Math.PI / 180;
+    await breath();
+    await hr.compileAsync(hs, cam);
     (function hframe(){
       requestAnimationFrame(hframe);
       const r = hcv.getBoundingClientRect();
@@ -824,6 +1116,7 @@ function init(){
       flip.rotation.y = p * Math.PI; // half a turn (12-20: one flip, not two)
       hr.render(hs, cam);
     })();
+    band.classList.add('gl-on'); // after the first 3D frame: the still render hands over in the same paint
   }
 }
 </script>
