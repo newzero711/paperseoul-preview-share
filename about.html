@@ -322,7 +322,7 @@ dialog.menu::backdrop{background:#000}
 .menu .bar{display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 64px;flex:none}
 .menu .bar button{min-height:44px;font-family:var(--display),var(--font);font-size:16px;line-height:1}
 .menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 64px}
-.menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:var(--display),var(--font);font-size:clamp(40px,min(7.64vw,calc((100vh - 240px) / 5)),110px);line-height:1;color:#737373;transition:color .2s}
+.menu nav a{align-self:flex-start;display:flex;align-items:flex-start;gap:24px;font-family:var(--display),var(--font);font-size:clamp(40px,min(7.64vw,calc((100vh - 228px) / 4)),110px);line-height:1;color:#737373;transition:color .2s}
 .menu nav .no{font-size:24px;line-height:1;color:#9E9E9E}
 .menu nav a:hover,.menu nav a:focus-visible,.menu nav a[aria-current="page"]{color:#fff}
 .menu .contacts{flex:none;padding:0 64px 52px;font:400 16px/22px Pretendard,var(--kr);color:#fff}
@@ -336,7 +336,6 @@ dialog.menu::backdrop{background:#000}
   .menu[open] nav a:nth-child(2){animation-delay:.42s}
   .menu[open] nav a:nth-child(3){animation-delay:.49s}
   .menu[open] nav a:nth-child(4){animation-delay:.56s}
-  .menu[open] nav a:nth-child(5){animation-delay:.63s}
   .menu[open] .contacts{animation:mn-fade .5s ease .7s backwards}
   /* close (.out, set by JS, which closes the dialog at 800ms): links leave upward out of their lines (same fixed mask),
      contacts fade, then the sheet lifts off the page */
@@ -345,7 +344,6 @@ dialog.menu::backdrop{background:#000}
   .menu.out nav a:nth-child(2){animation-delay:.04s}
   .menu.out nav a:nth-child(3){animation-delay:.08s}
   .menu.out nav a:nth-child(4){animation-delay:.12s}
-  .menu.out nav a:nth-child(5){animation-delay:.16s}
   .menu.out .contacts{animation:mn-fade .3s ease reverse both}
 }
 @keyframes mn-lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
@@ -586,7 +584,7 @@ dialog.menu::backdrop{background:#000}
         <p class="hi-lbl" id="hiNav">NAVIGATION</p>
         <ul>
           <li><a href="final.html">Home</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="work.html">Work</a></li>
-          <li><a href="people.html">People</a></li><li><a href="contact.html">Contact</a></li><li><a href="recruit.html">Recruit</a></li>
+          <li><a href="people.html">People</a></li><li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
       <div class="hi-social">
@@ -609,7 +607,6 @@ dialog.menu::backdrop{background:#000}
     <a href="work.html"><span class="no">02</span><span class="roll"><span>WORK</span></span></a>
     <a href="people.html"><span class="no">03</span><span class="roll"><span>PEOPLE</span></span></a>
     <a href="contact.html"><span class="no">04</span><span class="roll"><span>CONTACT</span></span></a>
-    <a href="recruit.html"><span class="no">05</span><span class="roll"><span>RECRUIT</span></span></a>
   </nav>
   <div class="contacts">
     <a href="mailto:work@paperseoul.kr"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>work@paperseoul.kr</a>
