@@ -525,7 +525,7 @@ html{scrollbar-gutter:stable} /* no layout jump when the scroll lock lifts */
 (function(){
   var root = document.documentElement, el = document.getElementById('loader'), done = false;
   // 12-20 comment: the logo (or any link on the site) brings you straight home; the loader plays on a fresh visit or a refresh.
-  // Without has-loader the overlay stays display:none and the 3D draws itself in (see `covered` in the module)
+  // Without has-loader the overlay stays display:none and the 3D is there complete from its first frame (see `covered` in the module)
   var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
   if (nav.type !== 'reload' && (nav.type === 'back_forward' || document.referrer.indexOf(location.origin + '/') === 0)) return;
   root.classList.add('has-loader', 'is-loading');
@@ -1406,13 +1406,13 @@ function init(){
 
   const clock = new THREE.Clock();
   let tNow = 0;
-  const INTRO = 2.8;
   // the line-drawing loader covers the page first. Behind it the 3D already sits complete (wires drawn, plates on),
   // face-on and still, so the cross-fade swaps like for like and nothing new is drawn or uploaded at the hand-off.
-  // Without the loader (or if this module only arrives after it has gone) the 3D draws itself in (from 75%) instead.
+  // Without the loader (the logo / any site link, or this module arriving after it has gone) it is complete too:
+  // 12-24 client: no P plate popping on and clipping in when you go home.
   const covered = document.documentElement.classList.contains('has-loader') && !window.loaderDone;
-  let introAt = covered ? -Infinity : Infinity, startAt = Infinity; // startAt: loader hand-off (3D motion eases in from face-on)
-  const startIntro = () => { startAt = clock.getElapsedTime(); if (!covered) introAt = startAt - INTRO * 0.75; };
+  let startAt = Infinity; // loader hand-off (3D motion eases in from face-on)
+  const startIntro = () => { startAt = clock.getElapsedTime(); };
   if (!covered) startIntro();
   else document.addEventListener('loaderdone', startIntro, { once: true });
   let phase = 0, lastTime = 0, headAngle = 0; // phase 0 = face-on
@@ -1423,10 +1423,6 @@ function init(){
     if (document.hidden) return;
     const time = clock.getElapsedTime();
     const dt = Math.min(0.05, time - lastTime); lastTime = time;
-    const intro = reduce ? 1 : clamp01((time - introAt) / INTRO);
-    const drawA = smooth(clamp01(intro / 0.55));
-    const drawB = smooth(clamp01((intro - 0.25) / 0.55));
-    const platePop = clamp01((intro - 0.78) / 0.22);
 
     tNow += (scrollT() - tNow) * (reduce ? 1 : 0.09);
     updateDOM(tNow);
@@ -1442,12 +1438,12 @@ function init(){
     const sr = stmt.getBoundingClientRect();
     const hand = smooth(clamp01(-sr.top / (0.05 * (sr.height - 2 * innerHeight)))); // .stmt run = height - 2 views (last view: reels rise)
     const vis = 1 - hand, bVis = bAlpha * vis;
-    updateTube(tubeA, clipA, poseA.z, drawA, poseA.x, poseA.y);
-    updateTube(tubeB, clipB, poseB.z, drawB * (bVis > 0.02 ? 1 : 0), poseB.x, poseB.y);
+    updateTube(tubeA, clipA, poseA.z, 1, poseA.x, poseA.y);
+    updateTube(tubeB, clipB, poseB.z, bVis > 0.02 ? 1 : 0, poseB.x, poseB.y);
     matA.opacity = vis; tubeA.visible = vis > 0.01;
     matB.opacity = bVis; tubeB.visible = bVis > 0.02;
 
-    // plates follow their clip and pop on at the end of the intro
+    // plates follow their clip
     const placePlate = (mesh, pose, amt) => {
       const c = Math.cos(pose.rz), s = Math.sin(pose.rz);
       const x = PCX + OX, y = PCY + OY;
@@ -1456,8 +1452,8 @@ function init(){
       mesh.scale.setScalar(Math.max(0.0001, backOut(amt)));
       mesh.visible = amt > 0.01;
     };
-    placePlate(plateA, poseA, platePop);
-    placePlate(plateB, poseB, platePop);
+    placePlate(plateA, poseA, 1);
+    placePlate(plateB, poseB, 1);
     plateA.visible = plateA.visible && vis > 0.01;
     plateB.visible = plateB.visible && bVis > 0.02;
 
@@ -1515,7 +1511,7 @@ function init(){
   // compiled inside the first render they blocked the main thread ~1s and froze the loader's line drawing. With the loader
   // covering the canvas Chrome tends to finish them only at the hand-off, while the canvas is still near-transparent
   Promise.resolve().then(() => renderer.compileAsync(scene, camera)).catch(() => {})
-    .then(() => { ready = true; warm = Math.max(warm, 2); if (!covered) startIntro(); }); // no loader: the draw-in starts with the first drawn frame
+    .then(() => { ready = true; warm = Math.max(warm, 2); if (!covered) startIntro(); }); // no loader: the motion starts with the first drawn frame
   frame();
 }
 </script>
